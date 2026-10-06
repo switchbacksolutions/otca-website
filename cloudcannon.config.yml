@@ -76,7 +76,7 @@ _inputs:
   raised:
     type: number
     label: Amount raised (USD)
-    comment: Combined total from Stripe, GoFundMe, and checks. Update by hand.
+    comment: Combined total from all donation channels. Update by hand.
 
   donationCount:
     type: number

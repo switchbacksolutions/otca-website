@@ -32,4 +32,4 @@ We hope this process — balancing trail access with property owner rights throu
 
 ## Support Our Work
 
-If you want to help us continue this work, please consider donating to our GoFundMe campaign. Every contribution helps us fund outreach, legal guidance, and community organizing efforts.
+If you want to help us continue this work, please consider [making a donation](/donate). Every contribution helps us fund outreach, legal guidance, and community organizing efforts.

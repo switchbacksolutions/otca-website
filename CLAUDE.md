@@ -10,7 +10,7 @@ working on this codebase. Read it before writing any code.
 The website for the **Open Trails Community Alliance (OTCA)**, a volunteer-led
 organization working to preserve and protect trail access in Meadow Vista, CA.
 The site publishes community updates, rally support, and links to the email list,
-GoFundMe, and Facebook page.
+donation page, and Facebook page.
 
 Built on Astro.js. Key characteristics:
 

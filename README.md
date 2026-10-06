@@ -2,7 +2,7 @@
 
 The website for the Open Trails Community Alliance — a volunteer-led organization
 working to preserve and protect trail access in Meadow Vista, CA. The site publishes
-community updates and links residents to the email list, GoFundMe, and Facebook page.
+community updates and links residents to the email list, donation page, and Facebook page.
 
 Built with Astro.js, Tailwind CSS, and CloudCannon CMS. Deployed on Netlify.
 
