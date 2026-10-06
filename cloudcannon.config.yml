@@ -60,8 +60,29 @@ collections_config:
       - content
       - data
 
+# ─── Data files — editable site-wide values ──────────────────────────────────
+data_config:
+  campaign:
+    path: src/features/donations/campaign.json
+    name: Donation Campaign
+
 # ─── Global _inputs — reused across collections ──────────────────────────────
 _inputs:
+  goal:
+    type: number
+    label: Fundraising goal (USD)
+    comment: Total amount the campaign needs. Shown on /donate.
+
+  raised:
+    type: number
+    label: Amount raised (USD)
+    comment: Combined total from Stripe, GoFundMe, and checks. Update by hand.
+
+  donationCount:
+    type: number
+    label: Number of donations
+    comment: Shown under the progress bar on /donate.
+
   title:
     type: text
     label: Title

@@ -39,6 +39,7 @@ astro-template/
 ├── cloudcannon.config.yml     ← CMS collections, inputs, structures
 ├── .env.example               ← documented env vars (never commit .env)
 ├── .gitignore
+├── netlify/functions/         ← Stripe checkout session + webhook (Mailchimp opt-in)
 ├── public/
 │   └── favicon.svg            ← place static assets here (images, fonts, etc.)
 ├── src/
@@ -50,12 +51,16 @@ astro-template/
 │   ├── content/
 │   │   ├── config.ts          ← Zod schema for the "blog" collection
 │   │   └── blog/              ← .md / .mdx blog posts
+│   ├── features/
+│   │   └── donations/         ← Stripe form, goal meter, campaign.json (goal/raised)
 │   ├── layouts/
 │   │   ├── BaseLayout.astro   ← HTML shell: BaseHead + Header + slot + Footer
 │   │   └── BlogPostLayout.astro← hero image, post header, prose, back-link
 │   ├── pages/
 │   │   ├── index.astro        ← home page: hero + recent posts + features
 │   │   ├── about.astro        ← about page
+│   │   ├── donate.astro       ← one-time donation page with funding goal
+│   │   ├── donate/success.astro ← post-checkout thank-you
 │   │   ├── blog/
 │   │   │   ├── index.astro    ← blog listing (all published posts)
 │   │   │   └── [...slug].astro← individual post (getStaticPaths)
@@ -367,6 +372,7 @@ On Netlify, set variables in **Site settings → Environment variables**.
 | Task | Command / File |
 |------|---------------|
 | Add blog post | Create `src/content/blog/my-post.md` |
+| Update donation goal / raised | Edit `src/features/donations/campaign.json` |
 | Add static page | Create `src/pages/my-page.astro` |
 | Add reusable component | Create `src/components/MyComponent.astro` |
 | Update site URL | Edit `site` in `astro.config.mjs` |

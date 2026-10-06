@@ -1,0 +1,45 @@
+---
+/**
+ * CampaignProgress.astro
+ * GoFundMe-style goal meter. Figures come from campaign.json, which editors
+ * update by hand because Stripe is only one of several donation channels.
+ */
+
+interface Props {
+  goal: number;
+  raised: number;
+  donationCount: number;
+}
+
+const { goal, raised, donationCount } = Astro.props;
+
+const percent = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+---
+
+<div data-testid="campaign-progress">
+  <p class="text-gray-900 dark:text-white">
+    <span class="text-3xl font-bold tracking-tight">{usd.format(raised)}</span>
+    <span class="ml-1 text-base text-gray-600 dark:text-gray-400">raised of {usd.format(goal)} goal</span>
+  </p>
+
+  <div
+    class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"
+    role="progressbar"
+    aria-label="Fundraising progress"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow={percent}
+  >
+    <div class="h-full rounded-full bg-brand-600 dark:bg-brand-500" style={`width: ${percent}%`}></div>
+  </div>
+
+  <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+    <span class="font-semibold text-gray-900 dark:text-white">{donationCount.toLocaleString('en-US')}</span>
+    donations · {percent}% of goal
+  </p>
+</div>

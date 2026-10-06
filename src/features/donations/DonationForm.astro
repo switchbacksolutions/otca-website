@@ -1,0 +1,341 @@
+---
+/**
+ * DonationForm.astro
+ * Reusable Stripe donation form: frequency toggle, preset amounts, and donor details.
+ * Config is passed via data attributes so the <script> block stays bundled by Vite.
+ *
+ * Usage:
+ *   <DonationForm
+ *     presets={[25, 50, 100, 250]}
+ *     organizationName="OTCA"
+ *     functionPath="/.netlify/functions/stripe-create-session"
+ *   />
+ *
+ * Required environment / Netlify functions:
+ *   STRIPE_SECRET_KEY
+ *   STRIPE_WEBHOOK_SECRET
+ *   MAILCHIMP_API_KEY
+ *   MAILCHIMP_LIST_ID
+ */
+
+interface Props {
+  presets?: number[];
+  organizationName?: string;
+  functionPath?: string;
+  /** Show the once/monthly toggle. False renders a one-time-only form. */
+  allowMonthly?: boolean;
+}
+
+const {
+  presets = [25, 50, 100, 250],
+  organizationName = 'OTCA',
+  functionPath = '/.netlify/functions/stripe-create-session',
+  allowMonthly = true,
+} = Astro.props;
+
+const defaultAmount = presets[1] ?? presets[0];
+---
+
+<div
+  id="donation-widget"
+  data-function-path={functionPath}
+  data-default-amount={String(defaultAmount)}
+  data-organization={organizationName}
+>
+  <!-- Frequency toggle -->
+  {allowMonthly && (
+    <div
+      class="mb-6 flex rounded-lg bg-gray-100 p-1 dark:bg-gray-800"
+      role="group"
+      aria-label="Donation frequency"
+    >
+      <button
+        type="button"
+        class="freq-btn"
+        data-frequency="once"
+        data-active="true"
+        aria-pressed="true"
+      >Give once</button>
+      <button
+        type="button"
+        class="freq-btn"
+        data-frequency="monthly"
+        data-active="false"
+        aria-pressed="false"
+      >Give monthly</button>
+    </div>
+  )}
+
+  <!-- Amount presets -->
+  <fieldset class="mb-6">
+    <legend class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
+      Select an amount
+    </legend>
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {presets.map((amount, i) => (
+        <button
+          type="button"
+          class="amount-btn"
+          data-amount={String(amount)}
+          data-active={i === 1 ? 'true' : 'false'}
+        >
+          ${amount}
+        </button>
+      ))}
+    </div>
+    <button
+      type="button"
+      class="amount-btn mt-2 w-full"
+      data-amount="custom"
+      data-active="false"
+    >
+      Other amount
+    </button>
+    <div id="custom-amount-wrapper" class="mt-3 hidden">
+      <div class="relative">
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400">$</span>
+        <input
+          id="custom-amount"
+          type="number"
+          min="1"
+          step="1"
+          placeholder="Enter amount"
+          class="field-input pl-7"
+          aria-label="Custom donation amount in dollars"
+        />
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Donor details -->
+  <form id="donation-form" novalidate>
+    <div class="mb-4 grid grid-cols-2 gap-3">
+      <div>
+        <label for="don-first" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
+          First name
+        </label>
+        <input
+          id="don-first"
+          name="firstName"
+          type="text"
+          required
+          autocomplete="given-name"
+          class="field-input"
+        />
+      </div>
+      <div>
+        <label for="don-last" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
+          Last name
+        </label>
+        <input
+          id="don-last"
+          name="lastName"
+          type="text"
+          required
+          autocomplete="family-name"
+          class="field-input"
+        />
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label for="don-email" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
+        Email address
+      </label>
+      <input
+        id="don-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="field-input"
+      />
+    </div>
+
+    <div class="mb-6">
+      <label class="flex cursor-pointer items-start gap-3">
+        <input
+          id="don-newsletter"
+          name="newsletterOptIn"
+          type="checkbox"
+          class="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 dark:border-gray-600 dark:bg-gray-800"
+        />
+        <span class="text-sm text-gray-600 dark:text-gray-400">
+          Keep me updated with OTCA news and trail access alerts
+        </span>
+      </label>
+    </div>
+
+    <div
+      id="donation-error"
+      role="alert"
+      aria-live="polite"
+      class="mb-4 hidden rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-400"
+    ></div>
+
+    <button type="submit" id="donate-submit" class="btn-primary w-full justify-center py-3 text-base">
+      <svg
+        id="submit-spinner"
+        class="hidden h-4 w-4 animate-spin"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+      </svg>
+      <span id="submit-label">Donate ${defaultAmount}</span>
+    </button>
+
+    <p class="mt-3 text-center text-xs text-gray-500 dark:text-gray-400">
+      Secure payment via Stripe · Billing address collected at checkout
+    </p>
+  </form>
+</div>
+
+<style>
+  .freq-btn {
+    @apply flex-1 rounded-md py-2 text-sm font-medium transition-all text-gray-600 dark:text-gray-400;
+  }
+  .freq-btn[data-active='true'] {
+    @apply bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-white;
+  }
+  .amount-btn {
+    @apply rounded-lg border-2 border-gray-200 bg-white py-3 text-sm font-semibold text-gray-700
+           transition-all hover:border-brand-400
+           dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200;
+  }
+  .amount-btn[data-active='true'] {
+    @apply border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500;
+  }
+  .field-input {
+    @apply w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm placeholder-gray-400
+           focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500
+           dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500;
+  }
+</style>
+
+<script>
+  const widget = document.getElementById('donation-widget');
+  if (!widget) throw new Error('Donation widget not found');
+
+  const functionPath = widget.dataset.functionPath ?? '/.netlify/functions/stripe-create-session';
+  const defaultAmountRaw = parseInt(widget.dataset.defaultAmount ?? '50', 10);
+
+  let frequency: 'once' | 'monthly' = 'once';
+  let selectedAmount: number | 'custom' = defaultAmountRaw;
+
+  const customWrapper = document.getElementById('custom-amount-wrapper') as HTMLDivElement;
+  const customInput = document.getElementById('custom-amount') as HTMLInputElement;
+  const donateBtn = document.getElementById('donate-submit') as HTMLButtonElement;
+  const submitLabel = document.getElementById('submit-label') as HTMLSpanElement;
+  const submitSpinner = document.getElementById('submit-spinner') as HTMLElement;
+  const errorEl = document.getElementById('donation-error') as HTMLDivElement;
+
+  function getAmount(): number | null {
+    if (selectedAmount === 'custom') {
+      const v = parseFloat(customInput.value);
+      return isNaN(v) ? null : v;
+    }
+    return selectedAmount;
+  }
+
+  function updateLabel() {
+    const amt = getAmount();
+    const amtStr = amt != null ? `$${amt % 1 === 0 ? amt : amt.toFixed(2)}` : '$—';
+    const suffix = frequency === 'monthly' ? ' / month' : '';
+    submitLabel.textContent = `Donate ${amtStr}${suffix}`;
+  }
+
+  // Frequency toggle
+  widget.querySelectorAll<HTMLButtonElement>('.freq-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      frequency = (btn.dataset.frequency ?? 'once') as 'once' | 'monthly';
+      widget.querySelectorAll<HTMLButtonElement>('.freq-btn').forEach((b) => {
+        const active = b.dataset.frequency === frequency;
+        b.dataset.active = String(active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      updateLabel();
+    });
+  });
+
+  // Amount buttons
+  widget.querySelectorAll<HTMLButtonElement>('.amount-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const raw = btn.dataset.amount ?? '0';
+      selectedAmount = raw === 'custom' ? 'custom' : parseInt(raw, 10);
+
+      widget.querySelectorAll<HTMLButtonElement>('.amount-btn').forEach((b) => {
+        b.dataset.active = String(b.dataset.amount === raw);
+      });
+
+      const isCustom = selectedAmount === 'custom';
+      customWrapper.classList.toggle('hidden', !isCustom);
+      if (isCustom) customInput.focus();
+
+      updateLabel();
+    });
+  });
+
+  customInput.addEventListener('input', updateLabel);
+
+  // Form submission
+  document.getElementById('donation-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.classList.add('hidden');
+    errorEl.textContent = '';
+
+    const firstName = (document.getElementById('don-first') as HTMLInputElement).value.trim();
+    const lastName = (document.getElementById('don-last') as HTMLInputElement).value.trim();
+    const email = (document.getElementById('don-email') as HTMLInputElement).value.trim();
+    const newsletterOptIn = (document.getElementById('don-newsletter') as HTMLInputElement).checked;
+    const amount = getAmount();
+
+    if (!firstName || !lastName || !email) {
+      showError('Please fill in your name and email address.');
+      return;
+    }
+    if (!email.includes('@')) {
+      showError('Please enter a valid email address.');
+      return;
+    }
+    if (amount == null || amount < 1) {
+      showError('Please enter a donation amount of at least $1.');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await fetch(functionPath, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount, frequency, firstName, lastName, email, newsletterOptIn }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? 'Something went wrong. Please try again.');
+      window.location.href = data.url;
+    } catch (err: unknown) {
+      showError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setLoading(false);
+    }
+  });
+
+  function showError(msg: string) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+    errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function setLoading(loading: boolean) {
+    donateBtn.disabled = loading;
+    submitSpinner.classList.toggle('hidden', !loading);
+    if (loading) {
+      submitLabel.textContent = 'Processing…';
+    } else {
+      updateLabel();
+    }
+  }
+</script>

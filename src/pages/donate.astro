@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DonationForm from '@/features/donations/DonationForm.astro';
+import CampaignProgress from '@/features/donations/CampaignProgress.astro';
+import campaign from '@/features/donations/campaign.json';
+---
+
+<BaseLayout
+  title="Donate"
+  description="Help OTCA fund the fencing that opens a three-quarter-mile stretch of the Bear River Canal trail from Meadow Gate Road to Placer Hills Road in Meadow Vista, CA."
+  image="/images/canal-trail.jpg"
+>
+  <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+    <!-- Headline -->
+    <div class="max-w-3xl">
+      <p class="text-sm font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400">
+        One-time donation
+      </p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl text-balance">
+        Help Us Open the Next Stretch of Meadow Vista's Community Trails
+      </h1>
+      <p class="mt-4 text-lg text-gray-600 dark:text-gray-400 text-pretty">
+        Your gift pays for the fencing that reopens the Bear River Canal trail between
+        Meadow Gate Road and Placer Hills Road.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
+      <!-- Story -->
+      <div>
+        <img
+          src="/images/canal-trail.jpg"
+          alt="Bear River Canal trail in Meadow Vista"
+          class="w-full rounded-2xl object-cover shadow-lg"
+          style="aspect-ratio: 16/9;"
+          width="1200"
+          height="675"
+          loading="eager"
+        />
+
+        <div class="prose-content mt-8">
+          <p>
+            The goal of the <strong>Open Trails Community Alliance (OTCA)</strong> is to foster a
+            cooperative and communicative environment to preserve generations-old trail systems
+            and open spaces.
+          </p>
+          <p>
+            We value the health and well-being of the Meadow Vista community. Parks, recreation,
+            and open space increase property values, build community, and improve quality of
+            life. These precious community resources include long-standing trail networks that
+            have existed for well over 50 years, and many residents choose to live in Meadow
+            Vista because of them. It's vital to future generations that we conserve the natural
+            and open spaces that make our community a special and desirable place to live and
+            raise families.
+          </p>
+
+          <h2>Real Progress Since 2020</h2>
+          <p>Since OTCA's founding in 2020, cooperation and dialogue have produced real results:</p>
+          <ul>
+            <li>
+              <strong>Gates down, trail open.</strong> We negotiated and worked with one landowner
+              to remove their gates and reopen a section of trail to the community.
+            </li>
+            <li>
+              <strong>A new trail connection secured.</strong> In a major accomplishment, we
+              reached an agreement with another landowner for a three-quarter-mile section of
+              trail that will open up the Bear River Canal from Meadow Gate Road to Placer Hills
+              Road, restoring a connection this community has enjoyed for generations.
+            </li>
+          </ul>
+
+          <h2>Where You Come In</h2>
+          <p>
+            As part of that agreement, OTCA committed to providing fencing along the proposed
+            trail. Fulfilling this commitment is the final step to opening this section, and it's
+            why we're asking for your support today.
+          </p>
+          <p>
+            Your donation goes directly toward the fencing that opens this trail. Every
+            contribution brings us closer to reconnecting the Bear River Canal trail for hikers,
+            riders, and families across Meadow Vista.
+          </p>
+          <p>
+            We look to partner with like-minded community members and organizations to
+            effectively manage and steward the community's open spaces and sustain them for
+            future generations. Please join us.
+          </p>
+        </div>
+      </div>
+
+      <!-- Goal + form. Sticky on desktop, shown before the story on phones. -->
+      <aside class="order-first lg:order-none" aria-label="Donate">
+        <div class="card hover:shadow-sm lg:sticky lg:top-24">
+          <CampaignProgress
+            goal={campaign.goal}
+            raised={campaign.raised}
+            donationCount={campaign.donationCount}
+          />
+          <hr class="my-6 border-gray-200 dark:border-gray-700" />
+          <DonationForm presets={[25, 50, 100, 250]} organizationName="OTCA" allowMonthly={false} />
+        </div>
+      </aside>
+    </div>
+  </main>
+</BaseLayout>
