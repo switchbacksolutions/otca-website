@@ -5,26 +5,24 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
-        display: ['Routed Gothic Wide', 'Routed Gothic', 'sans-serif'],
-        draft: ['Routed Gothic', 'sans-serif'],
-        label: ['Routed Gothic Narrow', 'Routed Gothic', 'sans-serif'],
+        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+        serif: ['Vollkorn', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       colors: {
-        // Sheet tokens swap under .dark via CSS variables in global.css.
-        sheet: 'var(--sheet)',
-        'sheet-2': 'var(--sheet-2)',
+        // Page tokens swap under .dark via CSS variables in global.css.
+        page: 'var(--page)',
+        'page-2': 'var(--page-2)',
         ink: 'var(--ink)',
         'ink-2': 'var(--ink-2)',
-        canal: 'var(--canal)',
-        'canal-deep': 'var(--canal-deep)',
-        'canal-tint': 'var(--canal-tint)',
-        'on-canal': 'var(--on-canal)',
-        flag: '#f26b1d',
-        'flag-deep': '#c9520f',
-        grass: '#d9b24a',
-        'grass-deep': '#a8862a',
+        hair: 'var(--hair)',
+        slate: 'var(--slate)',
+        'slate-deep': 'var(--slate-deep)',
+        'on-slate': '#ffffff',
+        sage: 'var(--sage)',
+        'sage-tint': 'var(--sage-tint)',
+        orange: '#e8792b',
+        'orange-deep': '#c9621c',
         brand: {
           50:  '#fff7ed',
           100: '#ffedd5',
@@ -38,41 +36,36 @@ export default {
           900: '#7c2d12',
         },
       },
-      borderWidth: {
-        rule: '1.5px',
+      boxShadow: {
+        lift: '0 2px 6px rgba(31, 42, 51, 0.12), 0 12px 32px rgba(31, 42, 51, 0.16)',
       },
-      typography: (theme) => ({
+      typography: () => ({
         DEFAULT: {
           css: {
             color: 'var(--ink)',
+            fontSize: '1.0625rem',
+            lineHeight: '1.65',
             a: {
-              color: 'var(--canal)',
-              '&:hover': {
-                color: 'var(--canal-deep)',
-              },
+              color: 'var(--slate)',
+              '&:hover': { color: 'var(--slate-deep)' },
             },
             'h1, h2, h3, h4': {
+              color: 'var(--ink)',
+              fontFamily: 'Vollkorn, Georgia, serif',
+              fontWeight: '700',
+            },
+            blockquote: {
+              fontFamily: 'Vollkorn, Georgia, serif',
+              fontStyle: 'italic',
+              borderLeftWidth: '1px',
+              borderLeftColor: 'var(--hair)',
               color: 'var(--ink)',
             },
             code: {
-              color: theme('colors.brand.700'),
-              backgroundColor: theme('colors.brand.50'),
+              color: 'var(--ink)',
+              backgroundColor: 'var(--page-2)',
               padding: '0.2em 0.4em',
               borderRadius: '0.25rem',
-            },
-          },
-        },
-        dark: {
-          css: {
-            color: 'var(--ink)',
-            a: {
-              color: 'var(--canal)',
-              '&:hover': {
-                color: 'var(--canal-deep)',
-              },
-            },
-            'h1, h2, h3, h4': {
-              color: 'var(--ink)',
             },
           },
         },

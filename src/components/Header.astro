@@ -1,9 +1,8 @@
 ---
 /**
  * Header.astro
- * Site-wide header drawn as the sheet's top strip: logo, stationed nav labels,
- * the two equal action fields, and the theme toggle. Active link is marked
- * from the current pathname.
+ * The spread's masthead: logo, small-caps section nav, the two action
+ * buttons, and the theme toggle. Active link is marked from the pathname.
  */
 
 const NAV_LINKS = [
@@ -23,9 +22,8 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-50 bg-sheet rule-b">
-  <div class="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-4 sm:px-6">
-    <!-- Logo / site name -->
+<header class="sticky top-0 z-50 border-b border-hair bg-page/95 backdrop-blur-sm">
+  <div class="mx-auto flex h-16 max-w-[1200px] items-center gap-4 px-4 sm:px-6">
     <a href="/" class="flex shrink-0 items-center no-underline hover:no-underline" aria-label="Open Trails Community Alliance home">
       <img
         src="/images/otca-logo.png"
@@ -43,16 +41,15 @@ function isActive(href: string): boolean {
       />
     </a>
 
-    <!-- Desktop navigation -->
-    <nav aria-label="Main navigation" class="hidden h-full md:ml-6 md:block">
-      <ul class="m-0 flex h-full list-none items-stretch gap-6 p-0">
+    <nav aria-label="Main navigation" class="hidden md:ml-4 md:block">
+      <ul class="m-0 flex list-none items-center gap-6 p-0">
         {NAV_LINKS.map(({ href, label }) => (
-          <li class="flex items-stretch">
+          <li>
             <a
               href={href}
               class:list={[
-                'flex items-center border-b-2 pt-0.5 font-label text-[0.95rem] uppercase tracking-[0.1em] text-ink no-underline transition-colors hover:no-underline',
-                isActive(href) ? 'border-flag' : 'border-transparent hover:border-ink',
+                'folio !text-ink text-lg no-underline transition-colors hover:!text-slate hover:no-underline',
+                isActive(href) ? 'border-b-2 border-orange' : 'border-b-2 border-transparent',
               ]}
               aria-current={isActive(href) ? 'page' : undefined}
             >
@@ -64,20 +61,18 @@ function isActive(href: string): boolean {
     </nav>
 
     <div class="ml-auto flex items-center gap-2">
-      <!-- Two equal doors -->
       <div class="hidden items-center gap-2 sm:flex">
-        <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="field field-teal">
+        <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary">
           Subscribe
         </a>
-        <a href="/donate" class="field field-flag">Donate</a>
+        <a href="/donate" class="btn-primary">Donate</a>
       </div>
 
-      <!-- Dark mode toggle -->
       <button
         id="theme-toggle"
         type="button"
         aria-label="Toggle dark mode"
-        class="flex h-11 w-11 items-center justify-center border-rule border-ink text-ink transition-colors hover:bg-ink hover:text-sheet"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-hair text-ink transition-colors hover:bg-page-2"
       >
         <svg id="icon-sun" class="hidden h-5 w-5 dark:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
@@ -87,14 +82,13 @@ function isActive(href: string): boolean {
         </svg>
       </button>
 
-      <!-- Menu button (below md) -->
       <button
         id="mobile-menu-toggle"
         type="button"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="flex h-11 w-11 items-center justify-center border-rule border-ink text-ink transition-colors hover:bg-ink hover:text-sheet md:hidden"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-hair text-ink transition-colors hover:bg-page-2 md:hidden"
       >
         <svg id="icon-hamburger" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -106,30 +100,29 @@ function isActive(href: string): boolean {
     </div>
   </div>
 
-  <!-- Menu (below md) -->
-  <div id="mobile-menu" class="hidden rule-t bg-sheet md:hidden">
+  <div id="mobile-menu" class="hidden border-t border-hair bg-page md:hidden">
     <nav aria-label="Mobile navigation">
       <ul class="m-0 list-none p-0">
         {NAV_LINKS.map(({ href, label }) => (
-          <li class="rule-b">
+          <li class="border-b border-hair">
             <a
               href={href}
               class:list={[
-                'flex items-center justify-between px-4 py-4 font-label text-lg uppercase tracking-[0.1em] text-ink no-underline hover:no-underline sm:px-6',
-                isActive(href) ? 'bg-sheet-2' : 'hover:bg-sheet-2',
+                'folio flex items-center justify-between px-4 py-4 text-xl !text-ink no-underline hover:no-underline sm:px-6',
+                isActive(href) ? 'bg-page-2' : 'hover:bg-page-2',
               ]}
               aria-current={isActive(href) ? 'page' : undefined}
             >
               {label}
-              {isActive(href) && <span class="h-0.5 w-8 bg-flag" aria-hidden="true"></span>}
+              {isActive(href) && <span class="h-0.5 w-8 bg-orange" aria-hidden="true"></span>}
             </a>
           </li>
         ))}
       </ul>
     </nav>
     <div class="grid grid-cols-2 gap-2 px-4 py-4 sm:hidden sm:px-6">
-      <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="field field-teal">Subscribe</a>
-      <a href="/donate" class="field field-flag">Donate</a>
+      <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary">Subscribe</a>
+      <a href="/donate" class="btn-primary">Donate</a>
     </div>
   </div>
 </header>

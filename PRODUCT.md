@@ -23,8 +23,11 @@ OTCA's credibility and track record.
 ## Product Purpose
 
 The public website of the Open Trails Community Alliance (OTCA), a volunteer-led
-organization founded in fall 2020 to preserve and protect trail access and open
-space in Meadow Vista and the surrounding community.
+organization founded in fall 2020. Mission, in the user's words (2026-10-06):
+preserve and expand Meadow Vista's trail network. OTCA does that by working with
+property owners to obtain easements for public access. Easements cost money:
+fences, privacy hedges, surveyors, and legal review. The site exists to tell that
+mission and fund it.
 
 The site publishes trail-status updates, tells the story of the current campaign,
 and routes visitors to three actions: email subscription (Mailchimp), one-time
@@ -36,8 +39,11 @@ home page.
 
 ## Positioning
 
-OTCA reopens trails through negotiated, permanent legal easements with private
-landowners, not through litigation or protest. Its claim is a track record of
+OTCA preserves and expands the trail network through negotiated, permanent
+legal easements with private landowners, not through litigation or protest.
+Donations buy what landowners need before granting access (fences, privacy
+hedges), the surveyors who define each easement, and the legal review that
+records it. Its claim is a track record of
 cooperation producing real results: one landowner removed gates and reopened a
 trail section, and a second agreement secured a three-quarter-mile corridor from
 Meadow Gate Road to Placer Hills Road. OTCA committed to fund fencing along that
@@ -68,6 +74,8 @@ donation campaign.
 - Blog posts are Markdown or MDX in a validated content collection, listed at
   /blog, with RSS at /rss.xml and an auto-generated sitemap.
 - Donations are one-time only. Monthly giving is intentionally disabled.
+- Donation uses, in the user's words: fences, privacy hedges, surveyors, legal
+  review. The older site copy also lists county recording and permit fees.
 - A strict Content-Security-Policy in `netlify.toml` must be updated before any
   third-party script or embed is added.
 - Nav labels: Home, About Us, Updates. The blog is called "Updates" to visitors.
@@ -82,6 +90,10 @@ donation campaign.
 - Voice: neighborly, factual, and cooperative. Credits landowners for engaging in
   good faith. Avoids adversarial framing toward property owners, the county, or
   the UAIC.
+- Visual register (user feedback 2026-10-06): the engineering-sheet world built
+  for the home page read as "far too modern" for OTCA. Future directions should
+  feel like a neighborhood organization, not a studio or a drafting office. The
+  stationed canal line was called interesting but unfinished.
 - Logo: `public/images/otca-logo.png` (light) and `public/images/otca-logo-dark.png`
   (dark). Treat as the binding mark.
 - Site URL: https://opentrailsca.org
@@ -108,8 +120,9 @@ donation campaign.
 
 ## Product Principles
 
-1. Status first. A resident should learn what is open, what is closed, and what
-   changed within seconds of arriving.
+1. Mission first. A visitor should understand within seconds that OTCA preserves
+   and expands the trail network by securing easements with property owners, and
+   that easements cost money.
 2. Proof over promises. Lead with the two documented outcomes and the real
    campaign numbers, never with aspirational claims.
 3. Two equal doors. Subscribe and donate are peers. Every surface routes to both

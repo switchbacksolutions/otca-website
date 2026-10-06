@@ -3,8 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FormattedDate from '@/components/FormattedDate.astro';
 import CanalProfile from '@/components/CanalProfile.astro';
-import StationMark from '@/components/StationMark.astro';
-import { TAG_STATIONS } from '@/features/trails/canal';
 import campaign from '@/features/donations/campaign.json';
 
 const SUBSCRIBE_URL =
@@ -23,377 +21,357 @@ const usd = new Intl.NumberFormat('en-US', {
 const percent = campaign.goal > 0 ? Math.min(100, Math.round((campaign.raised / campaign.goal) * 100)) : 0;
 const remaining = Math.max(0, campaign.goal - campaign.raised);
 const asOf = new Date(campaign.updated + 'T12:00:00');
-const asOfLabel = asOf.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const asOfLabel = asOf.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const fencingNote = `Opens when fenced · ${usd.format(remaining)} to go`;
 
-function stationFor(tags: string[]) {
-  const key = tags.find((t) => t in TAG_STATIONS);
-  return key ? TAG_STATIONS[key] : undefined;
-}
+const GIFT_PAYS_FOR = [
+  { item: 'Fences', why: 'what a landowner needs before granting access' },
+  { item: 'Privacy hedges', why: 'screening between homes and the trail' },
+  { item: 'Surveyors', why: 'to define exactly where the easement runs' },
+  { item: 'Legal review', why: 'to draft and record each easement' },
+];
+
+const HOW_AN_EASEMENT_HAPPENS = [
+  { step: 'A neighbor talks to a landowner', detail: 'OTCA opens a conversation about public access across the property, with no litigation and no pressure.', cost: 'Costs nothing but time.' },
+  { step: 'The landowner names what they need', detail: 'Usually fencing or a privacy hedge so the trail and the home stay separate.', cost: 'Fences and privacy hedges.' },
+  { step: 'A surveyor draws the line', detail: 'The easement is a legal strip of land, so it has to be measured and mapped.', cost: 'Survey fees.' },
+  { step: 'Lawyers write and review the easement', detail: 'Both sides sign a document that binds the land, not just the current owner.', cost: 'Legal review.' },
+  { step: 'The county records it and the trail opens', detail: 'Once recorded, access no longer depends on who owns the land.', cost: 'County recording and permit fees.' },
+];
 ---
 
 <BaseLayout
   title="Open Trails Community Alliance"
-  description="Meadow Vista's trails, kept open by neighbors. See which stretches of the Bear River Canal trail are open, which are gated, and how fencing opens the next three-quarter mile."
+  description="Preserving and expanding Meadow Vista's trail network. OTCA works with property owners to secure easements for public access. Easements cost fences, privacy hedges, surveyors, and legal review. Neighbors pay for them."
   image="/images/canal-trail.jpg"
 >
   <main>
-    <!-- Sheet 1: the place, the title block, the profile -->
+    <!-- Opening spread -->
     <section aria-labelledby="hero-title">
-      <div class="relative lg:min-h-[calc(100vh-4rem)]">
+      <div class="relative">
         <img
           src="/images/canal-trail.jpg"
           alt="The Bear River Canal trail under oaks in Meadow Vista"
-          class="absolute inset-0 h-full w-full object-cover"
+          class="h-[42vh] min-h-[300px] w-full object-cover lg:h-[82vh] lg:min-h-[600px]"
           width="1600"
           height="1200"
           loading="eager"
           fetchpriority="high"
         />
 
-        <div class="relative mx-auto max-w-[1400px] px-4 pb-8 pt-[24vh] sm:px-6 sm:pt-[38vh] lg:pb-[260px] lg:pt-14">
-          <div class="max-w-[56rem] border-rule border-ink bg-sheet">
-            <div class="p-6 sm:p-8 lg:p-10">
-              <h1 id="hero-title" class="text-[2.3rem] leading-[0.95] sm:text-[3rem] lg:text-[3.6rem]">
-                Meadow Vista's trails, kept open by neighbors.
-              </h1>
-              <p class="mt-5 max-w-[38rem] text-lg leading-snug text-ink text-pretty">
-                Hundreds of residents walk the Bear River Canal every week. We work with property
-                owners and Placer County to reopen gated stretches and keep them open for good.
-              </p>
-            </div>
-            <dl class="grid grid-cols-2 border-t-rule border-ink sm:grid-cols-3">
-              <div class="hidden px-4 py-3 sm:block sm:px-6">
-                <dt class="cell-label">Org</dt>
-                <dd class="mt-1 font-draft text-sm uppercase leading-none sm:text-base">OTCA</dd>
-              </div>
-              <div class="px-4 py-3 sm:border-l-rule sm:border-ink sm:px-6">
-                <dt class="cell-label">Place</dt>
-                <dd class="mt-1 font-draft text-sm uppercase leading-none sm:text-base">Meadow Vista, CA</dd>
-              </div>
-              <div class="border-l-rule border-ink px-4 py-3 sm:px-6">
-                <dt class="cell-label">As of</dt>
-                <dd class="mt-1 font-draft text-sm uppercase leading-none sm:text-base">
-                  <time datetime={campaign.updated}>{asOfLabel}</time>
-                </dd>
-              </div>
-            </dl>
-            <div class="grid grid-cols-2 gap-2 border-t-rule border-ink p-3 sm:hidden">
-              <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="field field-teal">Subscribe</a>
-              <a href="/donate" class="field field-flag">Donate</a>
+        <!-- Headline panel -->
+        <div class="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-12 lg:px-6">
+          <div class="headline-panel -mt-16 max-w-[44rem] rounded bg-page p-6 shadow-lift sm:p-8 lg:mt-0 lg:p-10">
+            <h1 id="hero-title" class="text-[2.25rem] leading-[1.05] sm:text-[2.9rem] lg:text-[3.6rem]">
+              Preserving and expanding Meadow Vista’s trail network.
+            </h1>
+            <p class="standfirst mt-4 max-w-[38rem] text-pretty">
+              We work with property owners to secure easements for public access. Easements cost
+              money: fences, privacy hedges, surveyors, legal review. Neighbors pay for them.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3 lg:hidden">
+              <a href="/donate" class="btn-primary">Donate</a>
+              <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary">Subscribe</a>
             </div>
           </div>
         </div>
 
-        <!-- Profile band -->
-        <div class="relative rule-t bg-sheet lg:absolute lg:inset-x-0 lg:bottom-0">
-          <div class="mx-auto grid max-w-[1400px] gap-x-8 gap-y-6 px-4 py-6 sm:px-6 lg:grid-cols-[15rem_1fr_auto] lg:items-start">
-            <div class="flex justify-between gap-4 lg:block">
-              <div>
-                <h2 class="font-label text-lg uppercase tracking-[0.1em] text-ink">
-                  Profile<br class="hidden lg:block" /> Bear River Canal trail
-                </h2>
-                <p class="cell-label mt-2">Not to scale</p>
-              </div>
-              <p class="mt-0 shrink-0 text-right text-sm text-ink-2 lg:mt-3 lg:text-left lg:text-base">
-                Pick a stretch to read its note.
-              </p>
-            </div>
-
-            <CanalProfile fencingNote={fencingNote} />
-
-            <div class="hidden grid-cols-2 gap-2 sm:grid lg:grid-cols-1 lg:pt-3">
-              <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="field field-teal">
-                Subscribe
-              </a>
-              <a href="/donate" class="field field-flag">Donate</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reading the line -->
-    <section id="status" aria-labelledby="status-title" class="rule-t">
-      <div class="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:py-20">
-        <div class="grid gap-x-8 gap-y-10 lg:grid-cols-12">
-          <div class="lg:col-span-4">
-            <h2 id="status-title" class="text-3xl lg:text-4xl">Reading the line</h2>
-            <p class="mt-4 max-w-[30rem] text-ink-2 text-pretty">
-              The canal trail has been part of Meadow Vista life since the 1940s. It runs from
-              Crother Road, below the Waldorf school, to Placer Hills Road near the Winchester entrance.
+        <!-- Sidebar: what your gift pays for -->
+        <aside
+          aria-labelledby="gift-title"
+          class="mx-auto mt-6 max-w-[1200px] px-4 sm:px-6 lg:absolute lg:right-6 lg:top-10 lg:mt-0 lg:w-[22rem] lg:px-0 xl:right-[max(1.5rem,calc((100vw-1200px)/2+1.5rem))]"
+        >
+          <div class="box-slate">
+            <h2 id="gift-title" class="text-2xl">What your gift pays for</h2>
+            <ul class="mt-4 list-none space-y-3 p-0">
+              {GIFT_PAYS_FOR.map(({ item, why }) => (
+                <li class="border-t border-on-slate/25 pt-3">
+                  <span class="font-serif text-lg font-bold">{item}</span>
+                  <span class="block text-sm text-on-slate/85">{why}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="/donate" class="btn-primary mt-5 w-full">Donate · {usd.format(remaining)} to go</a>
+            <p class="mt-2 text-sm text-on-slate/85">
+              {usd.format(campaign.raised)} raised of {usd.format(campaign.goal)} for the next stretch.
             </p>
           </div>
+          <div class="mt-3 rounded border border-hair bg-page p-5 shadow-lift">
+            <p class="font-serif text-lg font-bold">Get the trail update by email</p>
+            <p class="mt-1 text-sm text-ink-2">Status, meeting dates, and what you can do. A few a year.</p>
+            <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary mt-3 w-full">Subscribe</a>
+          </div>
+        </aside>
+      </div>
+      <div class="mx-auto max-w-[1200px] px-4 pt-3 sm:px-6">
+        <p class="caption">The Bear River Canal trail, Meadow Vista.</p>
+      </div>
+    </section>
 
-          <dl class="lg:col-span-8">
-            <div class="grid gap-x-6 gap-y-3 rule-t py-6 sm:grid-cols-[9rem_1fr]">
-              <dt class="font-label text-base uppercase tracking-[0.1em]">
-                <StationMark from={0} to={0.6} state="open" label="Crother Road to Meadow Gate Road on the profile" />
-                <span class="mt-2 block">Open</span>
-              </dt>
-              <dd>
-                <p class="font-display text-xl uppercase leading-tight">Crother Road to Meadow Gate Road</p>
-                <p class="mt-2 max-w-[42rem] text-ink text-pretty">
-                  Walked, jogged, and ridden by residents for generations. Open today.
-                </p>
-              </dd>
-            </div>
+    <!-- The story -->
+    <section id="mission" aria-labelledby="mission-title" class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:py-20">
+      <div class="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 id="mission-title" class="text-3xl lg:text-4xl">Trails are how this community meets.</h2>
+          <p class="dropcap mt-6 max-w-[38rem] text-pretty">
+            The Bear River Canal trail has been part of Meadow Vista life since the
+            1940s. It runs from
+            Crother Road, below the Waldorf school, to Placer Hills Road near the Winchester entrance,
+            and hundreds of residents walk, jog, and ride it every week. Trails like it are why many
+            of us chose to live here.
+          </p>
+          <p class="mt-4 max-w-[38rem] text-pretty">
+            But most of the trail network crosses private land, and access has always depended on
+            goodwill. When a parcel changes hands, a gate can go up overnight. The Open Trails Community
+            Alliance began in fall 2020 when neighbors started meeting about exactly that.
+          </p>
+          <p class="mt-4 max-w-[38rem] text-pretty">
+            Our answer is the easement: a recorded legal right of public access that stays with the
+            land no matter who owns it. We work with property owners, one conversation at a time, to
+            secure them. That work is cooperative, slow, and it costs money.
+          </p>
+        </div>
+        <p class="font-serif text-2xl font-bold italic leading-snug text-ink lg:col-span-4 lg:col-start-9 lg:mt-16">
+          Once a trail is lost to a gate or a subdivision, it rarely comes back.
+        </p>
+      </div>
 
-            <div class="grid gap-x-6 gap-y-3 rule-t py-6 sm:grid-cols-[9rem_1fr]">
-              <dt class="font-label text-base uppercase tracking-[0.1em]">
-                <StationMark from={0.6} to={1} state="gated" label="Meadow Gate Road to Placer Hills Road on the profile" />
-                <span class="mt-2 block">Gated</span>
-              </dt>
-              <dd>
-                <p class="font-display text-xl uppercase leading-tight">Meadow Gate Road to Placer Hills Road</p>
-                <p class="mt-2 max-w-[42rem] text-ink text-pretty">
-                  Property owners installed two gate sets that block this stretch, cutting off a
-                  corridor the community has used for generations.
-                </p>
-              </dd>
-            </div>
+      <!-- How-to box -->
+      <div class="box-tint mt-14 lg:p-10">
+        <h3 class="text-2xl lg:text-3xl">How an easement happens</h3>
+        <p class="mt-2 max-w-[36rem] text-ink-2">Five steps, and what each one costs. Hover or tab to a step to highlight where your gift goes.</p>
+        <ol class="howto mt-6 grid list-none gap-x-8 gap-y-6 p-0 md:grid-cols-2 lg:grid-cols-5">
+          {HOW_AN_EASEMENT_HAPPENS.map(({ step, detail, cost }, i) => (
+            <li class="howto-step border-t border-hair pt-4" tabindex="0">
+              <span class="font-serif text-3xl font-bold text-sage" aria-hidden="true">{i + 1}</span>
+              <p class="mt-1 font-serif text-lg font-bold leading-tight">{step}</p>
+              <p class="mt-2 text-sm text-ink-2">{detail}</p>
+              <p class="howto-cost mt-3 rounded px-3 py-2 text-sm font-bold text-slate">{cost}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
-            <div class="grid gap-x-6 gap-y-3 rule-t rule-b py-6 sm:grid-cols-[9rem_1fr]">
-              <dt class="font-label text-base uppercase tracking-[0.1em]">
-                <StationMark from={0.6} to={1} state="agreement" label="Agreement stretch on the profile" />
-                <span class="mt-2 block">Agreement</span>
-              </dt>
-              <dd>
-                <p class="font-display text-xl uppercase leading-tight">The same three-quarter mile</p>
-                <p class="mt-2 max-w-[42rem] text-ink text-pretty">
-                  OTCA reached an agreement with the landowner for this section. It opens the canal
-                  from Meadow Gate Road to Placer Hills Road once the fencing OTCA committed to is built.
-                  <a href="#fencing" class="whitespace-nowrap">Fencing is the last step.</a>
-                </p>
-              </dd>
+    <!-- Figure: where things stand on the canal -->
+    <section id="status" aria-labelledby="status-title" class="border-t border-hair bg-page-2">
+      <div class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:py-20">
+        <div class="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <h2 id="status-title" class="text-3xl lg:text-4xl">Where things stand on the canal</h2>
+            <p class="mt-4 text-pretty">
+              Property owners installed two gate sets between Meadow Gate Road and Placer Hills Road,
+              cutting off a stretch the community has used for generations.
+            </p>
+            <p class="mt-4 text-pretty">
+              OTCA reached an agreement with the landowner for that three-quarter mile. It opens once the
+              fencing we committed to is built. <a href="#fencing">Fencing is the last step.</a>
+            </p>
+          </div>
+          <figure class="lg:col-span-8">
+            <div class="rounded border border-hair bg-page p-5 sm:p-8">
+              <CanalProfile fencingNote={fencingNote} />
             </div>
-          </dl>
+            <figcaption class="caption mt-3">
+              The Bear River Canal trail from Crother Road to Placer Hills Road. Not to scale. Status as of {asOfLabel}.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Fencing: the committed field -->
-    <section id="fencing" aria-labelledby="fencing-title" class="bg-canal text-on-canal">
-      <div class="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:py-20">
-        <div class="grid gap-x-8 gap-y-10 lg:grid-cols-12">
+    <!-- Fencing fund -->
+    <section id="fencing" aria-labelledby="fencing-title" class="bg-slate text-on-slate">
+      <div class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:py-20">
+        <div class="grid gap-x-12 gap-y-10 lg:grid-cols-12">
           <div class="lg:col-span-6">
             <h2 id="fencing-title" class="text-3xl lg:text-5xl">Fencing is the last step.</h2>
-            <p class="mt-6 max-w-[34rem] text-lg leading-snug text-pretty">
-              As part of the agreement, OTCA committed to providing fencing along the trail.
-              Building it is what opens the gated stretch, and it is why we are asking for your support.
+            <p class="standfirst mt-6 max-w-[34rem] !text-on-slate text-pretty">
+              As part of the agreement, OTCA committed to providing fencing along the trail. Building it
+              is what opens the gated stretch, and it is why we are asking for your support.
             </p>
-            <p class="mt-4 max-w-[34rem] text-pretty">
-              Donations pay for fencing, the lawyers who draft and review each easement, and county
-              recording and permit fees. Easements make access permanent, so it no longer depends on
-              who owns the land.
+            <p class="mt-4 max-w-[34rem] text-on-slate/90 text-pretty">
+              Every gift goes to fences, privacy hedges, surveyors, legal review, and county fees. Nothing
+              else. OTCA is run by volunteers.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href="/donate" class="field field-flag">Donate to the fencing</a>
-              <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="field field-on-teal">
-                Get updates by email
-              </a>
+              <a href="/donate" class="btn-primary">Donate to the fencing</a>
+              <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-on-slate">Get updates by email</a>
             </div>
           </div>
 
           <div class="lg:col-span-5 lg:col-start-8">
-            <div class="border-rule border-on-canal">
-            <table class="w-full text-left">
-              <caption class="cell-label !text-on-canal px-4 py-3 text-left opacity-80">
-                Fencing fund · as of <time datetime={campaign.updated}>{asOfLabel}</time>
-              </caption>
-              <tbody class="font-draft text-lg uppercase">
-                <tr class="border-t-rule border-on-canal">
-                  <th scope="row" class="px-4 py-3 font-normal">Goal</th>
-                  <td class="px-4 py-3 text-right">{usd.format(campaign.goal)}</td>
-                </tr>
-                <tr class="border-t-rule border-on-canal">
-                  <th scope="row" class="px-4 py-3 font-normal">Raised</th>
-                  <td class="px-4 py-3 text-right">{usd.format(campaign.raised)}</td>
-                </tr>
-                <tr class="border-t-rule border-on-canal">
-                  <th scope="row" class="px-4 py-3 font-normal">Donations</th>
-                  <td class="px-4 py-3 text-right">{campaign.donationCount.toLocaleString('en-US')}</td>
-                </tr>
-                <tr class="border-t-rule border-on-canal">
-                  <th scope="row" class="px-4 py-3 font-normal">Still to raise</th>
-                  <td class="px-4 py-3 text-right">{usd.format(remaining)}</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="rounded border border-on-slate/40">
+              <table class="w-full text-left">
+                <caption class="px-4 py-3 text-left text-sm text-on-slate/85">
+                  Fencing fund, as of <time datetime={campaign.updated}>{asOfLabel}</time>
+                </caption>
+                <tbody class="font-serif text-lg">
+                  <tr class="border-t border-on-slate/25">
+                    <th scope="row" class="px-4 py-3 font-normal">Goal</th>
+                    <td class="px-4 py-3 text-right font-bold">{usd.format(campaign.goal)}</td>
+                  </tr>
+                  <tr class="border-t border-on-slate/25">
+                    <th scope="row" class="px-4 py-3 font-normal">Raised</th>
+                    <td class="px-4 py-3 text-right font-bold">{usd.format(campaign.raised)}</td>
+                  </tr>
+                  <tr class="border-t border-on-slate/25">
+                    <th scope="row" class="px-4 py-3 font-normal">Donations</th>
+                    <td class="px-4 py-3 text-right font-bold">{campaign.donationCount.toLocaleString('en-US')}</td>
+                  </tr>
+                  <tr class="border-t border-on-slate/25">
+                    <th scope="row" class="px-4 py-3 font-normal">Still to raise</th>
+                    <td class="px-4 py-3 text-right font-bold">{usd.format(remaining)}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
             <div
-              class="mt-4 h-3 w-full border-rule border-on-canal"
+              class="mt-4 h-3 w-full overflow-hidden rounded bg-on-slate/25"
               role="progressbar"
               aria-label="Fencing fund progress"
               aria-valuemin="0"
               aria-valuemax="100"
               aria-valuenow={percent}
             >
-              <div class="h-full bg-on-canal" style={`width: ${percent}%`}></div>
+              <div class="h-full rounded bg-orange" style={`width: ${percent}%`}></div>
             </div>
-            <p class="mt-2 font-label text-sm uppercase tracking-[0.12em]">{percent}% funded</p>
+            <p class="mt-2 text-sm text-on-slate/85">{percent}% funded</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Progress and revisions -->
-    <section id="progress" aria-labelledby="progress-title" class="rule-t">
-      <div class="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:py-20">
-        <h2 id="progress-title" class="text-3xl lg:text-4xl">What cooperation has produced</h2>
-        <p class="mt-4 max-w-[34rem] text-ink-2 text-pretty">
-          OTCA began in fall 2020 when neighbors started meeting about the gates. Dialogue with
-          landowners and the county has produced two results so far.
-        </p>
-
-        <div class="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2">
-          <div class="rule-t pt-5">
-            <StationMark label="Location not yet drawn on the profile" offSheetText="sr" />
-            <h3 class="mt-3 text-2xl">Gates down, trail open</h3>
-            <p class="mt-3 max-w-[32rem] text-pretty">
-              We worked with one landowner who agreed to remove their gates and reopen a section of
-              trail to the community.
-            </p>
-          </div>
-          <div class="rule-t pt-5">
-            <StationMark from={0.6} to={1} state="agreement" label="Meadow Gate Road to Placer Hills Road on the profile" />
-            <h3 class="mt-3 text-2xl">A new connection secured</h3>
-            <p class="mt-3 max-w-[32rem] text-pretty">
-              A second landowner agreed to a three-quarter-mile section that reconnects the canal
-              from Meadow Gate Road to Placer Hills Road. Fencing is the remaining step.
-            </p>
-          </div>
-        </div>
-
-        {recentPosts.length > 0 && (
-          <div class="mt-14">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-              <h3 class="text-2xl">Revisions</h3>
-              <a href="/blog" class="field field-ghost">All updates</a>
+    <!-- Progress and updates -->
+    <section id="progress" aria-labelledby="progress-title" class="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:py-20">
+      <div class="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 id="progress-title" class="text-3xl lg:text-4xl">What cooperation has produced</h2>
+          <p class="mt-4 max-w-[36rem] text-ink-2 text-pretty">
+            Dialogue with landowners and the county has produced two results since 2020.
+          </p>
+          <div class="mt-8 space-y-6">
+            <div class="border-t border-hair pt-5">
+              <h3 class="text-2xl">Gates down, trail open</h3>
+              <p class="mt-2 max-w-[34rem] text-pretty">
+                We worked with one landowner who agreed to remove their gates and reopen a section of
+                trail to the community.
+              </p>
             </div>
-            <table class="mt-4 w-full rule-t text-left">
-              <thead>
-                <tr class="font-label text-[0.72rem] uppercase tracking-[0.16em] text-ink-2">
-                  <th scope="col" class="w-28 py-3 pr-4 font-normal">Date</th>
-                  <th scope="col" class="hidden w-24 whitespace-nowrap py-3 pr-4 font-normal sm:table-cell">Station</th>
-                  <th scope="col" class="py-3 pr-4 font-normal md:w-[34%]">Update</th>
-                  <th scope="col" class="hidden whitespace-nowrap py-3 font-normal md:table-cell">Was · Now</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recentPosts.map((post) => {
-                  const st = stationFor(post.data.tags);
-                  return (
-                    <tr class="rule-t align-top">
-                      <td class="whitespace-nowrap py-4 pr-4 font-draft uppercase text-ink-2">
-                        <FormattedDate date={post.data.pubDate} format="short" />
-                      </td>
-                      <td class="hidden py-4 pr-4 sm:table-cell">
-                        <StationMark from={st?.from} to={st?.to} state="gated" label={st ? 'On the Bear River Canal profile' : 'Not on the Bear River Canal profile'} offSheetText="visible" />
-                      </td>
-                      <td class="py-4 pr-4">
-                        <a href={`/blog/${post.slug}`} class="font-display text-lg uppercase leading-tight text-ink no-underline hover:underline">
-                          {post.data.title}
-                        </a>
-                        <p class="mt-1 text-sm text-ink-2 md:hidden">{post.data.description}</p>
-                        {(post.data.statusBefore || post.data.statusAfter) && (
-                          <dl class="mt-2 text-sm text-ink-2 md:hidden">
-                            {post.data.statusBefore && <div><dt class="inline font-label uppercase tracking-[0.1em]">Was </dt><dd class="inline">{post.data.statusBefore}</dd></div>}
-                            {post.data.statusAfter && <div><dt class="inline font-label uppercase tracking-[0.1em]">Now </dt><dd class="inline">{post.data.statusAfter}</dd></div>}
-                          </dl>
-                        )}
-                      </td>
-                      <td class="hidden max-w-[32rem] py-4 text-sm md:table-cell">
-                        {post.data.statusBefore && (
-                          <p class="text-ink-2 line-through decoration-ink-2/60">{post.data.statusBefore}</p>
-                        )}
-                        {post.data.statusAfter && <p class="mt-1 text-ink">{post.data.statusAfter}</p>}
-                        {!post.data.statusBefore && !post.data.statusAfter && (
-                          <p class="text-ink-2">{post.data.description}</p>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <div class="border-t border-hair pt-5">
+              <h3 class="text-2xl">A new connection secured</h3>
+              <p class="mt-2 max-w-[34rem] text-pretty">
+                A second landowner agreed to a three-quarter-mile section that reconnects the canal from
+                Meadow Gate Road to Placer Hills Road. Fencing is the remaining step.
+              </p>
+            </div>
           </div>
-        )}
-      </div>
-    </section>
-
-    <!-- General notes -->
-    <section id="why" aria-labelledby="why-title" class="rule-t bg-sheet-2">
-      <div class="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:py-20">
-        <div class="grid gap-x-8 gap-y-10 lg:grid-cols-12">
-          <div class="lg:col-span-4">
-            <h2 id="why-title" class="text-3xl lg:text-4xl">General notes</h2>
-            <figure class="mt-8 max-w-[500px]">
-              <img
-                src="/images/trail-nature.jpg"
-                alt="A bend in the Bear River Canal with the trail alongside it"
-                class="w-full border-rule border-ink"
-                width="500"
-                height="291"
-                loading="lazy"
-              />
-              <figcaption class="cell-label mt-2">Bear River Canal, Meadow Vista</figcaption>
-            </figure>
-          </div>
-
-          <ol class="list-none space-y-6 lg:col-span-7 lg:col-start-6">
-            <li class="grid gap-x-5 rule-t pt-5 sm:grid-cols-[3rem_1fr]">
-              <span class="font-draft text-xl uppercase text-ink-2" aria-hidden="true">1.</span>
-              <p class="max-w-[40rem] text-pretty">
-                Trail access supports physical and mental health, builds social connection, and
-                makes Meadow Vista the kind of community people choose to live in.
-              </p>
-            </li>
-            <li class="grid gap-x-5 rule-t pt-5 sm:grid-cols-[3rem_1fr]">
-              <span class="font-draft text-xl uppercase text-ink-2" aria-hidden="true">2.</span>
-              <p class="max-w-[40rem] text-pretty">
-                Once a trail is lost to a gate or a subdivision it rarely comes back. Permanent legal
-                easements are how access stops depending on who owns the land.
-              </p>
-            </li>
-            <li class="grid gap-x-5 rule-t pt-5 sm:grid-cols-[3rem_1fr]">
-              <span class="font-draft text-xl uppercase text-ink-2" aria-hidden="true">3.</span>
-              <p class="max-w-[40rem] text-pretty">
-                OTCA meets directly with landowners to pursue cooperative solutions, coordinates with
-                Placer County and local organizations, and organizes residents to speak with one voice.
-              </p>
-            </li>
-            <li class="grid gap-x-5 rule-t rule-b pb-5 pt-5 sm:grid-cols-[3rem_1fr]">
-              <span class="font-draft text-xl uppercase text-ink-2" aria-hidden="true">4.</span>
-              <p class="max-w-[40rem] text-pretty">
-                We are run by neighbors, for neighbors. Meetings are open, and every update we
-                publish is posted here first. <a href="/about">Read about OTCA.</a>
-              </p>
-            </li>
-          </ol>
         </div>
+        <figure class="lg:col-span-4 lg:col-start-9">
+          <img
+            src="/images/trail-nature.jpg"
+            alt="A bend in the Bear River Canal with the trail alongside it"
+            class="w-full rounded"
+            width="500"
+            height="291"
+            loading="lazy"
+          />
+          <figcaption class="caption mt-2">The canal and its maintenance road, which doubles as the trail.</figcaption>
+        </figure>
       </div>
+
+      {recentPosts.length > 0 && (
+        <div id="updates" class="mt-16">
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hair pb-3">
+            <h3 class="text-2xl">Recent updates</h3>
+            <a href="/blog" class="btn-outline">All updates</a>
+          </div>
+          <ul class="m-0 list-none divide-y divide-hair p-0">
+            {recentPosts.map((post) => (
+              <li class="grid gap-x-8 gap-y-2 py-5 md:grid-cols-[10rem_1fr]">
+                <p class="folio">
+                  <FormattedDate date={post.data.pubDate} format="short" />
+                </p>
+                <div>
+                  <a href={`/blog/${post.slug}`} class="font-serif text-xl font-bold leading-tight !text-ink no-underline hover:underline">
+                    {post.data.title}
+                  </a>
+                  <p class="mt-1 max-w-[40rem] text-ink-2">{post.data.description}</p>
+                  {(post.data.statusBefore || post.data.statusAfter) && (
+                    <p class="mt-2 max-w-[40rem] text-sm text-ink-2">
+                      {post.data.statusAfter && <><span class="font-serif font-bold text-ink">Now:</span> {post.data.statusAfter}. </>}
+                      {post.data.statusBefore && <>Before this update: {post.data.statusBefore}.</>}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
 
-    <!-- Get involved strip -->
-    <section id="involved" aria-labelledby="involved-title" class="rule-t">
-      <div class="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:py-14">
-        <h2 id="involved-title" class="text-3xl lg:text-4xl">Three ways to help</h2>
-        <ul class="mt-6 grid border-rule border-ink md:grid-cols-3 list-none m-0 p-0">
-          <li class="flex items-center justify-between gap-4 p-4 border-b-rule border-ink md:border-b-0 md:border-r-rule">
-            <p class="text-pretty">Trail status and meeting dates, by email.</p>
-            <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="field field-teal shrink-0">Subscribe</a>
+    <!-- How to help box -->
+    <section id="involved" aria-labelledby="involved-title" class="mx-auto max-w-[1200px] px-4 pb-16 sm:px-6 lg:pb-24">
+      <div class="box-tint lg:p-10">
+        <h2 id="involved-title" class="text-2xl lg:text-3xl">Three ways to help</h2>
+        <ul class="m-0 mt-4 list-none divide-y divide-hair p-0">
+          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-pretty"><span class="font-serif font-bold">Stay informed.</span> Trail status, meeting dates, and actions you can take, by email.</p>
+            <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary shrink-0 self-start sm:self-auto">Subscribe</a>
           </li>
-          <li class="flex items-center justify-between gap-4 p-4 border-b-rule border-ink md:border-b-0 md:border-r-rule">
-            <p class="text-pretty">Every gift goes to fencing, easements, and county fees.</p>
-            <a href="/donate" class="field field-flag shrink-0">Donate</a>
+          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-pretty"><span class="font-serif font-bold">Fund the fencing.</span> Every gift goes to the fences, hedges, surveys, and legal work that open the next stretch.</p>
+            <a href="/donate" class="btn-primary shrink-0 self-start sm:self-auto">Donate</a>
           </li>
-          <li class="flex items-center justify-between gap-4 p-4">
-            <p class="text-pretty">Share our updates with neighbors.</p>
-            <a href="https://www.facebook.com/opentrailsca" target="_blank" rel="noopener noreferrer" class="field field-ghost shrink-0">Facebook</a>
+          <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-pretty"><span class="font-serif font-bold">Spread the word.</span> Follow OTCA on Facebook and share updates with neighbors.</p>
+            <a href="https://www.facebook.com/opentrailsca" target="_blank" rel="noopener noreferrer" class="btn-outline shrink-0 self-start sm:self-auto">Facebook</a>
           </li>
         </ul>
       </div>
     </section>
   </main>
 </BaseLayout>
+
+<style>
+  /* One authored moment: the headline panel settles into place on load. */
+  .headline-panel {
+    animation: settle 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* Signature interaction: each step reveals its cost line on hover or focus. */
+  .howto-cost {
+    background-color: transparent;
+    outline: 1px solid var(--hair);
+    transition: background-color 200ms ease-out, outline-color 200ms ease-out;
+  }
+  .howto-step:hover .howto-cost,
+  .howto-step:focus-within .howto-cost,
+  .howto-step:focus .howto-cost {
+    background-color: var(--page);
+    outline-color: var(--slate);
+  }
+  .howto-step:focus {
+    outline: 2px solid var(--slate);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .headline-panel {
+      animation: none;
+    }
+    .howto-cost {
+      transition: none;
+    }
+  }
+</style>

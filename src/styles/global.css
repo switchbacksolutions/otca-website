@@ -4,71 +4,64 @@
 
 /* ─── Fonts (self-hosted; CSP allows font-src 'self' only) ──────────────────── */
 @font-face {
-  font-family: 'Routed Gothic Wide';
-  src: url('/fonts/routed-gothic-wide.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Routed Gothic';
-  src: url('/fonts/routed-gothic.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Routed Gothic Narrow';
-  src: url('/fonts/routed-gothic-narrow.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
-  src: url('/fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Vollkorn';
+  src: url('/fonts/Vollkorn.woff2') format('woff2');
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
-  src: url('/fonts/AtkinsonHyperlegible-Italic.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Vollkorn';
+  src: url('/fonts/Vollkorn-Italic.woff2') format('woff2');
+  font-weight: 400 900;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
-  src: url('/fonts/AtkinsonHyperlegible-Bold.woff2') format('woff2');
-  font-weight: 700;
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3.woff2') format('woff2');
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3-Italic.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
 
-/* ─── Sheet tokens ──────────────────────────────────────────────────────────── */
+/* ─── Page tokens ───────────────────────────────────────────────────────────── */
 :root {
-  --sheet: #f4f5f2;
-  --sheet-2: #e6e9e3;
-  --ink: #10201f;
-  --ink-2: #44524f;
-  --canal: #176b78;
-  --canal-deep: #0f4f59;
-  --canal-tint: #d6e8ea;
-  --on-canal: #ffffff;
+  --page: #fdfcfa;
+  --page-2: #f3f1ec;
+  --ink: #1f2a33;
+  --ink-2: #4b5560;
+  --hair: rgba(31, 42, 51, 0.2);
+  --slate: #2f4f6f;
+  --slate-deep: #243d56;
+  --on-slate: #ffffff;
+  --sage: #6f8463;
+  --sage-tint: #e7ece2;
 
   /* Legacy aliases still read by older components. */
   --color-text: var(--ink);
-  --color-bg: var(--sheet);
-  --color-border: var(--ink);
+  --color-bg: var(--page);
+  --color-border: var(--hair);
 }
 
 .dark {
-  --sheet: #0c1a1b;
-  --sheet-2: #13282a;
-  --ink: #e8ece9;
-  --ink-2: #a9b7b4;
-  --canal: #3fa3b0;
-  --canal-deep: #6cc3ce;
-  --canal-tint: #123a3f;
-  --on-canal: #0c1a1b;
+  --page: #14212b;
+  --page-2: #1b2b37;
+  --ink: #eef1ee;
+  --ink-2: #b4bec6;
+  --hair: rgba(238, 241, 238, 0.22);
+  --slate: #3b6388;
+  --slate-deep: #2f4f6f;
+  --on-slate: #ffffff;
+  --sage: #86997a;
+  --sage-tint: #243127;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
@@ -76,34 +69,33 @@
   html {
     @apply scroll-smooth antialiased;
     color: var(--ink);
-    background-color: var(--sheet);
-    scrollbar-color: var(--canal) var(--sheet);
-    caret-color: #f26b1d;
+    background-color: var(--page);
+    scrollbar-color: var(--slate) var(--page);
+    caret-color: var(--slate);
   }
 
   body {
-    @apply min-h-screen font-sans;
+    @apply min-h-screen font-sans text-[1.125rem] leading-relaxed;
   }
 
   ::selection {
-    background-color: var(--canal);
-    color: var(--on-canal);
+    background-color: var(--slate);
+    color: var(--on-slate);
   }
 
   h1, h2, h3, h4 {
-    @apply font-display uppercase;
+    @apply font-serif font-bold;
     text-wrap: balance;
   }
-  h1 { @apply text-4xl leading-none tracking-tight; }
-  h2 { @apply text-3xl leading-none; }
-  h3 { @apply text-xl leading-tight; }
-  h4 { @apply text-lg leading-tight; }
+  h1 { @apply text-4xl leading-[1.05]; }
+  h2 { @apply text-3xl leading-tight; }
+  h3 { @apply text-2xl leading-tight; }
+  h4 { @apply text-xl leading-tight; }
   h5 { @apply text-lg font-medium; }
   h6 { @apply text-base font-medium; }
 
   a {
-    @apply text-canal underline-offset-4 hover:underline;
-    text-decoration-thickness: 1.5px;
+    @apply text-slate underline-offset-4 hover:underline;
   }
 
   img {
@@ -111,8 +103,9 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #f26b1d;
-    outline-offset: 2px;
+    outline: 2px solid var(--slate);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   table {
@@ -120,54 +113,65 @@
   }
 }
 
-/* ─── Sheet components ──────────────────────────────────────────────────────── */
+/* ─── Magazine components ───────────────────────────────────────────────────── */
 @layer components {
-  /* Title-block field: the sheet's control. Square, ruled, lettered. */
-  .field {
-    @apply inline-flex h-11 items-center justify-center gap-2 border-rule border-ink
-           px-4 font-label text-[0.95rem] uppercase tracking-[0.08em] text-ink
-           no-underline hover:no-underline transition-colors duration-150 cursor-pointer;
+  /* Buttons: the spread's two doors. */
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded px-5
+           font-sans text-base font-bold no-underline hover:no-underline
+           transition-colors duration-150 cursor-pointer;
   }
-  .field-teal {
-    @apply border-canal bg-canal text-on-canal hover:bg-canal-deep hover:border-canal-deep;
-  }
-  .field-flag {
-    @apply border-flag bg-flag text-[#10201f] hover:bg-flag-deep hover:border-flag-deep;
-  }
-  .field-ghost {
-    @apply bg-transparent hover:bg-ink hover:text-sheet;
-  }
-  .field-on-teal {
-    @apply border-on-canal text-on-canal hover:bg-on-canal hover:text-canal;
-  }
-
-  /* Data label inside a title-block cell. Never above a heading. */
-  .cell-label {
-    @apply block font-label text-[0.72rem] uppercase tracking-[0.16em] text-ink-2;
-  }
-
-  .rule-t { @apply border-t-rule border-ink; }
-  .rule-b { @apply border-b-rule border-ink; }
-  .rule-l { @apply border-l-rule border-ink; }
-  .rule-r { @apply border-r-rule border-ink; }
-
-  /* Legacy classes kept for pages not yet moved to the sheet. */
   .btn-primary {
-    @apply field field-flag;
+    @apply btn bg-orange text-[#1f2a33] hover:bg-orange-deep;
   }
   .btn-secondary {
-    @apply field field-ghost;
+    @apply btn bg-slate text-on-slate hover:bg-slate-deep;
   }
+  .btn-outline {
+    @apply btn border border-ink text-ink hover:bg-ink hover:text-page;
+  }
+  .btn-on-slate {
+    @apply btn border border-on-slate/70 text-on-slate hover:bg-on-slate hover:text-slate;
+  }
+
+  /* Boxed sidebar with a solid field and reversed type. */
+  .box-slate {
+    @apply rounded bg-slate p-6 text-on-slate shadow-lift;
+  }
+  .box-tint {
+    @apply rounded bg-page-2 p-6;
+  }
+
+  /* Standfirst, captions, folio dates. */
+  .standfirst {
+    @apply font-sans text-lg leading-snug text-ink sm:text-xl;
+  }
+  .caption {
+    @apply font-serif text-[0.95rem] italic leading-snug text-ink-2;
+  }
+  .folio {
+    @apply font-serif text-base text-ink-2;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.04em;
+  }
+  .dropcap::first-letter {
+    @apply float-left mr-2 font-serif text-[3.6rem] font-bold leading-[0.8] text-ink;
+    margin-top: 0.3rem;
+  }
+  .hairline {
+    @apply border-t border-hair;
+  }
+
+  /* Legacy classes kept for pages not yet moved to the spread. */
   .tag-pill {
-    @apply inline-block border-rule border-ink px-2 py-0.5 font-label text-xs uppercase tracking-[0.12em] text-ink;
+    @apply inline-block rounded bg-page-2 px-2 py-0.5 font-sans text-xs text-ink-2;
   }
   .card {
-    @apply border-rule border-ink bg-sheet p-6;
+    @apply rounded border border-hair bg-page p-6;
   }
   .prose-content {
     @apply prose max-w-none
-           prose-headings:font-display prose-headings:uppercase prose-headings:font-normal
-           prose-a:text-canal prose-a:no-underline hover:prose-a:underline
+           prose-a:text-slate prose-a:no-underline hover:prose-a:underline
            prose-strong:text-ink;
   }
   .dark .prose-content {

@@ -44,7 +44,7 @@ astro-template/
 ├── .impeccable/               ← design workflow config, surface briefs, review captures
 ├── public/
 │   ├── favicon.svg            ← place static assets here (images, fonts, etc.)
-│   └── fonts/                 ← self-hosted Routed Gothic + Atkinson Hyperlegible (OFL)
+│   └── fonts/                 ← self-hosted Vollkorn + Source Sans 3 (OFL)
 ├── src/
 │   ├── components/
 │   │   ├── BaseHead.astro     ← <head>: title, meta, OG, RSS autodiscovery

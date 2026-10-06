@@ -1,13 +1,13 @@
 ---
 /**
  * CanalProfile.astro
- * The Bear River Canal trail drawn as a stationed profile line. Horizontal on
- * desktop, vertical on phones, from one set of position variables.
+ * The Bear River Canal trail as a magazine figure: a stationed line, horizontal
+ * on desktop and vertical on phones, from one set of position variables.
  */
 import { STATIONS, SEGMENTS, GATES, AGREEMENT } from '@/features/trails/canal';
 
 interface Props {
-  /** Leader note tying the agreement bracket to the fencing figure. */
+  /** Note tying the agreement bracket to the fencing figure. */
   fencingNote: string;
 }
 
@@ -17,18 +17,18 @@ const openStretches = SEGMENTS.filter((s) => s.state === 'open').length;
 const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
 ---
 
-<div class="profile" role="group" aria-label="Bear River Canal trail profile">
+<div class="profile" role="group" aria-label="Bear River Canal trail figure">
   <p class="sr-only">
     From Crother Road to Placer Hills Road. {openStretches} open stretch, {gatedStretches} gated stretch,
     {GATES.length} gate sets. An agreement covers the gated three-quarter mile, which {fencingNote.toLowerCase()}.
   </p>
 
   <div class="track">
-    {SEGMENTS.map((s, i) => (
+    {SEGMENTS.map((s) => (
       <a
         href={s.href}
         class:list={['seg', `seg-${s.state}`]}
-        style={`--a:${s.from};--b:${s.to};--i:${i}`}
+        style={`--a:${s.from};--b:${s.to}`}
         aria-label={`${s.label} stretch: ${s.note}`}
       >
         <span class="seg-label">{s.label}</span>
@@ -62,7 +62,6 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
 </div>
 
 <style>
-  /* Shared geometry: --a and --b are fractions along the line. */
   .track {
     position: relative;
     width: 100%;
@@ -78,6 +77,7 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
   .agreement {
     display: block;
     text-decoration: none;
+    color: var(--ink);
   }
   .seg:hover,
   .seg:focus-visible,
@@ -87,13 +87,9 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
   .agreement:focus-visible {
     text-decoration: none;
   }
-  .seg {
-    color: var(--ink);
-    animation: draw 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 260ms);
-  }
   .seg-open {
-    background: var(--canal);
+    background: var(--sage);
+    border-radius: 3px;
   }
   .seg-label,
   .agreement-label,
@@ -104,23 +100,30 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
   .station-note {
     position: absolute;
     white-space: nowrap;
-    font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    line-height: 1;
-    animation: ink 600ms ease-out both;
-    animation-delay: 700ms;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    line-height: 1.1;
   }
-  .seg-label {
-    font-size: 1rem;
+  .seg-label,
+  .station-label {
+    font-family: 'Vollkorn', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.05rem;
     color: var(--ink);
   }
   .seg-note,
   .agreement-note,
   .station-note {
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
+    font-size: 0.85rem;
     color: var(--ink-2);
+  }
+  .agreement-label {
+    font-family: 'Vollkorn', Georgia, serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--slate);
+  }
+  .agreement-note {
+    color: var(--slate);
   }
   .seg:hover .seg-label,
   .seg:focus-visible .seg-label,
@@ -130,67 +133,51 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
   .station:focus-visible .station-label {
     text-decoration: underline;
     text-underline-offset: 4px;
-    text-decoration-thickness: 1.5px;
   }
   .agreement {
-    border: 2px solid #d9b24a;
-    animation: ink 600ms ease-out both;
-    animation-delay: 900ms;
+    border: 2px solid var(--slate);
+    border-radius: 4px 4px 0 0;
   }
-  /* Leader from the bracket to its note. */
   .agreement::before {
     content: '';
     position: absolute;
-    background: #d9b24a;
-  }
-  .agreement-label {
-    font-size: 0.9rem;
-    color: #6f5a17;
-  }
-  .agreement-note {
-    color: #6f5a17;
-  }
-  :global(.dark) .agreement-label,
-  :global(.dark) .agreement-note {
-    color: #e2c25f;
+    background: var(--slate);
   }
   .gate {
-    background: #f26b1d;
+    background: #e8792b;
+    border-radius: 2px;
   }
   .gate-label {
-    font-size: 0.78rem;
-    color: #9a3d06;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #b4561a;
   }
   :global(.dark) .gate-label {
-    color: #f58a4a;
+    color: #f3a06a;
   }
   .station {
     background: var(--ink);
-  }
-  .station-label {
-    font-size: 0.9rem;
-    color: var(--ink);
+    border-radius: 2px;
   }
 
-  /* Horizontal sheet, 640px and up. */
+  /* Horizontal figure, 640px and up. */
   @media (min-width: 640px) {
     .track {
-      height: 176px;
+      height: 180px;
     }
     .seg {
       left: calc(var(--a) * 100%);
       width: calc((var(--b) - var(--a)) * 100%);
-      top: 104px;
+      top: 106px;
       height: 6px;
-      transform-origin: left center;
     }
     .seg-gated {
-      background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 18px);
+      background: repeating-linear-gradient(90deg, var(--ink-2) 0 10px, transparent 10px 18px);
     }
     .seg-label {
       left: 10px;
       bottom: 0;
-      transform: translateY(-30px);
+      transform: translateY(-34px);
     }
     .seg-note {
       left: 10px;
@@ -200,7 +187,7 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
     .agreement {
       left: calc(var(--a) * 100% + 4px);
       width: calc((var(--b) - var(--a)) * 100% - 8px);
-      top: 50px;
+      top: 52px;
       height: 44px;
       border-bottom: 0;
     }
@@ -213,7 +200,7 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
     .agreement-label {
       left: 16px;
       right: 0;
-      top: -42px;
+      top: -44px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -226,18 +213,18 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
     }
     .gate {
       left: calc(var(--a) * 100% - 2px);
-      top: 100px;
+      top: 102px;
       width: 4px;
       height: 24px;
     }
     .gate-label {
       left: 50%;
-      top: 46px;
+      top: 48px;
       transform: translateX(-50%);
     }
     .station {
       left: calc(var(--a) * 100% - 1px);
-      top: 96px;
+      top: 98px;
       width: 2px;
       height: 22px;
     }
@@ -245,7 +232,7 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
       top: 32px;
     }
     .station-note {
-      top: 50px;
+      top: 54px;
     }
     .station:first-of-type .station-label,
     .station:first-of-type .station-note {
@@ -262,30 +249,31 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
     }
   }
 
-  /* Vertical sheet below 640px: the line runs down a left margin wide enough for gate labels. */
+  /* Vertical figure below 640px. */
   @media (max-width: 639px) {
     .track {
       height: 560px;
+      margin-bottom: 40px;
     }
     .seg {
       top: calc(var(--a) * 100%);
       height: calc((var(--b) - var(--a)) * 100%);
-      left: 64px;
+      left: 80px;
       width: 6px;
-      transform-origin: center top;
     }
     .seg-gated {
-      background: repeating-linear-gradient(180deg, var(--ink) 0 10px, transparent 10px 18px);
+      background: repeating-linear-gradient(180deg, var(--ink-2) 0 10px, transparent 10px 18px);
     }
     .seg-label {
-      left: 32px;
+      left: 24px;
       top: 50%;
       transform: translateY(-100%);
     }
     .seg-note {
-      left: 32px;
+      left: 24px;
       top: 50%;
-      transform: translateY(6px);
+      transform: translateY(8px);
+      font-size: 0.8rem;
     }
     .seg-gated .seg-label {
       top: 16%;
@@ -296,27 +284,26 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
     .agreement {
       top: calc(var(--a) * 100% + 4px);
       height: calc((var(--b) - var(--a)) * 100% - 8px);
-      left: 44px;
+      left: 60px;
       width: 12px;
       border-right: 0;
+      border-radius: 4px 0 0 4px;
     }
     .agreement::before {
-      left: 100%;
-      bottom: 52px;
-      width: 30px;
-      height: 2px;
+      display: none;
     }
     .agreement-label {
-      left: 32px;
-      width: 240px;
-      bottom: 44px;
+      left: 44px;
+      width: 220px;
+      bottom: 46px;
       top: auto;
       white-space: normal;
       line-height: 1.25;
     }
     .agreement-note {
-      left: 32px;
-      width: 240px;
+      left: 44px;
+      width: 220px;
+      font-size: 0.8rem;
       bottom: 16px;
       top: auto;
       white-space: normal;
@@ -324,7 +311,7 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
     }
     .gate {
       top: calc(var(--a) * 100% - 2px);
-      left: 52px;
+      left: 68px;
       height: 4px;
       width: 30px;
     }
@@ -336,65 +323,26 @@ const gatedStretches = SEGMENTS.filter((s) => s.state === 'gated').length;
     }
     .station {
       top: calc(var(--a) * 100% - 1px);
-      left: 56px;
+      left: 72px;
       height: 2px;
       width: 22px;
     }
     .station-label {
       left: 32px;
-      top: -6px;
+      top: -8px;
     }
     .station-note {
       left: 32px;
-      top: 12px;
+      top: 14px;
+      font-size: 0.8rem;
     }
     .station:last-of-type .station-label {
       top: auto;
-      bottom: -6px;
+      bottom: -8px;
     }
     .station:last-of-type .station-note {
       top: auto;
-      bottom: -24px;
-    }
-  }
-
-  @keyframes draw {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-  @media (max-width: 639px) {
-    @keyframes draw {
-      from {
-        transform: scaleY(0);
-      }
-      to {
-        transform: scaleY(1);
-      }
-    }
-  }
-  @keyframes ink {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .seg,
-    .agreement,
-    .seg-label,
-    .agreement-label,
-    .gate-label,
-    .station-label,
-    .seg-note,
-    .agreement-note,
-    .station-note {
-      animation: none;
+      bottom: -28px;
     }
   }
 </style>

@@ -43,8 +43,8 @@ test.describe('Home page', () => {
     await expect(page.getByRole('link', { name: 'Subscribe', exact: true }).first()).toBeVisible();
   });
 
-  test('draws the canal profile with open and gated stretches', async ({ page }) => {
-    const profile = page.getByRole('group', { name: /Bear River Canal trail profile/i });
+  test('draws the canal figure with open and gated stretches', async ({ page }) => {
+    const profile = page.getByRole('group', { name: /Bear River Canal trail figure/i });
     await expect(profile).toBeVisible();
     await expect(profile.getByRole('link', { name: /Open stretch/i })).toHaveAttribute('href', '#status');
     await expect(profile.getByRole('link', { name: /Gated stretch/i })).toHaveAttribute('href', '#status');
@@ -59,8 +59,14 @@ test.describe('Home page', () => {
   });
 
   test('lists recent updates with links to posts', async ({ page }) => {
-    const first = page.locator('#progress tbody a').first();
-    await expect(first).toHaveAttribute('href', /^\/blog\//);
+    const first = page.locator('#updates a[href^="/blog/"]').first();
+    await expect(first).toBeVisible();
+  });
+
+  test('states the mission and what a gift pays for in the first viewport', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/trail network/i);
+    const gift = page.getByRole('complementary', { name: /What your gift pays for/i });
+    await expect(gift.getByText('Surveyors')).toBeVisible();
   });
 
   test('dark mode toggle is present and functional', async ({ page }) => {
