@@ -32,6 +32,15 @@ test.describe('Donate page (/donate)', () => {
     await expect(progress).toContainText(/donations/i);
   });
 
+  test('leads with what, how, and why', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main.getByText('What', { exact: true })).toBeVisible();
+    await expect(main.getByText('How', { exact: true })).toBeVisible();
+    await expect(main.getByText('Why', { exact: true })).toBeVisible();
+    await expect(main).toContainText(/permanent legal easements/i);
+    await expect(main).toContainText(/foothills way of life/i);
+  });
+
   test('shows the story sections', async ({ page }) => {
     await expect(page.getByRole('heading', { name: /real progress since 2020/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /where you come in/i })).toBeVisible();
