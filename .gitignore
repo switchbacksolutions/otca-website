@@ -48,3 +48,7 @@ pnpm-debug.log*
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Impeccable transient artifacts
+.impeccable/review/
+.impeccable/live/*.log

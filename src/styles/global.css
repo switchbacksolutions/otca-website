@@ -2,118 +2,186 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Custom Properties ─────────────────────────────────────────────────── */
+/* ─── Fonts (self-hosted; CSP allows font-src 'self' only) ──────────────────── */
+@font-face {
+  font-family: 'Routed Gothic Wide';
+  src: url('/fonts/routed-gothic-wide.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Routed Gothic';
+  src: url('/fonts/routed-gothic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Routed Gothic Narrow';
+  src: url('/fonts/routed-gothic-narrow.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fonts/AtkinsonHyperlegible-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Sheet tokens ──────────────────────────────────────────────────────────── */
 :root {
-  --color-text: theme('colors.gray.900');
-  --color-bg: theme('colors.white');
-  --color-border: theme('colors.gray.200');
+  --sheet: #f4f5f2;
+  --sheet-2: #e6e9e3;
+  --ink: #10201f;
+  --ink-2: #44524f;
+  --canal: #176b78;
+  --canal-deep: #0f4f59;
+  --canal-tint: #d6e8ea;
+  --on-canal: #ffffff;
+
+  /* Legacy aliases still read by older components. */
+  --color-text: var(--ink);
+  --color-bg: var(--sheet);
+  --color-border: var(--ink);
 }
 
 .dark {
-  --color-text: theme('colors.gray.100');
-  --color-bg: theme('colors.gray.950');
-  --color-border: theme('colors.gray.700');
+  --sheet: #0c1a1b;
+  --sheet-2: #13282a;
+  --ink: #e8ece9;
+  --ink-2: #a9b7b4;
+  --canal: #3fa3b0;
+  --canal-deep: #6cc3ce;
+  --canal-tint: #123a3f;
+  --on-canal: #0c1a1b;
 }
 
-/* ─── Base resets & typography ──────────────────────────────────────────────── */
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
 @layer base {
   html {
     @apply scroll-smooth antialiased;
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    color: var(--ink);
+    background-color: var(--sheet);
+    scrollbar-color: var(--canal) var(--sheet);
+    caret-color: #f26b1d;
   }
 
   body {
     @apply min-h-screen font-sans;
   }
 
-  h1 { @apply text-4xl font-bold tracking-tight; }
-  h2 { @apply text-3xl font-semibold tracking-tight; }
-  h3 { @apply text-2xl font-semibold; }
-  h4 { @apply text-xl font-semibold; }
+  ::selection {
+    background-color: var(--canal);
+    color: var(--on-canal);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display uppercase;
+    text-wrap: balance;
+  }
+  h1 { @apply text-4xl leading-none tracking-tight; }
+  h2 { @apply text-3xl leading-none; }
+  h3 { @apply text-xl leading-tight; }
+  h4 { @apply text-lg leading-tight; }
   h5 { @apply text-lg font-medium; }
   h6 { @apply text-base font-medium; }
 
   a {
-    @apply text-brand-600 underline-offset-4 hover:underline dark:text-brand-400;
+    @apply text-canal underline-offset-4 hover:underline;
+    text-decoration-thickness: 1.5px;
   }
 
   img {
     @apply max-w-full h-auto;
   }
 
-  /* Focus visible for accessibility */
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    outline: 2px solid #f26b1d;
+    outline-offset: 2px;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* ─── Reusable component classes ────────────────────────────────────────────── */
+/* ─── Sheet components ──────────────────────────────────────────────────────── */
 @layer components {
-  /* Primary button */
+  /* Title-block field: the sheet's control. Square, ruled, lettered. */
+  .field {
+    @apply inline-flex h-11 items-center justify-center gap-2 border-rule border-ink
+           px-4 font-label text-[0.95rem] uppercase tracking-[0.08em] text-ink
+           no-underline hover:no-underline transition-colors duration-150 cursor-pointer;
+  }
+  .field-teal {
+    @apply border-canal bg-canal text-on-canal hover:bg-canal-deep hover:border-canal-deep;
+  }
+  .field-flag {
+    @apply border-flag bg-flag text-[#10201f] hover:bg-flag-deep hover:border-flag-deep;
+  }
+  .field-ghost {
+    @apply bg-transparent hover:bg-ink hover:text-sheet;
+  }
+  .field-on-teal {
+    @apply border-on-canal text-on-canal hover:bg-on-canal hover:text-canal;
+  }
+
+  /* Data label inside a title-block cell. Never above a heading. */
+  .cell-label {
+    @apply block font-label text-[0.72rem] uppercase tracking-[0.16em] text-ink-2;
+  }
+
+  .rule-t { @apply border-t-rule border-ink; }
+  .rule-b { @apply border-b-rule border-ink; }
+  .rule-l { @apply border-l-rule border-ink; }
+  .rule-r { @apply border-r-rule border-ink; }
+
+  /* Legacy classes kept for pages not yet moved to the sheet. */
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-md bg-brand-600 px-4 py-2
-           text-sm font-medium text-white dark:text-white shadow-sm
-           hover:bg-brand-700 focus:outline-none focus:ring-2
-           focus:ring-brand-500 focus:ring-offset-2
-           transition-colors duration-150 cursor-pointer;
+    @apply field field-flag;
   }
-
-  /* Secondary / outline button */
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white
-           px-4 py-2 text-sm font-medium text-gray-700 shadow-sm
-           hover:bg-gray-50 focus:outline-none focus:ring-2
-           focus:ring-brand-500 focus:ring-offset-2
-           dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200
-           dark:hover:bg-gray-700 transition-colors duration-150 cursor-pointer;
+    @apply field field-ghost;
   }
-
-  /* Tag / badge pill */
   .tag-pill {
-    @apply inline-block rounded-full bg-brand-100 px-3 py-0.5 text-xs font-medium
-           text-brand-800 dark:bg-brand-900 dark:text-brand-200;
+    @apply inline-block border-rule border-ink px-2 py-0.5 font-label text-xs uppercase tracking-[0.12em] text-ink;
   }
-
-  /* Card container */
   .card {
-    @apply rounded-xl border border-gray-200 bg-white p-6 shadow-sm
-           hover:shadow-md transition-shadow
-           dark:border-gray-700 dark:bg-gray-800;
+    @apply border-rule border-ink bg-sheet p-6;
   }
-
-  /* Prose wrapper for Markdown / MDX content */
   .prose-content {
-    @apply prose prose-gray max-w-none
-           prose-headings:font-semibold
-           prose-a:text-brand-600 prose-a:no-underline hover:prose-a:underline
-           prose-code:rounded prose-code:bg-brand-50 prose-code:px-1 prose-code:py-0.5
-           prose-code:text-brand-700 prose-code:before:content-none prose-code:after:content-none;
+    @apply prose max-w-none
+           prose-headings:font-display prose-headings:uppercase prose-headings:font-normal
+           prose-a:text-canal prose-a:no-underline hover:prose-a:underline
+           prose-strong:text-ink;
   }
-
   .dark .prose-content {
-    @apply text-gray-300 prose-code:bg-brand-900/40 prose-code:text-brand-300;
+    @apply prose-invert;
   }
 
-  .dark .prose-content :where(h1, h2, h3, h4, h5, h6),
-  .dark .prose-content strong {
-    color: theme('colors.white');
-  }
-
-  /* Visually hidden but accessible to screen readers */
   .sr-only {
     @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
     clip: rect(0, 0, 0, 0);
   }
 }
 
-/* ─── Utility extensions ────────────────────────────────────────────────────── */
+/* ─── Utilities ─────────────────────────────────────────────────────────────── */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .text-pretty {
-    text-wrap: pretty;
-  }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
 }

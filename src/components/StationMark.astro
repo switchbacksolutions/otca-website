@@ -1,0 +1,90 @@
+---
+/**
+ * StationMark.astro
+ * A thumbnail of the canal line that marks where a row's subject sits, so
+ * every section stays pinned to the station grid.
+ */
+import type { SegmentState } from '@/features/trails/canal';
+
+interface Props {
+  /** 0..1 start along the line; omit for a subject not on this sheet. */
+  from?: number;
+  to?: number;
+  state?: SegmentState | 'agreement';
+  label: string;
+  /** How an off-sheet subject reads: a visible table value, or a ghost line with sr-only text. */
+  offSheetText?: 'visible' | 'sr';
+}
+
+const { from, to, state = 'open', label, offSheetText = 'sr' } = Astro.props;
+const onSheet = typeof from === 'number' && typeof to === 'number';
+---
+
+<span class="mark" role="img" aria-label={label}>
+  {onSheet && <span class="mark-base"></span>}
+  {onSheet && (
+    <span class:list={['mark-seg', `mark-${state}`]} style={`left:${from * 100}%;width:${(to - from) * 100}%`}></span>
+  )}
+  {!onSheet && offSheetText === 'visible' && <span class="mark-off">Off sheet</span>}
+  {!onSheet && offSheetText === 'sr' && (
+    <>
+      <span class="mark-ghost"></span>
+      <span class="sr-only">Off sheet</span>
+    </>
+  )}
+</span>
+
+<style>
+  .mark {
+    position: relative;
+    display: block;
+    width: 4rem;
+    height: 14px;
+  }
+  .mark-base {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 2px;
+    background: var(--ink-2);
+    opacity: 0.4;
+  }
+  .mark-seg {
+    position: absolute;
+    top: 4px;
+    height: 6px;
+  }
+  .mark-open {
+    background: var(--canal);
+  }
+  .mark-gated {
+    background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 7px);
+  }
+  .mark-agreement {
+    top: 0;
+    height: 10px;
+    border: 2px solid #d9b24a;
+    border-bottom: 0;
+  }
+  .mark-ghost {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--ink-2) 0 3px, transparent 3px 7px);
+    opacity: 0.5;
+  }
+  .mark-off {
+    position: absolute;
+    left: 0;
+    top: -2px;
+    font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+</style>

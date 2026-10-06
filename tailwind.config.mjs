@@ -5,10 +5,26 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
+        display: ['Routed Gothic Wide', 'Routed Gothic', 'sans-serif'],
+        draft: ['Routed Gothic', 'sans-serif'],
+        label: ['Routed Gothic Narrow', 'Routed Gothic', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       colors: {
+        // Sheet tokens swap under .dark via CSS variables in global.css.
+        sheet: 'var(--sheet)',
+        'sheet-2': 'var(--sheet-2)',
+        ink: 'var(--ink)',
+        'ink-2': 'var(--ink-2)',
+        canal: 'var(--canal)',
+        'canal-deep': 'var(--canal-deep)',
+        'canal-tint': 'var(--canal-tint)',
+        'on-canal': 'var(--on-canal)',
+        flag: '#f26b1d',
+        'flag-deep': '#c9520f',
+        grass: '#d9b24a',
+        'grass-deep': '#a8862a',
         brand: {
           50:  '#fff7ed',
           100: '#ffedd5',
@@ -22,18 +38,21 @@ export default {
           900: '#7c2d12',
         },
       },
+      borderWidth: {
+        rule: '1.5px',
+      },
       typography: (theme) => ({
         DEFAULT: {
           css: {
-            color: theme('colors.gray.800'),
+            color: 'var(--ink)',
             a: {
-              color: theme('colors.brand.600'),
+              color: 'var(--canal)',
               '&:hover': {
-                color: theme('colors.brand.800'),
+                color: 'var(--canal-deep)',
               },
             },
             'h1, h2, h3, h4': {
-              color: theme('colors.gray.900'),
+              color: 'var(--ink)',
             },
             code: {
               color: theme('colors.brand.700'),
@@ -45,15 +64,15 @@ export default {
         },
         dark: {
           css: {
-            color: theme('colors.gray.200'),
+            color: 'var(--ink)',
             a: {
-              color: theme('colors.brand.400'),
+              color: 'var(--canal)',
               '&:hover': {
-                color: theme('colors.brand.200'),
+                color: 'var(--canal-deep)',
               },
             },
             'h1, h2, h3, h4': {
-              color: theme('colors.gray.100'),
+              color: 'var(--ink)',
             },
           },
         },

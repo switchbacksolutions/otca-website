@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-06T14:00:00-07:00",
+  "title": "Design System: Open Trails Community Alliance",
+  "extensions": {
+    "colorMeta": {
+      "canal": { "role": "primary", "displayName": "Canal Teal", "canonical": "#176b78", "cssVar": "--canal", "dark": "#3fa3b0", "tonalRamp": ["oklch(18% 0.05 207)", "oklch(28% 0.07 207)", "oklch(38% 0.08 207)", "oklch(48% 0.08 207)", "oklch(60% 0.08 207)", "oklch(72% 0.07 207)", "oklch(84% 0.05 207)", "oklch(95% 0.02 207)"] },
+      "canal-deep": { "role": "primary", "displayName": "Canal Deep", "canonical": "#0f4f59", "cssVar": "--canal-deep", "dark": "#6cc3ce", "tonalRamp": ["oklch(15% 0.04 207)", "oklch(25% 0.06 207)", "oklch(37% 0.07 207)", "oklch(48% 0.08 207)", "oklch(60% 0.08 207)", "oklch(72% 0.07 207)", "oklch(84% 0.05 207)", "oklch(95% 0.02 207)"] },
+      "canal-tint": { "role": "primary", "displayName": "Canal Tint", "canonical": "#d6e8ea", "cssVar": "--canal-tint", "dark": "#123a3f", "tonalRamp": ["oklch(18% 0.04 207)", "oklch(30% 0.05 207)", "oklch(42% 0.05 207)", "oklch(55% 0.05 207)", "oklch(68% 0.04 207)", "oklch(80% 0.03 207)", "oklch(91% 0.02 207)", "oklch(97% 0.01 207)"] },
+      "on-canal": { "role": "primary", "displayName": "On Canal", "canonical": "#ffffff", "cssVar": "--on-canal", "dark": "#0c1a1b", "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(39% 0 0)", "oklch(51% 0 0)", "oklch(63% 0 0)", "oklch(75% 0 0)", "oklch(87% 0 0)", "oklch(100% 0 0)"] },
+      "flag": { "role": "secondary", "displayName": "Flagging Orange", "canonical": "#f26b1d", "tonalRamp": ["oklch(20% 0.07 45)", "oklch(30% 0.10 45)", "oklch(42% 0.14 45)", "oklch(54% 0.17 45)", "oklch(68% 0.19 45)", "oklch(78% 0.14 45)", "oklch(88% 0.08 45)", "oklch(96% 0.03 45)"] },
+      "flag-deep": { "role": "secondary", "displayName": "Flag Deep", "canonical": "#c9520f", "tonalRamp": ["oklch(18% 0.06 45)", "oklch(28% 0.09 45)", "oklch(40% 0.13 45)", "oklch(52% 0.16 45)", "oklch(64% 0.17 45)", "oklch(76% 0.13 45)", "oklch(87% 0.08 45)", "oklch(95% 0.03 45)"] },
+      "flag-text": { "role": "secondary", "displayName": "Flag Text", "canonical": "#9a3d06", "dark": "#f58a4a", "note": "Hard-coded in CanalProfile.astro, not a :root custom property.", "tonalRamp": ["oklch(16% 0.05 45)", "oklch(26% 0.08 45)", "oklch(37% 0.11 45)", "oklch(48% 0.14 45)", "oklch(60% 0.16 45)", "oklch(72% 0.14 45)", "oklch(84% 0.09 45)", "oklch(95% 0.03 45)"] },
+      "grass": { "role": "tertiary", "displayName": "Dry-Grass Gold", "canonical": "#d9b24a", "note": "Literal value in CanalProfile.astro and StationMark.astro; also aliased as `grass` in tailwind.config.mjs.", "tonalRamp": ["oklch(20% 0.05 90)", "oklch(32% 0.08 90)", "oklch(44% 0.10 90)", "oklch(56% 0.12 90)", "oklch(68% 0.13 90)", "oklch(78% 0.13 90)", "oklch(88% 0.09 90)", "oklch(96% 0.03 90)"] },
+      "grass-text": { "role": "tertiary", "displayName": "Grass Text", "canonical": "#6f5a17", "dark": "#e2c25f", "note": "Hard-coded in CanalProfile.astro, not a :root custom property.", "tonalRamp": ["oklch(18% 0.04 90)", "oklch(28% 0.06 90)", "oklch(40% 0.08 90)", "oklch(52% 0.10 90)", "oklch(64% 0.12 90)", "oklch(76% 0.12 90)", "oklch(87% 0.08 90)", "oklch(95% 0.03 90)"] },
+      "sheet": { "role": "neutral", "displayName": "Sheet", "canonical": "#f4f5f2", "cssVar": "--sheet", "dark": "#0c1a1b", "tonalRamp": ["oklch(16% 0.01 190)", "oklch(28% 0.01 190)", "oklch(40% 0.01 150)", "oklch(52% 0.01 150)", "oklch(64% 0.01 130)", "oklch(76% 0.01 130)", "oklch(88% 0.005 120)", "oklch(97% 0.004 120)"] },
+      "sheet-2": { "role": "neutral", "displayName": "Sheet 2", "canonical": "#e6e9e3", "cssVar": "--sheet-2", "dark": "#13282a", "tonalRamp": ["oklch(18% 0.015 190)", "oklch(30% 0.012 190)", "oklch(42% 0.01 150)", "oklch(54% 0.01 150)", "oklch(66% 0.01 130)", "oklch(78% 0.008 130)", "oklch(88% 0.006 130)", "oklch(93% 0.006 130)"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#10201f", "cssVar": "--ink", "dark": "#e8ece9", "tonalRamp": ["oklch(15% 0.02 190)", "oklch(22% 0.02 190)", "oklch(34% 0.02 190)", "oklch(46% 0.02 190)", "oklch(58% 0.015 190)", "oklch(70% 0.01 190)", "oklch(84% 0.006 190)", "oklch(94% 0.004 190)"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#44524f", "cssVar": "--ink-2", "dark": "#a9b7b4", "tonalRamp": ["oklch(16% 0.015 190)", "oklch(26% 0.015 190)", "oklch(39% 0.015 190)", "oklch(50% 0.015 190)", "oklch(62% 0.012 190)", "oklch(76% 0.01 190)", "oklch(86% 0.008 190)", "oklch(95% 0.004 190)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home title-block headline only; 2.3rem base, 3rem at 640px, 3.6rem at 1024px, Routed Gothic Wide uppercase." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2; 1.875rem base, 2.25rem at 1024px; 3rem at 1024px on the teal field. Uppercase." },
+      "title": { "displayName": "Title", "purpose": "Stretch name inside a status row; h3 base style. Uppercase." },
+      "draft": { "displayName": "Draft value", "purpose": "Title-block cell values, fencing table, table dates, list numerals; Routed Gothic regular uppercase, tabular numerals in tables." },
+      "body": { "displayName": "Body", "purpose": "Reading text in Atkinson Hyperlegible, 30rem to 42rem measure, sentence case." },
+      "body-lead": { "displayName": "Body lead", "purpose": "Title-block subcopy and the fencing lead paragraph." },
+      "label": { "displayName": "Label", "purpose": "Fields (0.08em tracking), nav and footer links, status terms, profile stretch and station labels. Uppercase Routed Gothic Narrow." },
+      "cell-label": { "displayName": "Cell label", "purpose": "The dt inside a title-block cell, figure and table captions, column headers. Never above a heading." },
+      "note": { "displayName": "Note", "purpose": "Secondary line under a profile label; gate labels at 0.78rem." }
+    },
+    "fonts": [
+      { "family": "Routed Gothic Wide", "file": "/fonts/routed-gothic-wide.woff2", "weights": [400], "license": "OFL" },
+      { "family": "Routed Gothic", "file": "/fonts/routed-gothic.woff2", "weights": [400], "license": "OFL" },
+      { "family": "Routed Gothic Narrow", "file": "/fonts/routed-gothic-narrow.woff2", "weights": [400], "license": "OFL" },
+      { "family": "Atkinson Hyperlegible", "files": ["/fonts/AtkinsonHyperlegible-Regular.woff2", "/fonts/AtkinsonHyperlegible-Italic.woff2", "/fonts/AtkinsonHyperlegible-Bold.woff2"], "weights": [400, 700], "license": "OFL" }
+    ],
+    "shadows": [],
+    "strokes": [
+      { "name": "rule", "value": "1.5px solid var(--ink)", "purpose": "Every border, divider, field outline, image frame, section top." },
+      { "name": "trail-line", "value": "6px", "purpose": "The profile line; solid var(--canal) when open." },
+      { "name": "ghost-dash", "value": "repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 18px)", "purpose": "Gated stretch on the profile; 4px on 3px off at StationMark scale; 180deg on the vertical sheet." },
+      { "name": "station-tick", "value": "2px x 22px var(--ink)", "purpose": "A named road on the line." },
+      { "name": "gate-tick", "value": "4px x 24px #f26b1d", "purpose": "A gate set across the line." },
+      { "name": "agreement-bracket", "value": "2px solid #d9b24a, open toward the line", "purpose": "The signed-agreement stretch; 2px gold leader rising 40px to its note." },
+      { "name": "nav-active", "value": "2px solid #f26b1d bottom border", "purpose": "Current page in the header; 2px x 32px dash on the mobile row." }
+    ],
+    "focus": { "value": "outline: 2px solid #f26b1d; outline-offset: 2px", "purpose": "Every :focus-visible." },
+    "selection": { "value": "background var(--canal); color var(--on-canal)" },
+    "caret": { "value": "#f26b1d" },
+    "scrollbar": { "value": "scrollbar-color: var(--canal) var(--sheet)" },
+    "motion": [
+      { "name": "ease-draw", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The profile line drawing itself on load." },
+      { "name": "duration-draw", "value": "1100ms", "purpose": "One stretch of the line scaling in from its start." },
+      { "name": "stagger-draw", "value": "260ms", "purpose": "Delay per stretch, by index." },
+      { "name": "ink-fade", "value": "600ms ease-out", "purpose": "Labels and notes fading in; 700ms delay for labels, 900ms for the bracket." },
+      { "name": "field-hover", "value": "color, background-color 150ms", "purpose": "Fill change on fields, toggle, and nav links." },
+      { "name": "reduced-motion", "value": "animation: none", "purpose": "All profile animation removed under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px", "purpose": "Profile goes horizontal; header action fields appear; status rows go two-column." },
+      { "name": "md", "value": "768px", "purpose": "Desktop nav; three-way help strip; two-column outcomes." },
+      { "name": "lg", "value": "1024px", "purpose": "12-column section grids; profile band overlays the hero photo; display peaks at 3.6rem." }
+    ],
+    "container": { "maxWidth": "1400px", "gutter": "16px", "gutterSm": "24px" },
+    "pendingMigration": ["src/pages/about.astro", "src/pages/blog/index.astro", "src/layouts/BlogPostLayout.astro", "src/pages/donate.astro", "src/pages/donate/success.astro", "src/features/donations/DonationForm.astro", "src/features/donations/CampaignProgress.astro"]
+  },
+  "components": [
+    {
+      "name": "Teal Field (Subscribe)",
+      "kind": "button",
+      "refersTo": "field-teal",
+      "description": "Primary subscribe action; always paired with the flag field.",
+      "html": "<a class=\"ds-field ds-field-teal\" href=\"#\">Subscribe</a>",
+      "css": ".ds-field { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border: 1.5px solid var(--ink, #10201f); border-radius: 0; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.95rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #10201f); text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; } .ds-field:focus-visible { outline: 2px solid #f26b1d; outline-offset: 2px; } .ds-field-teal { border-color: var(--canal, #176b78); background: var(--canal, #176b78); color: var(--on-canal, #ffffff); } .ds-field-teal:hover { border-color: var(--canal-deep, #0f4f59); background: var(--canal-deep, #0f4f59); }"
+    },
+    {
+      "name": "Flag Field (Donate)",
+      "kind": "button",
+      "refersTo": "field-flag",
+      "description": "Donate action; orange fill with day ink text in both themes.",
+      "html": "<a class=\"ds-field ds-field-flag\" href=\"#\">Donate</a>",
+      "css": ".ds-field { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border: 1.5px solid var(--ink, #10201f); border-radius: 0; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.95rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #10201f); text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; } .ds-field:focus-visible { outline: 2px solid #f26b1d; outline-offset: 2px; } .ds-field-flag { border-color: #f26b1d; background: #f26b1d; color: #10201f; } .ds-field-flag:hover { border-color: #c9520f; background: #c9520f; }"
+    },
+    {
+      "name": "Ghost Field",
+      "kind": "button",
+      "refersTo": "field-ghost",
+      "description": "Tertiary action (All updates, Facebook); inverts to ink on hover.",
+      "html": "<a class=\"ds-field ds-field-ghost\" href=\"#\">All updates</a>",
+      "css": ".ds-field { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border: 1.5px solid var(--ink, #10201f); border-radius: 0; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.95rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #10201f); text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; } .ds-field:focus-visible { outline: 2px solid #f26b1d; outline-offset: 2px; } .ds-field-ghost { background: transparent; } .ds-field-ghost:hover { background: var(--ink, #10201f); color: var(--sheet, #f4f5f2); }"
+    },
+    {
+      "name": "On-Teal Field",
+      "kind": "button",
+      "refersTo": "field-on-teal",
+      "description": "Secondary action on the committed teal field.",
+      "html": "<div class=\"ds-teal-ground\"><a class=\"ds-field ds-field-on-teal\" href=\"#\">Get updates by email</a></div>",
+      "css": ".ds-teal-ground { display: inline-block; padding: 16px; background: var(--canal, #176b78); } .ds-field { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border: 1.5px solid var(--ink, #10201f); border-radius: 0; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.95rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #10201f); text-decoration: none; cursor: pointer; transition: color 150ms, background-color 150ms, border-color 150ms; } .ds-field:focus-visible { outline: 2px solid #f26b1d; outline-offset: 2px; } .ds-field-on-teal { border-color: var(--on-canal, #ffffff); color: var(--on-canal, #ffffff); background: transparent; } .ds-field-on-teal:hover { background: var(--on-canal, #ffffff); color: var(--canal, #176b78); }"
+    },
+    {
+      "name": "Icon Field (theme toggle)",
+      "kind": "button",
+      "refersTo": "icon-field",
+      "description": "44px square ruled button with a 20px 1.5px-stroke line icon.",
+      "html": "<button class=\"ds-icon-field\" type=\"button\" aria-label=\"Toggle dark mode\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z\"/></svg></button>",
+      "css": ".ds-icon-field { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1.5px solid var(--ink, #10201f); border-radius: 0; background: transparent; color: var(--ink, #10201f); cursor: pointer; transition: color 150ms, background-color 150ms; } .ds-icon-field:hover { background: var(--ink, #10201f); color: var(--sheet, #f4f5f2); } .ds-icon-field:focus-visible { outline: 2px solid #f26b1d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky 64px ruled strip: labels with a 2px orange active mark, the field pair, the toggle.",
+      "html": "<header class=\"ds-header\"><nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\" aria-current=\"page\">Home</a><a class=\"ds-nav-link\" href=\"#\">About Us</a><a class=\"ds-nav-link\" href=\"#\">Updates</a></nav><div class=\"ds-nav-actions\"><a class=\"ds-field ds-field-teal\" href=\"#\">Subscribe</a><a class=\"ds-field ds-field-flag\" href=\"#\">Donate</a></div></header>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 16px; background: var(--sheet, #f4f5f2); border-bottom: 1.5px solid var(--ink, #10201f); } .ds-nav { display: flex; align-self: stretch; gap: 24px; } .ds-nav-link { display: flex; align-items: center; padding-top: 2px; border-bottom: 2px solid transparent; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink, #10201f); text-decoration: none; transition: border-color 150ms; } .ds-nav-link:hover { border-bottom-color: var(--ink, #10201f); } .ds-nav-link-active { border-bottom-color: #f26b1d; } .ds-nav-link:focus-visible { outline: 2px solid #f26b1d; outline-offset: 2px; } .ds-nav-actions { display: flex; gap: 8px; margin-left: auto; } .ds-field { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1.5px solid var(--ink, #10201f); border-radius: 0; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.95rem; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: color 150ms, background-color 150ms, border-color 150ms; } .ds-field-teal { border-color: var(--canal, #176b78); background: var(--canal, #176b78); color: var(--on-canal, #ffffff); } .ds-field-teal:hover { border-color: var(--canal-deep, #0f4f59); background: var(--canal-deep, #0f4f59); } .ds-field-flag { border-color: #f26b1d; background: #f26b1d; color: #10201f; } .ds-field-flag:hover { border-color: #c9520f; background: #c9520f; }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "title-block",
+      "description": "Ruled sheet panel with a cell row; the home hero's title block.",
+      "html": "<div class=\"ds-title-block\"><div class=\"ds-title-block-body\"><h1 class=\"ds-display\">Meadow Vista's trails, kept open by neighbors.</h1><p class=\"ds-lead\">Hundreds of residents walk the Bear River Canal every week.</p></div><dl class=\"ds-cells\"><div class=\"ds-cell\"><dt class=\"ds-cell-label\">Org</dt><dd class=\"ds-cell-value\">OTCA</dd></div><div class=\"ds-cell\"><dt class=\"ds-cell-label\">Place</dt><dd class=\"ds-cell-value\">Meadow Vista, CA</dd></div><div class=\"ds-cell\"><dt class=\"ds-cell-label\">As of</dt><dd class=\"ds-cell-value\">Oct 5, 2026</dd></div></dl></div>",
+      "css": ".ds-title-block { max-width: 56rem; border: 1.5px solid var(--ink, #10201f); background: var(--sheet, #f4f5f2); color: var(--ink, #10201f); } .ds-title-block-body { padding: 24px; } .ds-display { margin: 0; font-family: 'Routed Gothic Wide', 'Routed Gothic', sans-serif; font-weight: 400; font-size: 2.3rem; line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; text-wrap: balance; } .ds-lead { margin: 20px 0 0; max-width: 38rem; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 1.125rem; line-height: 1.375; text-wrap: pretty; } .ds-cells { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1.5px solid var(--ink, #10201f); } .ds-cell { padding: 12px 16px; } .ds-cell + .ds-cell { border-left: 1.5px solid var(--ink, #10201f); } .ds-cell-label { display: block; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2, #44524f); } .ds-cell-value { margin: 4px 0 0; font-family: 'Routed Gothic', sans-serif; font-size: 1rem; line-height: 1; text-transform: uppercase; }"
+    },
+    {
+      "name": "Tag Pill",
+      "kind": "chip",
+      "refersTo": "tag-pill",
+      "description": "Square ruled tag; styled in this world, rendered only on pages pending migration.",
+      "html": "<span class=\"ds-tag\">placer-hills-road</span>",
+      "css": ".ds-tag { display: inline-block; padding: 2px 8px; border: 1.5px solid var(--ink, #10201f); border-radius: 0; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink, #10201f); }"
+    },
+    {
+      "name": "Canal Profile",
+      "kind": "custom",
+      "refersTo": "canal-profile",
+      "description": "The stationed profile line: open teal, gated ghost dash, orange gate ticks, gold agreement bracket with leader. Horizontal at 640px+.",
+      "html": "<div class=\"ds-track\"><a class=\"ds-seg ds-seg-open\" href=\"#\" style=\"--a:0;--b:0.6;--i:0\"><span class=\"ds-seg-label\">Open</span><span class=\"ds-note\">In community use since the 1940s.</span></a><a class=\"ds-seg ds-seg-gated\" href=\"#\" style=\"--a:0.6;--b:1;--i:1\"><span class=\"ds-seg-label\">Gated</span><span class=\"ds-note\">Two gate sets block access.</span></a><a class=\"ds-agreement\" href=\"#\" style=\"--a:0.6;--b:1\"><span class=\"ds-agreement-label\">3/4 mile · agreement signed</span><span class=\"ds-agreement-note\">Opens when fenced · $34,970 to go</span></a><span class=\"ds-gate\" style=\"--a:0.72\"><span class=\"ds-gate-label\">Gate</span></span><span class=\"ds-gate\" style=\"--a:0.78\"><span class=\"ds-gate-label\">Gate</span></span><a class=\"ds-station ds-station-first\" href=\"#\" style=\"--a:0\"><span class=\"ds-station-label\">Crother Road</span></a><a class=\"ds-station ds-station-mid\" href=\"#\" style=\"--a:0.6\"><span class=\"ds-station-label\">Meadow Gate Road</span></a><a class=\"ds-station ds-station-last\" href=\"#\" style=\"--a:1\"><span class=\"ds-station-label\">Placer Hills Road</span></a></div>",
+      "css": ".ds-track { position: relative; width: 100%; height: 176px; } .ds-seg, .ds-agreement, .ds-gate, .ds-station { position: absolute; text-decoration: none; } .ds-seg { left: calc(var(--a) * 100%); width: calc((var(--b) - var(--a)) * 100%); top: 104px; height: 6px; transform-origin: left center; animation: ds-draw 1100ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 260ms); } .ds-seg-open { background: var(--canal, #176b78); } .ds-seg-gated { background: repeating-linear-gradient(90deg, var(--ink, #10201f) 0 10px, transparent 10px 18px); } .ds-seg-label, .ds-note, .ds-agreement-label, .ds-agreement-note, .ds-gate-label, .ds-station-label { position: absolute; white-space: nowrap; font-family: 'Routed Gothic Narrow', 'Routed Gothic', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1; animation: ds-ink 600ms ease-out both; animation-delay: 700ms; } .ds-seg-label { left: 10px; bottom: 0; transform: translateY(-30px); font-size: 1rem; color: var(--ink, #10201f); } .ds-note { left: 10px; bottom: 0; transform: translateY(-14px); font-size: 0.8rem; color: var(--ink-2, #44524f); } .ds-seg:hover .ds-seg-label, .ds-seg:focus-visible .ds-seg-label, .ds-station:hover .ds-station-label, .ds-agreement:hover .ds-agreement-label { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } .ds-agreement { left: calc(var(--a) * 100% + 4px); width: calc((var(--b) - var(--a)) * 100% - 8px); top: 50px; height: 44px; border: 2px solid #d9b24a; border-bottom: 0; animation: ds-ink 600ms ease-out both; animation-delay: 900ms; } .ds-agreement::before { content: ''; position: absolute; left: 8px; bottom: 100%; width: 2px; height: 40px; background: #d9b24a; } .ds-agreement-label { left: 16px; top: -42px; font-size: 0.9rem; color: #6f5a17; } .ds-agreement-note { left: 16px; top: -24px; font-size: 0.8rem; color: #6f5a17; } .ds-gate { left: calc(var(--a) * 100% - 2px); top: 100px; width: 4px; height: 24px; background: #f26b1d; } .ds-gate-label { left: 50%; top: 46px; transform: translateX(-50%); font-size: 0.78rem; color: #9a3d06; } .ds-station { left: calc(var(--a) * 100% - 1px); top: 96px; width: 2px; height: 22px; background: var(--ink, #10201f); } .ds-station-label { top: 32px; font-size: 0.9rem; color: var(--ink, #10201f); } .ds-station-first .ds-station-label { left: 0; } .ds-station-mid .ds-station-label { left: 50%; transform: translateX(-50%); } .ds-station-last .ds-station-label { right: 0; } @keyframes ds-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } } @keyframes ds-ink { from { opacity: 0; } to { opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-seg, .ds-agreement, .ds-seg-label, .ds-note, .ds-agreement-label, .ds-agreement-note, .ds-gate-label, .ds-station-label { animation: none; } }"
+    },
+    {
+      "name": "Station Mark",
+      "kind": "custom",
+      "refersTo": "station-mark",
+      "description": "4rem thumbnail of the line pinning a row to its stretch; open, gated, agreement, or off-sheet ghost.",
+      "html": "<div class=\"ds-marks\"><span class=\"ds-mark\" role=\"img\" aria-label=\"Open stretch\"><span class=\"ds-mark-base\"></span><span class=\"ds-mark-seg ds-mark-open\" style=\"left:0;width:60%\"></span></span><span class=\"ds-mark\" role=\"img\" aria-label=\"Gated stretch\"><span class=\"ds-mark-base\"></span><span class=\"ds-mark-seg ds-mark-gated\" style=\"left:60%;width:40%\"></span></span><span class=\"ds-mark\" role=\"img\" aria-label=\"Agreement stretch\"><span class=\"ds-mark-base\"></span><span class=\"ds-mark-seg ds-mark-agreement\" style=\"left:60%;width:40%\"></span></span><span class=\"ds-mark\" role=\"img\" aria-label=\"Off sheet\"><span class=\"ds-mark-ghost\"></span></span></div>",
+      "css": ".ds-marks { display: flex; gap: 24px; } .ds-mark { position: relative; display: block; width: 4rem; height: 14px; } .ds-mark-base { position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--ink-2, #44524f); opacity: 0.4; } .ds-mark-seg { position: absolute; top: 4px; height: 6px; } .ds-mark-open { background: var(--canal, #176b78); } .ds-mark-gated { background: repeating-linear-gradient(90deg, var(--ink, #10201f) 0 4px, transparent 4px 7px); } .ds-mark-agreement { top: 0; height: 10px; border: 2px solid #d9b24a; border-bottom: 0; } .ds-mark-ghost { position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: repeating-linear-gradient(90deg, var(--ink-2, #44524f) 0 3px, transparent 3px 7px); opacity: 0.5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Canal Profile Sheet",
+    "overview": "The site is an engineering profile sheet of the Bear River Canal trail. The ground is drafting-film white, the drawing is ink, and the trail is a single stationed line that runs end to end across the page. Everything a visitor needs to know reads off that line: which stretch is open, where the gates stand, which stretch an agreement already covers, and what the fencing still costs. Controls are title-block fields, not buttons: square, ruled, lettered in single-stroke engineering type. Type is set in Routed Gothic for anything the drafter would letter (headlines, station labels, cell values, numerals) and in Atkinson Hyperlegible for anything a neighbor reads at length.\n\nDensity is that of a sheet, not a dashboard: generous margins (56px to 80px section padding), one 1400px drawing boundary, and rows separated by 1.5px ink rules instead of boxes. Color is committed sparingly. Teal is the trail where it is open and the one solid field on the page (the fencing section). Orange is a flag, used only for gate ticks, the active nav mark, the caret, focus, and the Donate action. Gold is the agreement bracket and nothing else. There are no drop shadows, no rounded corners, no gradients other than the dashed ghost line. Dark mode is the same sheet at night: ink ground, teal line, same rules, same geometry.\n\nConfirmed rejections from the direction contract: too slick or corporate, too activist, too rustic or kitsch, too quiet. The photo-beside-headline hero with three equal cards under it is refused on the home page.",
+    "keyCharacteristics": [
+      "One drawing boundary (1400px) and one station grid (0 to 1 fractions along the line) govern every section",
+      "Square corners everywhere; 1.5px ink rules do the work of borders, dividers, and card edges",
+      "Flat: no shadows, depth is tonal (sheet, sheet-2, teal field)",
+      "Routed Gothic Wide / regular / Narrow for display, draft values, and labels; Atkinson Hyperlegible for body",
+      "Teal is the committed field, orange is the flag, gold is the agreement; each has exactly one job",
+      "Motion is ink drawing itself: the line scales in, labels fade in; nothing slides",
+      "Closed stretches are ghosted (dashed ink), never omitted"
+    ],
+    "rules": [
+      { "name": "The One Field Rule", "body": "Canal teal is the only color allowed to fill a section. On a given page at most one section sits on the teal field; everything else is sheet or sheet-2.", "section": "colors" },
+      { "name": "The Flag Is A Tick Rule", "body": "Orange appears as a tick, a mark, an outline, or a field no taller than 44px. It never fills a panel, a card, a hero, or a heading.", "section": "colors" },
+      { "name": "The Gold Is The Agreement Rule", "body": "Gold means \"agreement signed\" and nothing else. It is drawn as a 2px bracket or leader, never as a fill or as body text.", "section": "colors" },
+      { "name": "The Night Sheet Rule", "body": "Dark mode swaps the sheet, ink, and canal custom properties and nothing else. Geometry, rules, and the orange and gold strokes stay identical.", "section": "colors" },
+      { "name": "The Letterer's Rule", "body": "Anything the drafter would hand-letter is Routed Gothic, uppercase, weight 400: headings, labels, numerals, cell values, captions. Anything a neighbor reads as prose is Atkinson Hyperlegible, sentence case. There is no bold heading and no uppercase paragraph.", "section": "typography" },
+      { "name": "The Cell Label Rule", "body": "The 0.72rem tracked cell label is a dt, a caption, or a column header. It sits inside a ruled cell or under a figure. It is never placed above a heading as a kicker.", "section": "typography" },
+      { "name": "The Balanced Heading Rule", "body": "Headings use text-wrap: balance; paragraphs use text-wrap: pretty.", "section": "typography" },
+      { "name": "The No Shadow Rule", "body": "box-shadow is not part of this world, including on hover, on sticky elements, and on panels over photography. Depth is a rule plus an opaque fill.", "section": "elevation" },
+      { "name": "The Three Tones Rule", "body": "Depth within a page is conveyed by stepping between sheet, sheet-2, and the teal field. There is no fourth surface tone.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do draw every edge as a 1.5px ink rule (`border-rule border-ink`, or `.rule-t` / `.rule-b` / `.rule-l` / `.rule-r`) and leave every corner at 0px.",
+      "Do present Subscribe and Donate as an equal pair, teal then orange, 44px tall, 8px apart, whenever either appears.",
+      "Do pin any claim about a stretch of trail to the station grid with a StationMark, or mark it \"Off sheet\"; ghost a closed stretch with the ink dash rather than leaving it out.",
+      "Do letter headings, labels, cell values, and numerals in Routed Gothic uppercase at weight 400, and set reading text in Atkinson Hyperlegible at 1rem with a 30rem to 42rem measure.",
+      "Do use the `--sheet`, `--ink`, and `--canal` custom properties (or their Tailwind aliases) for every color that must survive the night sheet; use orange and gold as strokes and ticks with their `-text` variants for adjacent labels.",
+      "Do keep the one teal field per page as the place the ask lives, with on-canal text, rules, and the on-teal ghost field for the secondary action.",
+      "Do animate only as ink drawing in (scale along the line, opacity on labels) with the exponential ease-out, and remove it under reduced motion."
+    ],
+    "donts": [
+      "Don't add `box-shadow`, `border-radius`, or gradients other than the dashed ghost line, including on hover, sticky elements, or panels over photographs.",
+      "Don't fill a panel, card, hero, or heading with orange, and don't set text in full-value orange; orange is a tick, a mark, a focus ring, a caret, or a 44px field.",
+      "Don't use gold for anything but the signed agreement, and never as a fill.",
+      "Don't place a cell label, eyebrow, or kicker above a heading; the cell label lives inside a ruled cell, under a figure, or as a table header.",
+      "Don't bold a heading or uppercase a paragraph; Routed Gothic has one weight and Atkinson is never uppercased.",
+      "Don't reach for the legacy `brand-*` orange ramp or rounded `card` styling from the pre-sheet pages; those are pending migration, not part of this world.",
+      "Don't introduce a fourth surface tone or a second filled section color; sheet, sheet-2, and canal are the only grounds."
+    ]
+  }
+}

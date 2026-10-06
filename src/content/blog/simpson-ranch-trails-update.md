@@ -8,6 +8,8 @@ tags:
   - trails
   - simpson-ranch
   - updates
+statusBefore: 'Simpson Ranch trails open to the public'
+statusAfter: 'Closed by UAIC for land management; Spring 2024 reopening possible'
 draft: false
 ---
 

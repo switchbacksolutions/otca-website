@@ -1,8 +1,7 @@
 ---
 /**
  * Footer.astro
- * ─────────────────────────────────────────────────────────────────────────────
- * Site-wide footer with copyright, navigation links, and an RSS link.
+ * The sheet's bottom border strip: organization, footer nav, copyright.
  */
 
 const year = new Date().getFullYear();
@@ -11,34 +10,36 @@ const FOOTER_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
   { href: '/blog', label: 'Updates' },
+  { href: '/donate', label: 'Donate' },
   { href: 'https://www.facebook.com/opentrailsca', label: 'Facebook', external: true },
   { href: '/rss.xml', label: 'RSS', external: true },
 ];
 ---
 
-<footer class="border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
-  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-    <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-      <!-- Site name -->
-      <p class="text-sm font-semibold text-gray-900 dark:text-white">
-        Open Trails Community Alliance
-      </p>
+<footer class="rule-t bg-sheet">
+  <div class="mx-auto max-w-[1400px] px-4 sm:px-6">
+    <div class="grid gap-y-6 py-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <p class="font-display text-lg uppercase leading-none text-ink">
+          Open Trails Community Alliance
+        </p>
+        <p class="mt-2 text-sm text-ink-2">
+          A volunteer-led group of neighbors in Meadow Vista, CA.
+        </p>
+      </div>
 
-      <!-- Footer navigation -->
       <nav aria-label="Footer navigation">
-        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 list-none m-0 p-0">
+        <ul class="m-0 flex flex-wrap gap-x-6 gap-y-2 list-none p-0">
           {FOOTER_LINKS.map(({ href, label, external }) => (
             <li>
               <a
                 href={href}
-                class="text-sm text-gray-500 no-underline hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
+                class="font-label text-[0.9rem] uppercase tracking-[0.1em] text-ink no-underline hover:underline"
                 rel={external ? 'noopener noreferrer' : undefined}
                 target={external ? '_blank' : undefined}
               >
                 {label}
-                {external && (
-                  <span class="sr-only">(opens in new tab)</span>
-                )}
+                {external && <span class="sr-only">(opens in new tab)</span>}
               </a>
             </li>
           ))}
@@ -46,12 +47,11 @@ const FOOTER_LINKS = [
       </nav>
     </div>
 
-    <!-- Copyright -->
-    <p class="mt-8 text-center text-xs text-gray-500 dark:text-gray-400">
-      &copy; {year} Open Trails Community Alliance. Meadow Vista, CA.
-    </p>
-    <p class="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">
-      Made by <a href="https://www.switchbacksolutions.net" class="underline hover:text-gray-600 dark:hover:text-gray-300 transition-colors" rel="noopener noreferrer" target="_blank">Switchback Solutions</a>
-    </p>
+    <div class="flex flex-col gap-2 rule-t py-4 text-xs text-ink-2 sm:flex-row sm:justify-between">
+      <p>&copy; {year} Open Trails Community Alliance. Meadow Vista, CA.</p>
+      <p>
+        Made by <a href="https://www.switchbacksolutions.net" class="text-ink-2 underline hover:text-ink" rel="noopener noreferrer" target="_blank">Switchback Solutions</a>
+      </p>
+    </div>
   </div>
 </footer>
