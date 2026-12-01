@@ -175,6 +175,15 @@ test.describe('Home page trail network map', () => {
     expect(box!.height).toBeGreaterThanOrEqual(11);
   });
 
+  test('home copy carries the letter: courtesy risk, volunteers, MVTA split', async ({ page }) => {
+    await expect(page.locator('#network')).toContainText('courtesy of landowners');
+    const how = page.locator('section', {
+      has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
+    });
+    await expect(how).toContainText('local volunteers');
+    await expect(how).toContainText('MVTA maintains the trails; OTCA works to make sure there are trails to maintain.');
+  });
+
   test('easement section says access comes at no risk or cost to owners', async ({ page }) => {
     const section = page.locator('section', {
       has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
