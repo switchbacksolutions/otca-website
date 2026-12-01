@@ -175,8 +175,8 @@ test.describe('Home page trail network map', () => {
     expect(box!.height).toBeGreaterThanOrEqual(11);
   });
 
-  test('home copy carries the letter: courtesy risk, volunteers, MVTA split', async ({ page }) => {
-    await expect(page.locator('#network')).toContainText('courtesy of landowners');
+  test('home copy carries the letter: single-gate risk, volunteers, MVTA split', async ({ page }) => {
+    await expect(page.locator('#network')).toContainText('end a community tradition with a single gate');
     const how = page.locator('section', {
       has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
     });
