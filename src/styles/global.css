@@ -2,190 +2,118 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Fonts (self-hosted; CSP allows font-src 'self' only) ──────────────────── */
-@font-face {
-  font-family: 'Vollkorn';
-  src: url('/fonts/Vollkorn.woff2') format('woff2');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Vollkorn';
-  src: url('/fonts/Vollkorn-Italic.woff2') format('woff2');
-  font-weight: 400 900;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  src: url('/fonts/SourceSans3.woff2') format('woff2');
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  src: url('/fonts/SourceSans3-Italic.woff2') format('woff2');
-  font-weight: 200 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* ─── Page tokens ───────────────────────────────────────────────────────────── */
+/* ─── CSS Custom Properties ─────────────────────────────────────────────────── */
 :root {
-  --page: #fdfcfa;
-  --page-2: #f3f1ec;
-  --ink: #1f2a33;
-  --ink-2: #4b5560;
-  --hair: rgba(31, 42, 51, 0.2);
-  --slate: #2f4f6f;
-  --slate-deep: #243d56;
-  --on-slate: #ffffff;
-  --sage: #6f8463;
-  --sage-tint: #e7ece2;
-
-  /* Legacy aliases still read by older components. */
-  --color-text: var(--ink);
-  --color-bg: var(--page);
-  --color-border: var(--hair);
+  --color-text: theme('colors.gray.900');
+  --color-bg: theme('colors.white');
+  --color-border: theme('colors.gray.200');
 }
 
 .dark {
-  --page: #14212b;
-  --page-2: #1b2b37;
-  --ink: #eef1ee;
-  --ink-2: #b4bec6;
-  --hair: rgba(238, 241, 238, 0.22);
-  --slate: #3b6388;
-  --slate-deep: #2f4f6f;
-  --on-slate: #ffffff;
-  --sage: #86997a;
-  --sage-tint: #243127;
+  --color-text: theme('colors.gray.100');
+  --color-bg: theme('colors.gray.950');
+  --color-border: theme('colors.gray.700');
 }
 
-/* ─── Base ──────────────────────────────────────────────────────────────────── */
+/* ─── Base resets & typography ──────────────────────────────────────────────── */
 @layer base {
   html {
     @apply scroll-smooth antialiased;
-    color: var(--ink);
-    background-color: var(--page);
-    scrollbar-color: var(--slate) var(--page);
-    caret-color: var(--slate);
+    color: var(--color-text);
+    background-color: var(--color-bg);
   }
 
   body {
-    @apply min-h-screen font-sans text-[1.125rem] leading-relaxed;
+    @apply min-h-screen font-sans;
   }
 
-  ::selection {
-    background-color: var(--slate);
-    color: var(--on-slate);
-  }
-
-  h1, h2, h3, h4 {
-    @apply font-serif font-bold;
-    text-wrap: balance;
-  }
-  h1 { @apply text-4xl leading-[1.05]; }
-  h2 { @apply text-3xl leading-tight; }
-  h3 { @apply text-2xl leading-tight; }
-  h4 { @apply text-xl leading-tight; }
+  h1 { @apply text-4xl font-bold tracking-tight; }
+  h2 { @apply text-3xl font-semibold tracking-tight; }
+  h3 { @apply text-2xl font-semibold; }
+  h4 { @apply text-xl font-semibold; }
   h5 { @apply text-lg font-medium; }
   h6 { @apply text-base font-medium; }
 
   a {
-    @apply text-slate underline-offset-4 hover:underline;
+    @apply text-brand-600 underline-offset-4 hover:underline dark:text-brand-400;
   }
 
   img {
     @apply max-w-full h-auto;
   }
 
+  /* Focus visible for accessibility */
   *:focus-visible {
-    outline: 2px solid var(--slate);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  table {
-    font-variant-numeric: tabular-nums;
+    @apply outline-2 outline-offset-2 outline-brand-500;
   }
 }
 
-/* ─── Magazine components ───────────────────────────────────────────────────── */
+/* ─── Reusable component classes ────────────────────────────────────────────── */
 @layer components {
-  /* Buttons: the spread's two doors. */
-  .btn {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded px-5
-           font-sans text-base font-bold no-underline hover:no-underline
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-brand-600 px-4 py-2
+           text-sm font-medium text-white dark:text-white shadow-sm
+           hover:bg-brand-700 focus:outline-none focus:ring-2
+           focus:ring-brand-500 focus:ring-offset-2
            transition-colors duration-150 cursor-pointer;
   }
-  .btn-primary {
-    @apply btn bg-orange text-[#1f2a33] hover:bg-orange-deep;
-  }
+
+  /* Secondary / outline button */
   .btn-secondary {
-    @apply btn bg-slate text-on-slate hover:bg-slate-deep;
-  }
-  .btn-outline {
-    @apply btn border border-ink text-ink hover:bg-ink hover:text-page;
-  }
-  .btn-on-slate {
-    @apply btn border border-on-slate/70 text-on-slate hover:bg-on-slate hover:text-slate;
-  }
-
-  /* Boxed sidebar with a solid field and reversed type. */
-  .box-slate {
-    @apply rounded bg-slate p-6 text-on-slate shadow-lift;
-  }
-  .box-tint {
-    @apply rounded bg-page-2 p-6;
+    @apply inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white
+           px-4 py-2 text-sm font-medium text-gray-700 shadow-sm
+           hover:bg-gray-50 focus:outline-none focus:ring-2
+           focus:ring-brand-500 focus:ring-offset-2
+           dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200
+           dark:hover:bg-gray-700 transition-colors duration-150 cursor-pointer;
   }
 
-  /* Standfirst, captions, folio dates. */
-  .standfirst {
-    @apply font-sans text-lg leading-snug text-ink sm:text-xl;
-  }
-  .caption {
-    @apply font-serif text-[0.95rem] italic leading-snug text-ink-2;
-  }
-  .folio {
-    @apply font-serif text-base text-ink-2;
-    font-variant-caps: small-caps;
-    letter-spacing: 0.04em;
-  }
-  .dropcap::first-letter {
-    @apply float-left mr-2 font-serif text-[3.6rem] font-bold leading-[0.8] text-ink;
-    margin-top: 0.3rem;
-  }
-  .hairline {
-    @apply border-t border-hair;
-  }
-
-  /* Legacy classes kept for pages not yet moved to the spread. */
+  /* Tag / badge pill */
   .tag-pill {
-    @apply inline-block rounded bg-page-2 px-2 py-0.5 font-sans text-xs text-ink-2;
-  }
-  .card {
-    @apply rounded border border-hair bg-page p-6;
-  }
-  .prose-content {
-    @apply prose max-w-none
-           prose-a:text-slate prose-a:no-underline hover:prose-a:underline
-           prose-strong:text-ink;
-  }
-  .dark .prose-content {
-    @apply prose-invert;
+    @apply inline-block rounded-full bg-brand-100 px-3 py-0.5 text-xs font-medium
+           text-brand-800 dark:bg-brand-900 dark:text-brand-200;
   }
 
+  /* Card container */
+  .card {
+    @apply rounded-xl border border-gray-200 bg-white p-6 shadow-sm
+           hover:shadow-md transition-shadow
+           dark:border-gray-700 dark:bg-gray-800;
+  }
+
+  /* Prose wrapper for Markdown / MDX content */
+  .prose-content {
+    @apply prose prose-gray max-w-none
+           prose-headings:font-semibold
+           prose-a:text-brand-600 prose-a:no-underline hover:prose-a:underline
+           prose-code:rounded prose-code:bg-brand-50 prose-code:px-1 prose-code:py-0.5
+           prose-code:text-brand-700 prose-code:before:content-none prose-code:after:content-none;
+  }
+
+  .dark .prose-content {
+    @apply text-gray-300 prose-code:bg-brand-900/40 prose-code:text-brand-300;
+  }
+
+  .dark .prose-content :where(h1, h2, h3, h4, h5, h6),
+  .dark .prose-content strong {
+    color: theme('colors.white');
+  }
+
+  /* Visually hidden but accessible to screen readers */
   .sr-only {
     @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
     clip: rect(0, 0, 0, 0);
   }
 }
 
-/* ─── Utilities ─────────────────────────────────────────────────────────────── */
+/* ─── Utility extensions ────────────────────────────────────────────────────── */
 @layer utilities {
-  .text-balance { text-wrap: balance; }
-  .text-pretty { text-wrap: pretty; }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
 }

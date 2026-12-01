@@ -1,8 +1,9 @@
 ---
 /**
  * Header.astro
- * The spread's masthead: logo, small-caps section nav, the two action
- * buttons, and the theme toggle. Active link is marked from the pathname.
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Site-wide header with navigation links and a dark-mode toggle.
+ * The active link is highlighted based on the current URL pathname.
  */
 
 const NAV_LINKS = [
@@ -10,9 +11,6 @@ const NAV_LINKS = [
   { href: '/about', label: 'About Us' },
   { href: '/blog', label: 'Updates' },
 ];
-
-const SUBSCRIBE_URL =
-  'https://opentrailsca.us7.list-manage.com/subscribe?u=296297a150b398407e64a37ea&id=9dcbc5c4d7';
 
 const pathname = new URL(Astro.request.url).pathname;
 
@@ -22,34 +20,41 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-50 border-b border-hair bg-page/95 backdrop-blur-sm">
-  <div class="mx-auto flex h-16 max-w-[1200px] items-center gap-4 px-4 sm:px-6">
-    <a href="/" class="flex shrink-0 items-center no-underline hover:no-underline" aria-label="Open Trails Community Alliance home">
+<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur dark:border-gray-700 dark:bg-gray-900/90">
+  <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+    <!-- Logo / site name -->
+    <a
+      href="/"
+      class="flex items-center gap-3 no-underline group"
+    >
       <img
         src="/images/otca-logo.png"
-        alt="Open Trails Community Alliance"
-        class="h-9 w-auto object-contain dark:hidden"
+        alt="OTCA logo"
+        class="h-10 w-auto object-contain dark:hidden"
         width="272"
         height="40"
       />
       <img
         src="/images/otca-logo-dark.png"
-        alt="Open Trails Community Alliance"
-        class="hidden h-9 w-auto object-contain dark:block"
+        alt="OTCA logo"
+        class="hidden h-10 w-auto object-contain dark:block"
         width="254"
         height="40"
       />
     </a>
 
-    <nav aria-label="Main navigation" class="hidden md:ml-4 md:block">
-      <ul class="m-0 flex list-none items-center gap-6 p-0">
+    <!-- Desktop navigation -->
+    <nav aria-label="Main navigation" class="hidden sm:block">
+      <ul class="flex items-center gap-6 list-none m-0 p-0">
         {NAV_LINKS.map(({ href, label }) => (
           <li>
             <a
               href={href}
               class:list={[
-                'folio !text-ink text-lg no-underline transition-colors hover:!text-slate hover:no-underline',
-                isActive(href) ? 'border-b-2 border-orange' : 'border-b-2 border-transparent',
+                'text-sm font-medium no-underline transition-colors',
+                isActive(href)
+                  ? 'text-brand-600 dark:text-brand-400'
+                  : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white',
               ]}
               aria-current={isActive(href) ? 'page' : undefined}
             >
@@ -60,69 +65,140 @@ function isActive(href: string): boolean {
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-2">
-      <div class="hidden items-center gap-2 sm:flex">
-        <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          Subscribe
-        </a>
-        <a href="/donate" class="btn-primary">Donate</a>
-      </div>
+    <!-- CTA buttons (desktop) -->
+    <div class="hidden sm:flex items-center gap-2">
+      <a
+        href="https://opentrailsca.us7.list-manage.com/subscribe?u=296297a150b398407e64a37ea&id=9dcbc5c4d7"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary text-sm py-1.5 px-3"
+      >
+        Subscribe
+      </a>
+      <a
+        href="/donate"
+        class="btn-primary text-sm py-1.5 px-3"
+      >
+        Donate
+      </a>
+    </div>
 
+    <!-- Right side controls -->
+    <div class="flex items-center gap-2">
+      <!-- Dark mode toggle -->
       <button
         id="theme-toggle"
         type="button"
         aria-label="Toggle dark mode"
-        class="flex h-11 w-11 items-center justify-center rounded-full border border-hair text-ink transition-colors hover:bg-page-2"
+        class="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white transition-colors"
       >
-        <svg id="icon-sun" class="hidden h-5 w-5 dark:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg
+          id="icon-sun"
+          class="hidden h-5 w-5 dark:block"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
         </svg>
-        <svg id="icon-moon" class="h-5 w-5 dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <!-- Moon icon (shown in light mode) -->
+        <svg
+          id="icon-moon"
+          class="h-5 w-5 dark:hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
         </svg>
       </button>
 
+      <!-- Hamburger button (mobile only) -->
       <button
         id="mobile-menu-toggle"
         type="button"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="flex h-11 w-11 items-center justify-center rounded-full border border-hair text-ink transition-colors hover:bg-page-2 md:hidden"
+        class="sm:hidden rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white transition-colors"
       >
-        <svg id="icon-hamburger" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <!-- Hamburger icon -->
+        <svg
+          id="icon-hamburger"
+          class="h-5 w-5"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
         </svg>
-        <svg id="icon-close" class="hidden h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <!-- Close icon -->
+        <svg
+          id="icon-close"
+          class="hidden h-5 w-5"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-hair bg-page md:hidden">
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden sm:hidden border-t border-gray-200 dark:border-gray-700"
+  >
     <nav aria-label="Mobile navigation">
-      <ul class="m-0 list-none p-0">
+      <ul class="list-none m-0 p-0 px-4 py-3 flex flex-col gap-1">
         {NAV_LINKS.map(({ href, label }) => (
-          <li class="border-b border-hair">
+          <li>
             <a
               href={href}
               class:list={[
-                'folio flex items-center justify-between px-4 py-4 text-xl !text-ink no-underline hover:no-underline sm:px-6',
-                isActive(href) ? 'bg-page-2' : 'hover:bg-page-2',
+                'block rounded-md px-3 py-2 text-sm font-medium no-underline transition-colors',
+                isActive(href)
+                  ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400'
+                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white',
               ]}
               aria-current={isActive(href) ? 'page' : undefined}
             >
               {label}
-              {isActive(href) && <span class="h-0.5 w-8 bg-orange" aria-hidden="true"></span>}
             </a>
           </li>
         ))}
       </ul>
     </nav>
-    <div class="grid grid-cols-2 gap-2 px-4 py-4 sm:hidden sm:px-6">
-      <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary">Subscribe</a>
-      <a href="/donate" class="btn-primary">Donate</a>
+    <div class="border-t border-gray-200 dark:border-gray-700 px-4 py-3 flex flex-col gap-2">
+      <a
+        href="https://opentrailsca.us7.list-manage.com/subscribe?u=296297a150b398407e64a37ea&id=9dcbc5c4d7"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary text-sm text-center"
+      >
+        Subscribe to Updates
+      </a>
+      <a
+        href="/donate"
+        class="btn-primary text-sm text-center"
+      >
+        Donate
+      </a>
     </div>
   </div>
 </header>
@@ -157,6 +233,7 @@ function isActive(href: string): boolean {
     iconClose?.classList.toggle('hidden', !isOpen);
   });
 
+  // Close mobile menu when a nav link is clicked
   mobileMenu?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mobileMenu.classList.add('hidden');

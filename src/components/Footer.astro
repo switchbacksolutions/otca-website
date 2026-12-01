@@ -1,7 +1,8 @@
 ---
 /**
  * Footer.astro
- * The back page: organization line, section nav, copyright, on the slate field.
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Site-wide footer with copyright, navigation links, and an RSS link.
  */
 
 const year = new Date().getFullYear();
@@ -10,32 +11,34 @@ const FOOTER_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
   { href: '/blog', label: 'Updates' },
-  { href: '/donate', label: 'Donate' },
   { href: 'https://www.facebook.com/opentrailsca', label: 'Facebook', external: true },
   { href: '/rss.xml', label: 'RSS', external: true },
 ];
 ---
 
-<footer class="bg-slate text-on-slate">
-  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
-    <div class="grid gap-y-6 py-10 md:grid-cols-[1fr_auto] md:items-center">
-      <div>
-        <p class="font-serif text-2xl font-bold leading-tight">Open Trails Community Alliance</p>
-        <p class="mt-1 text-on-slate/80">A volunteer-led group of neighbors in Meadow Vista, CA.</p>
-      </div>
+<footer class="border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
+      <!-- Site name -->
+      <p class="text-sm font-semibold text-gray-900 dark:text-white">
+        Open Trails Community Alliance
+      </p>
 
+      <!-- Footer navigation -->
       <nav aria-label="Footer navigation">
-        <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 list-none m-0 p-0">
           {FOOTER_LINKS.map(({ href, label, external }) => (
             <li>
               <a
                 href={href}
-                class="folio !text-on-slate text-lg no-underline hover:underline"
+                class="text-sm text-gray-500 no-underline hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
                 rel={external ? 'noopener noreferrer' : undefined}
                 target={external ? '_blank' : undefined}
               >
                 {label}
-                {external && <span class="sr-only">(opens in new tab)</span>}
+                {external && (
+                  <span class="sr-only">(opens in new tab)</span>
+                )}
               </a>
             </li>
           ))}
@@ -43,11 +46,12 @@ const FOOTER_LINKS = [
       </nav>
     </div>
 
-    <div class="flex flex-col gap-2 border-t border-on-slate/25 py-4 text-sm text-on-slate/80 sm:flex-row sm:justify-between">
-      <p>&copy; {year} Open Trails Community Alliance. Meadow Vista, CA.</p>
-      <p>
-        Made by <a href="https://www.switchbacksolutions.net" class="!text-on-slate underline" rel="noopener noreferrer" target="_blank">Switchback Solutions</a>
-      </p>
-    </div>
+    <!-- Copyright -->
+    <p class="mt-8 text-center text-xs text-gray-500 dark:text-gray-400">
+      &copy; {year} Open Trails Community Alliance. Meadow Vista, CA.
+    </p>
+    <p class="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">
+      Made by <a href="https://www.switchbacksolutions.net" class="underline hover:text-gray-600 dark:hover:text-gray-300 transition-colors" rel="noopener noreferrer" target="_blank">Switchback Solutions</a>
+    </p>
   </div>
 </footer>

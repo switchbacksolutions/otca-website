@@ -1,6 +1,10 @@
 /**
  * tests/e2e/home.spec.ts
+ * ─────────────────────────────────────────────────────────────────────────────
  * Playwright E2E tests for the home page (/).
+ *
+ * Run: npm run test:e2e
+ * Run in UI mode: npm run test:e2e:ui
  */
 
 import { test, expect } from '@playwright/test';
@@ -15,66 +19,84 @@ test.describe('Home page', () => {
     expect(response.status()).toBe(200);
   });
 
-  test('has the site title and meta description', async ({ page }) => {
-    await expect(page).toHaveTitle(/Open Trails Community Alliance/);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+  test('displays the site name in the header', async ({ page }) => {
+    await expect(page.getByRole('banner')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Astro Template' }).first()).toBeVisible();
   });
 
-  test('has canonical, OG, and RSS links', async ({ page }) => {
+  test('has a visible main navigation', async ({ page }) => {
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    await expect(nav).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Blog' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'About' })).toBeVisible();
+  });
+
+  test('has a page title', async ({ page }) => {
+    await expect(page).toHaveTitle(/Astro Template/);
+  });
+
+  test('has a meta description', async ({ page }) => {
+    const metaDescription = page.locator('meta[name="description"]');
+    await expect(metaDescription).toHaveAttribute('content', /.+/);
+  });
+
+  test('has canonical and OG meta tags', async ({ page }) => {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:description"]')).toHaveCount(1);
+  });
+
+  test('has an RSS autodiscovery link', async ({ page }) => {
     const rssLink = page.locator('link[type="application/rss+xml"]');
+    await expect(rssLink).toHaveCount(1);
     await expect(rssLink).toHaveAttribute('href', '/rss.xml');
   });
 
-  test('has landmarks and main navigation', async ({ page }) => {
-    await expect(page.getByRole('banner')).toBeVisible();
-    await expect(page.getByRole('main')).toBeVisible();
-    await expect(page.getByRole('contentinfo')).toBeVisible();
-
-    const nav = page.getByRole('navigation', { name: 'Main navigation' });
-    await expect(nav.getByRole('link', { name: 'About Us' })).toHaveAttribute('href', '/about');
-    await expect(nav.getByRole('link', { name: 'Updates' })).toHaveAttribute('href', '/blog');
+  test('shows a hero section with call-to-action links', async ({ page }) => {
+    const hero = page.locator('section').first();
+    await expect(hero.getByRole('link', { name: /blog/i })).toBeVisible();
+    await expect(hero.getByRole('link', { name: /about/i })).toBeVisible();
   });
 
-  test('shows the headline and both actions', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Meadow Vista/i);
-    await expect(page.getByRole('link', { name: 'Donate', exact: true }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Subscribe', exact: true }).first()).toBeVisible();
+  test('shows the features / what\'s included section', async ({ page }) => {
+    await expect(page.getByText(/what's included/i)).toBeVisible();
+    await expect(page.getByText(/Astro \+ TypeScript/i)).toBeVisible();
+    await expect(page.getByText(/Tailwind CSS/i)).toBeVisible();
   });
 
-  test('draws the canal figure with open and gated stretches', async ({ page }) => {
-    const profile = page.getByRole('group', { name: /Bear River Canal trail figure/i });
-    await expect(profile).toBeVisible();
-    await expect(profile.getByRole('link', { name: /Open stretch/i })).toHaveAttribute('href', '#status');
-    await expect(profile.getByRole('link', { name: /Gated stretch/i })).toHaveAttribute('href', '#status');
-    await expect(profile.getByRole('link', { name: /agreement signed/i })).toHaveAttribute('href', '#fencing');
-  });
-
-  test('shows the fencing fund figures from campaign.json', async ({ page }) => {
-    const fencing = page.locator('#fencing');
-    await expect(fencing.getByRole('heading', { level: 2 })).toContainText(/Fencing is the last step/i);
-    await expect(fencing.getByRole('progressbar')).toHaveAttribute('aria-valuenow', /\d+/);
-    await expect(fencing.getByRole('row', { name: /Goal/ })).toContainText('$');
-  });
-
-  test('lists recent updates with links to posts', async ({ page }) => {
-    const first = page.locator('#updates a[href^="/blog/"]').first();
-    await expect(first).toBeVisible();
-  });
-
-  test('states the mission and what a gift pays for in the first viewport', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/trail network/i);
-    const gift = page.getByRole('complementary', { name: /What your gift pays for/i });
-    await expect(gift.getByText('Surveyors')).toBeVisible();
+  test('has a footer with copyright text', async ({ page }) => {
+    const footer = page.getByRole('contentinfo');
+    await expect(footer).toBeVisible();
+    await expect(footer).toContainText('Astro Template');
   });
 
   test('dark mode toggle is present and functional', async ({ page }) => {
     const toggle = page.getByRole('button', { name: /toggle dark mode/i });
     await expect(toggle).toBeVisible();
+
+    // Toggle on
     await toggle.click();
     await expect(page.locator('html')).toHaveClass(/dark/);
+
+    // Toggle off
     await toggle.click();
     await expect(page.locator('html')).not.toHaveClass(/dark/);
+  });
+
+  test('is accessible — no obvious ARIA violations', async ({ page }) => {
+    // Ensure key landmark roles are present
+    await expect(page.getByRole('banner')).toBeVisible();      // <header>
+    await expect(page.getByRole('main')).toBeVisible();         // implied by sections? no — check for main
+    await expect(page.getByRole('contentinfo')).toBeVisible(); // <footer>
+  });
+
+  test('navigation links point to correct paths', async ({ page }) => {
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+
+    const blogLink = nav.getByRole('link', { name: 'Blog' });
+    await expect(blogLink).toHaveAttribute('href', '/blog');
+
+    const aboutLink = nav.getByRole('link', { name: 'About' });
+    await expect(aboutLink).toHaveAttribute('href', '/about');
   });
 });

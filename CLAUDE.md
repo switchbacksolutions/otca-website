@@ -40,24 +40,19 @@ astro-template/
 ├── .env.example               ← documented env vars (never commit .env)
 ├── .gitignore
 ├── netlify/functions/         ← Stripe checkout session + webhook (Mailchimp opt-in)
-├── PRODUCT.md                 ← product truth for design work (Impeccable)
-├── .impeccable/               ← design workflow config, surface briefs, review captures
 ├── public/
-│   ├── favicon.svg            ← place static assets here (images, fonts, etc.)
-│   └── fonts/                 ← self-hosted Vollkorn + Source Sans 3 (OFL)
+│   └── favicon.svg            ← place static assets here (images, fonts, etc.)
 ├── src/
 │   ├── components/
 │   │   ├── BaseHead.astro     ← <head>: title, meta, OG, RSS autodiscovery
 │   │   ├── Header.astro       ← sticky nav + dark-mode toggle
 │   │   ├── Footer.astro       ← copyright + footer nav
-│   │   ├── CanalProfile.astro ← stationed trail profile line (home page band)
 │   │   └── FormattedDate.astro← <time> element with ISO datetime attribute
 │   ├── content/
 │   │   ├── config.ts          ← Zod schema for the "blog" collection
 │   │   └── blog/              ← .md / .mdx blog posts
 │   ├── features/
-│   │   ├── donations/         ← Stripe form, goal meter, campaign.json (goal/raised)
-│   │   └── trails/canal.ts    ← Bear River Canal stations, segments, gates (not to scale)
+│   │   └── donations/         ← Stripe form, goal meter, campaign.json (goal/raised)
 │   ├── layouts/
 │   │   ├── BaseLayout.astro   ← HTML shell: BaseHead + Header + slot + Footer
 │   │   └── BlogPostLayout.astro← hero image, post header, prose, back-link
@@ -382,7 +377,6 @@ On Netlify, set variables in **Site settings → Environment variables**.
 | Add reusable component | Create `src/components/MyComponent.astro` |
 | Update site URL | Edit `site` in `astro.config.mjs` |
 | Update nav links | Edit `NAV_LINKS` in `src/components/Header.astro` |
-| Update trail status on the home profile | Edit `src/features/trails/canal.ts` |
 | Update footer links | Edit `FOOTER_LINKS` in `src/components/Footer.astro` |
 | Add redirect | Append `[[redirects]]` block in `netlify.toml` |
 | Add CMS field | Update `_inputs` in `cloudcannon.config.yml` + Zod schema |

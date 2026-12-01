@@ -7,8 +7,6 @@ pubDate: '2021-09-01'
 tags:
   - updates
   - placer-hills-road
-statusBefore: 'Gated at Placer Hills Road'
-statusAfter: 'Owners in talks with OTCA; reopening expected late 2021 or early 2022'
 draft: false
 ---
 

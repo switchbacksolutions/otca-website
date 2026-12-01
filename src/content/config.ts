@@ -23,12 +23,6 @@ const blog = defineCollection({
 
     /** When true the post is excluded from builds and the RSS feed */
     draft: z.boolean().default(false),
-
-    /** Trail state this update replaced, shown on the home revisions table */
-    statusBefore: z.string().optional(),
-
-    /** Trail state after this update */
-    statusAfter: z.string().optional(),
   }),
 });
 

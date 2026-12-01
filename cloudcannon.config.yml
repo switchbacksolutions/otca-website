@@ -129,16 +129,6 @@ _inputs:
     label: Draft
     comment: When checked, this post is excluded from the build and RSS feed.
 
-  statusBefore:
-    type: text
-    label: Trail status before this update
-    comment: Optional. Shown on the home page revisions table as the state this update replaced.
-
-  statusAfter:
-    type: text
-    label: Trail status after this update
-    comment: Optional. Shown on the home page revisions table.
-
 # ─── _structures — define how array items are built in the editor ────────────
 _structures:
   tags:

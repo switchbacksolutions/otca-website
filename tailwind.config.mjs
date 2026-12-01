@@ -5,24 +5,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
-        serif: ['Vollkorn', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       colors: {
-        // Page tokens swap under .dark via CSS variables in global.css.
-        page: 'var(--page)',
-        'page-2': 'var(--page-2)',
-        ink: 'var(--ink)',
-        'ink-2': 'var(--ink-2)',
-        hair: 'var(--hair)',
-        slate: 'var(--slate)',
-        'slate-deep': 'var(--slate-deep)',
-        'on-slate': '#ffffff',
-        sage: 'var(--sage)',
-        'sage-tint': 'var(--sage-tint)',
-        orange: '#e8792b',
-        'orange-deep': '#c9621c',
         brand: {
           50:  '#fff7ed',
           100: '#ffedd5',
@@ -36,36 +22,38 @@ export default {
           900: '#7c2d12',
         },
       },
-      boxShadow: {
-        lift: '0 2px 6px rgba(31, 42, 51, 0.12), 0 12px 32px rgba(31, 42, 51, 0.16)',
-      },
-      typography: () => ({
+      typography: (theme) => ({
         DEFAULT: {
           css: {
-            color: 'var(--ink)',
-            fontSize: '1.0625rem',
-            lineHeight: '1.65',
+            color: theme('colors.gray.800'),
             a: {
-              color: 'var(--slate)',
-              '&:hover': { color: 'var(--slate-deep)' },
+              color: theme('colors.brand.600'),
+              '&:hover': {
+                color: theme('colors.brand.800'),
+              },
             },
             'h1, h2, h3, h4': {
-              color: 'var(--ink)',
-              fontFamily: 'Vollkorn, Georgia, serif',
-              fontWeight: '700',
-            },
-            blockquote: {
-              fontFamily: 'Vollkorn, Georgia, serif',
-              fontStyle: 'italic',
-              borderLeftWidth: '1px',
-              borderLeftColor: 'var(--hair)',
-              color: 'var(--ink)',
+              color: theme('colors.gray.900'),
             },
             code: {
-              color: 'var(--ink)',
-              backgroundColor: 'var(--page-2)',
+              color: theme('colors.brand.700'),
+              backgroundColor: theme('colors.brand.50'),
               padding: '0.2em 0.4em',
               borderRadius: '0.25rem',
+            },
+          },
+        },
+        dark: {
+          css: {
+            color: theme('colors.gray.200'),
+            a: {
+              color: theme('colors.brand.400'),
+              '&:hover': {
+                color: theme('colors.brand.200'),
+              },
+            },
+            'h1, h2, h3, h4': {
+              color: theme('colors.gray.100'),
             },
           },
         },
