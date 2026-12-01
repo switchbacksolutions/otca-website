@@ -47,18 +47,21 @@ astro-template/
 │   │   ├── BaseHead.astro     ← <head>: title, meta, OG, RSS autodiscovery
 │   │   ├── Header.astro       ← sticky nav + dark-mode toggle
 │   │   ├── Footer.astro       ← copyright + footer nav
+│   │   ├── TrailOverviewMap.astro ← home page trail network map (build-time SVG, no JS)
 │   │   └── FormattedDate.astro← <time> element with ISO datetime attribute
 │   ├── content/
 │   │   ├── config.ts          ← Zod schema for the "blog" collection
 │   │   └── blog/              ← .md / .mdx blog posts
 │   ├── features/
-│   │   └── donations/         ← Stripe form, goal meter, campaign.json (goal/raised)
+│   │   ├── donations/         ← Stripe form, goal meter, campaign.json (goal/raised)
+│   │   └── trails/            ← network.geojson (trail lines + status), network.ts, svgMap.ts
 │   ├── layouts/
 │   │   ├── BaseLayout.astro   ← HTML shell: BaseHead + Header + slot + Footer
 │   │   └── BlogPostLayout.astro← hero image, post header, prose, back-link
 │   ├── pages/
 │   │   ├── index.astro        ← home page: hero + recent posts + features
 │   │   ├── about.astro        ← about page
+│   │   ├── trails.astro       ← zoomable trail map (MapLibre + OpenFreeMap; only page with map JS)
 │   │   ├── donate.astro       ← one-time donation page with funding goal
 │   │   ├── donate/success.astro ← post-checkout thank-you
 │   │   ├── blog/
@@ -377,6 +380,7 @@ On Netlify, set variables in **Site settings → Environment variables**.
 | Add reusable component | Create `src/components/MyComponent.astro` |
 | Update site URL | Edit `site` in `astro.config.mjs` |
 | Update nav links | Edit `NAV_LINKS` in `src/components/Header.astro` |
+| Update a trail's status on the maps | Edit `properties.status` in `src/features/trails/network.geojson` |
 | Update footer links | Edit `FOOTER_LINKS` in `src/components/Footer.astro` |
 | Add redirect | Append `[[redirects]]` block in `netlify.toml` |
 | Add CMS field | Update `_inputs` in `cloudcannon.config.yml` + Zod schema |

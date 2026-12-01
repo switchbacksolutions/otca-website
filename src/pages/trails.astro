@@ -1,0 +1,163 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  TRAILS,
+  STATUS_META,
+  STATUS_ORDER,
+  PARTIAL_NETWORK_NOTE,
+  type TrailStatus,
+} from '@/features/trails/network';
+
+// Lighter dark-mode hexes match TrailOverviewMap so headings keep contrast on gray-900.
+const HEADING: Record<TrailStatus, string> = {
+  unsecured: 'text-[#a8231b] dark:text-[#f2877b]',
+  secured: 'text-[#4f7a3a] dark:text-[#7fb069]',
+  roadside: 'text-[#c95a4b] dark:text-[#f0a89e]',
+};
+---
+
+<BaseLayout
+  title="Meadow Vista trail map"
+  description="Which Meadow Vista trails are protected by an easement, and which could close."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Meadow Vista trail map</h1>
+    <p class="mt-3 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
+      Which Meadow Vista trails are protected, and which could close.
+    </p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_20rem]">
+      <div
+        id="trail-map"
+        class="relative h-[70vh] min-h-[22rem] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800"
+      >
+        <noscript>
+          <p class="p-6 text-gray-600 dark:text-gray-400">
+            Turn on JavaScript to see the interactive map.
+          </p>
+        </noscript>
+      </div>
+
+      <aside class="rounded-2xl bg-gray-50 p-5 dark:bg-gray-900" aria-label="Map legend">
+        {STATUS_ORDER.map((status) => (
+          <section class="mb-6">
+            <h2 class:list={['text-lg font-semibold', HEADING[status]]}>
+              {STATUS_META[status].label}
+            </h2>
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{STATUS_META[status].meaning}</p>
+            <ul class="mt-2">
+              {TRAILS.filter((t) => t.status === status).map((t) => (
+                <li>
+                  <button
+                    type="button"
+                    data-trail={t.name}
+                    class="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left text-gray-800 hover:bg-gray-200/70 focus-visible:bg-gray-200/70 dark:text-gray-200 dark:hover:bg-gray-800 dark:focus-visible:bg-gray-800"
+                  >
+                    <span
+                      class="grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold text-white"
+                      style={`background: ${STATUS_META[status].color}`}
+                      aria-hidden="true"
+                    >
+                      {t.number}
+                    </span>
+                    {t.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p class="text-xs text-gray-500 dark:text-gray-400">{PARTIAL_NETWORK_NOTE}</p>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import maplibregl from 'maplibre-gl';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+  import {
+    TRAILS,
+    STATUS_META,
+    MAP_MAX_ZOOM,
+    bbox,
+    labelPoint,
+    trailFeatureCollection,
+    type Trail,
+  } from '@/features/trails/network';
+
+  const WIDTH = { unsecured: 5, secured: 4, roadside: 4 };
+
+  const boundsOf = (trails: Trail[]) => {
+    const [w, s, e, n] = bbox(trails);
+    return new maplibregl.LngLatBounds([w, s], [e, n]);
+  };
+
+  const map = new maplibregl.Map({
+    container: 'trail-map',
+    style: 'https://tiles.openfreemap.org/styles/positron',
+    bounds: boundsOf(TRAILS),
+    fitBoundsOptions: { padding: 30 },
+    maxZoom: MAP_MAX_ZOOM,
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+  map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
+
+  map.on('load', () => {
+    map.addSource('trails', { type: 'geojson', data: trailFeatureCollection(), promoteId: 'name' });
+    const width = [
+      'match',
+      ['get', 'status'],
+      'unsecured', WIDTH.unsecured,
+      'secured', WIDTH.secured,
+      WIDTH.roadside,
+    ];
+    const lineLayout = { 'line-cap': 'round', 'line-join': 'round' } as const;
+    map.addLayer({
+      id: 'trail-casing',
+      type: 'line',
+      source: 'trails',
+      layout: lineLayout,
+      paint: { 'line-color': '#ffffff', 'line-width': ['+', width, 3] as any },
+    });
+    map.addLayer({
+      id: 'trail-lines',
+      type: 'line',
+      source: 'trails',
+      layout: lineLayout,
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-width': [
+          'case',
+          ['boolean', ['feature-state', 'hi'], false],
+          ['+', width, 5],
+          width,
+        ] as any,
+      },
+    });
+  });
+
+  for (const t of TRAILS) {
+    const pin = document.createElement('div');
+    pin.textContent = String(t.number);
+    pin.title = t.name;
+    pin.className =
+      'grid h-6 w-6 place-items-center rounded-full border-2 border-white text-xs font-bold text-white shadow';
+    pin.style.background = STATUS_META[t.status].color;
+    new maplibregl.Marker({ element: pin }).setLngLat(labelPoint(t)).addTo(map);
+  }
+
+  const highlight = (name: string, hi: boolean) => {
+    if (map.getSource('trails')) map.setFeatureState({ source: 'trails', id: name }, { hi });
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-trail]')) {
+    const name = button.dataset.trail!;
+    const trail = TRAILS.find((t) => t.name === name)!;
+    button.addEventListener('mouseenter', () => highlight(name, true));
+    button.addEventListener('focus', () => highlight(name, true));
+    button.addEventListener('mouseleave', () => highlight(name, false));
+    button.addEventListener('blur', () => highlight(name, false));
+    button.addEventListener('click', () => map.fitBounds(boundsOf([trail]), { padding: 50 }));
+  }
+</script>
