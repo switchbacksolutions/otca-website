@@ -73,15 +73,15 @@ _inputs:
     label: Fundraising goal (USD)
     comment: Total amount the campaign needs. Shown on /donate.
 
-  raised:
+  offlineRaised:
     type: number
-    label: Amount raised (USD)
-    comment: Combined total from all donation channels. Update by hand.
+    label: Offline amount raised (USD)
+    comment: Checks, cash, and past GoFundMe gifts only. Online donations are added automatically from Stripe.
 
-  donationCount:
+  offlineDonations:
     type: number
-    label: Number of donations
-    comment: Shown under the progress bar on /donate.
+    label: Number of offline donations
+    comment: Count of the offline gifts above. Online donations are counted automatically.
 
   title:
     type: text

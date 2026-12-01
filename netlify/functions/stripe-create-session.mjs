@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { DONATION_SOURCE } from '../../src/features/donations/donationTotal.mjs';
 
 export const handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -48,6 +49,7 @@ export const handler = async (event) => {
       customer_email: email,
       billing_address_collection: 'required',
       metadata: {
+        source: DONATION_SOURCE,
         firstName,
         lastName,
         newsletterOptIn: newsletterOptIn ? 'true' : 'false',

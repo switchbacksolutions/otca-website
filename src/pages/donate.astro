@@ -3,6 +3,20 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DonationForm from '@/features/donations/DonationForm.astro';
 import CampaignProgress from '@/features/donations/CampaignProgress.astro';
 import campaign from '@/features/donations/campaign.json';
+import Stripe from 'stripe';
+import { combineTotals, fetchStripeTotal } from '@/features/donations/donationTotal.mjs';
+
+// Bake in the online total as of this deploy so the meter is right without JS.
+let online = null;
+const key = (process.env.STRIPE_SECRET_KEY ?? '').trim();
+if (key) {
+  try {
+    online = await fetchStripeTotal(new Stripe(key));
+  } catch (err) {
+    console.warn('Build-time donation total failed, showing offline figures:', (err as Error).message);
+  }
+}
+const totals = combineTotals(campaign, online);
 ---
 
 <BaseLayout
@@ -126,9 +140,9 @@ import campaign from '@/features/donations/campaign.json';
       <aside class="order-first lg:order-none" aria-label="Donate">
         <div class="card hover:shadow-sm lg:sticky lg:top-24">
           <CampaignProgress
-            goal={campaign.goal}
-            raised={campaign.raised}
-            donationCount={campaign.donationCount}
+            goal={totals.goal}
+            raised={totals.raised}
+            donationCount={totals.donationCount}
           />
           <hr class="my-6 border-gray-200 dark:border-gray-700" />
           <DonationForm presets={[25, 50, 100, 250]} organizationName="OTCA" allowMonthly={false} allowNewsletter={false} />

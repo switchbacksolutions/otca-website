@@ -1,17 +1,18 @@
 ---
 /**
  * CampaignProgress.astro
- * Fundraising goal meter. Figures come from campaign.json, which editors
- * update by hand because Stripe is only one of several donation channels.
+ * Fundraising goal meter. Renders the totals from the last deploy, then swaps in
+ * live figures from the campaign-total function (offline + Stripe).
  */
 
 interface Props {
   goal: number;
   raised: number;
   donationCount: number;
+  liveTotalPath?: string;
 }
 
-const { goal, raised, donationCount } = Astro.props;
+const { goal, raised, donationCount, liveTotalPath = '/.netlify/functions/campaign-total' } = Astro.props;
 
 const percent = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
 const usd = new Intl.NumberFormat('en-US', {
@@ -21,10 +22,12 @@ const usd = new Intl.NumberFormat('en-US', {
 });
 ---
 
-<div data-testid="campaign-progress">
+<div data-testid="campaign-progress" data-live-total-path={liveTotalPath}>
   <p class="text-gray-900 dark:text-white">
-    <span class="text-3xl font-bold tracking-tight">{usd.format(raised)}</span>
-    <span class="ml-1 text-base text-gray-600 dark:text-gray-400">raised of {usd.format(goal)} goal</span>
+    <span class="text-3xl font-bold tracking-tight" data-campaign="raised">{usd.format(raised)}</span>
+    <span class="ml-1 text-base text-gray-600 dark:text-gray-400">
+      raised of <span data-campaign="goal">{usd.format(goal)}</span> goal
+    </span>
   </p>
 
   <div
@@ -34,12 +37,43 @@ const usd = new Intl.NumberFormat('en-US', {
     aria-valuemin="0"
     aria-valuemax="100"
     aria-valuenow={percent}
+    data-campaign="bar"
   >
     <div class="h-full rounded-full bg-brand-600 dark:bg-brand-500" style={`width: ${percent}%`}></div>
   </div>
 
   <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-    <span class="font-semibold text-gray-900 dark:text-white">{donationCount.toLocaleString('en-US')}</span>
-    donations · {percent}% of goal
+    <span class="font-semibold text-gray-900 dark:text-white" data-campaign="count">{donationCount.toLocaleString('en-US')}</span>
+    donations · <span data-campaign="percent">{percent}</span>% of goal
   </p>
 </div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-testid="campaign-progress"]');
+  const path = root?.dataset.liveTotalPath;
+
+  if (root && path) {
+    const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const set = (name: string, text: string) => {
+      const el = root.querySelector(`[data-campaign="${name}"]`);
+      if (el) el.textContent = text;
+    };
+
+    fetch(path)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((t: { goal: number; raised: number; donationCount: number } | null) => {
+        if (!t) return;
+        const percent = t.goal > 0 ? Math.min(100, Math.round((t.raised / t.goal) * 100)) : 0;
+        set('raised', usd.format(t.raised));
+        set('goal', usd.format(t.goal));
+        set('count', t.donationCount.toLocaleString('en-US'));
+        set('percent', String(percent));
+        const bar = root.querySelector<HTMLElement>('[data-campaign="bar"]');
+        bar?.setAttribute('aria-valuenow', String(percent));
+        const fill = bar?.firstElementChild as HTMLElement | null;
+        if (fill) fill.style.width = `${percent}%`;
+      })
+      // The deploy-time figures stay on screen if the live fetch fails.
+      .catch(() => {});
+  }
+</script>

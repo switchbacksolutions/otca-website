@@ -1,4 +1,8 @@
 import Stripe from 'stripe';
+import { connectLambda, getStore } from '@netlify/blobs';
+import { BLOB_KEY, BLOB_STORE, fetchStripeTotal } from '../../src/features/donations/donationTotal.mjs';
+
+const RECOUNT_EVENTS = new Set(['checkout.session.completed', 'charge.refunded']);
 
 const addToMailchimp = async ({ email, firstName, lastName }) => {
   const apiKey = process.env.MAILCHIMP_API_KEY;
@@ -60,6 +64,18 @@ export const handler = async (event) => {
         // Don't fail the webhook — the payment succeeded even if newsletter fails
         console.error('Mailchimp subscription failed:', err.message);
       }
+    }
+  }
+
+  if (RECOUNT_EVENTS.has(stripeEvent.type)) {
+    try {
+      connectLambda(event);
+      const total = await fetchStripeTotal(stripe);
+      await getStore(BLOB_STORE).setJSON(BLOB_KEY, total);
+    } catch (err) {
+      // A non-2xx makes Stripe retry, so a failed recount heals itself.
+      console.error('Donation recount failed:', err.type ?? err.name, err.message);
+      return { statusCode: 500, body: 'Recount failed' };
     }
   }
 
