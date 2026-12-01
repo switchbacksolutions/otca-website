@@ -11,6 +11,13 @@
     // Only API calls run the Worker; pages are served as free static asset requests.
     "run_worker_first": ["/api/*"]
   },
+  // Keep the workers.dev URL and version preview URLs for testing.
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "opentrailsca.org", "custom_domain": true },
+    { "pattern": "www.opentrailsca.org", "custom_domain": true }
+  ],
   "kv_namespaces": [
     // Holds the online donation total that the Stripe webhook recounts.
     { "binding": "DONATIONS", "id": "b42ab7af14ee424097504657fac8169c" }
