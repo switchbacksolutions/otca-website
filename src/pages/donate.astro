@@ -1,27 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import DonationForm from '@/features/donations/DonationForm.astro';
-import CampaignProgress from '@/features/donations/CampaignProgress.astro';
-import campaign from '@/features/donations/campaign.json';
-import Stripe from 'stripe';
-import { combineTotals, fetchStripeTotal } from '@/features/donations/donationTotal.mjs';
-
-// Bake in the online total as of this deploy so the meter is right without JS.
-let online = null;
-const key = (process.env.STRIPE_SECRET_KEY ?? '').trim();
-if (key) {
-  try {
-    online = await fetchStripeTotal(new Stripe(key));
-  } catch (err) {
-    console.warn('Build-time donation total failed, showing offline figures:', (err as Error).message);
-  }
-}
-const totals = combineTotals(campaign, online);
 ---
 
 <BaseLayout
   title="Donate"
-  description="Development is erasing the trails around Meadow Vista. OTCA secures permanent legal easements so they stay open. Your gift pays for easements, fencing, legal review, and county fees."
+  description="Many trails around Meadow Vista were never put in writing and can close when land sells. OTCA secures recorded easements to keep them open. Your gift pays for that work."
   image="/images/canal-trail.jpg"
 >
   <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
@@ -31,11 +15,12 @@ const totals = combineTotals(campaign, online);
         One-time donation
       </p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl text-balance">
-        Help Us Open the Next Stretch of Meadow Vista's Community Trails
+        Protect and Reconnect the Trails of Meadow Vista and Surrounding Areas
       </h1>
       <p class="mt-4 text-lg text-gray-600 dark:text-gray-400 text-pretty">
-        Development is erasing the trails around Meadow Vista. We secure permanent legal
-        easements so they stay open for good. Your gift makes that possible.
+        Trails around Meadow Vista disappear when land sells, a gate goes up, or access was
+        never put in writing. We secure recorded easements so they stay open for good. Your
+        gift pays for that work.
       </p>
     </div>
 
@@ -57,21 +42,17 @@ const totals = combineTotals(campaign, online);
           <div class="grid gap-2 p-5 sm:grid-cols-[6rem_1fr] sm:gap-6">
             <dt class="text-sm font-bold uppercase tracking-wide text-brand-600 dark:text-brand-400">What</dt>
             <dd class="text-gray-800 dark:text-gray-200">
-              <strong class="text-gray-900 dark:text-white">Saving the trails around Meadow Vista</strong>
-              from being erased by development. These paths have served the community for more
-              than 50 years, and once a trail is lost to a gate or a subdivision it rarely comes back.
+              <strong class="text-gray-900 dark:text-white">Keeping the trails of Meadow Vista and surrounding areas open.</strong>
+              These paths have served the community for more than 50 years. Once a trail is lost to
+              a gate, a closure, or a sale, it rarely comes back.
             </dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[6rem_1fr] sm:gap-6">
             <dt class="text-sm font-bold uppercase tracking-wide text-brand-600 dark:text-brand-400">How</dt>
             <dd class="text-gray-800 dark:text-gray-200">
-              <strong class="text-gray-900 dark:text-white">Securing permanent legal easements</strong>
-              so access no longer depends on who owns the land. Your donation pays for:
-              <ul class="mt-2 list-disc space-y-1 pl-5">
-                <li>Fencing and other improvements that landowners need before granting access</li>
-                <li>Lawyers to draft and review each easement</li>
-                <li>County recording and permit fees</li>
-              </ul>
+              <strong class="text-gray-900 dark:text-white">Securing written, recorded easements</strong>
+              so access no longer depends on who owns the land, and linking trails together into
+              loops.
             </dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[6rem_1fr] sm:gap-6">
@@ -87,65 +68,64 @@ const totals = combineTotals(campaign, online);
         <div class="prose-content mt-10">
           <h2>Our Mission</h2>
           <p>
-            The goal of the <strong>Open Trails Community Alliance (OTCA)</strong> is to foster a
-            cooperative and communicative environment to preserve generations-old trail systems
-            and open spaces.
+            Meadow Vista has an existing trail system, and many residents choose to live here
+            because of it. But many of these trails were never formally dedicated. Without a
+            written easement, access can disappear when a property sells or an owner puts up a
+            gate.
           </p>
           <p>
-            We value the health and well-being of the Meadow Vista community. Parks, recreation,
-            and open space increase property values, build community, and improve quality of
-            life. These precious community resources include long-standing trail networks that
-            have existed for well over 50 years, and many residents choose to live in Meadow
-            Vista because of them. It's vital to future generations that we conserve the natural
-            and open spaces that make our community a special and desirable place to live and
-            raise families.
+            The <strong>Open Trails Community Alliance (OTCA)</strong> works with landowners in
+            Meadow Vista and surrounding areas to get trails dedicated so they're permanent, and
+            to link trails together into loops. We do it through cooperation and dialogue.
           </p>
 
           <h2>Real Progress Since 2020</h2>
           <p>Since OTCA's founding in 2020, cooperation and dialogue have produced real results:</p>
           <ul>
             <li>
-              <strong>Gates down, trail open.</strong> We negotiated and worked with one landowner
-              to remove their gates and reopen a section of trail to the community.
+              <strong>Gates down, trail open.</strong> We worked with one landowner to remove their
+              gates and reopen a section of trail to the community.
             </li>
             <li>
-              <strong>A new trail connection secured.</strong> In a major accomplishment, we
-              reached an agreement with another landowner for a three-quarter-mile section of
-              trail that will open up the Bear River Canal from Meadow Gate Road to Placer Hills
-              Road, restoring a connection this community has enjoyed for generations.
+              <strong>An agreement on the Bear River Canal.</strong> We reached an agreement with
+              another landowner for a three-quarter-mile section of trail along the Bear River
+              Canal, from Meadow Gate Road to Placer Hills Road. It would restore a connection this
+              community has enjoyed for generations.
             </li>
           </ul>
 
           <h2>Where You Come In</h2>
+          <p>Making a trail permanent takes more than a handshake. Each agreement can need:</p>
+          <ul>
+            <li>Surveyors to map the easement</li>
+            <li>Lawyers to draft and review it</li>
+            <li>County recording and filing fees</li>
+            <li>Improvements the landowner needs, such as fencing</li>
+          </ul>
           <p>
-            As part of that agreement, OTCA committed to providing fencing along the proposed
-            trail. Fulfilling this commitment is the final step to opening this section, and it's
-            why we're asking for your support today.
+            These costs can add up to thousands of dollars per agreement. Your donation pays for
+            this work on trails across Meadow Vista and surrounding areas.
           </p>
           <p>
-            Your donation goes directly toward the easements, fencing, legal review, and county
-            fees that keep these trails open permanently. Every contribution brings us closer to
-            reconnecting the Bear River Canal trail for hikers, riders, and families across
-            Meadow Vista.
-          </p>
-          <p>
-            We look to partner with like-minded community members and organizations to
-            effectively manage and steward the community's open spaces and sustain them for
-            future generations. Please join us.
+            We want to partner with neighbors and local organizations to care for these trails and
+            keep them open for future generations. Please join us.
           </p>
         </div>
       </div>
 
-      <!-- Goal + form. Sticky on desktop, shown before the story on phones. -->
+      <!-- Form. Sticky on desktop, shown before the story on phones. -->
       <aside class="order-first lg:order-none" aria-label="Donate">
         <div class="card hover:shadow-sm lg:sticky lg:top-24">
-          <CampaignProgress
-            goal={totals.goal}
-            raised={totals.raised}
-            donationCount={totals.donationCount}
-          />
-          <hr class="my-6 border-gray-200 dark:border-gray-700" />
           <DonationForm presets={[25, 50, 100, 250]} organizationName="OTCA" allowMonthly={false} allowNewsletter={false} />
+          <div class="mt-6 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <p>Want to give by check, or make a tax-deductible donation? Contact us:</p>
+            <address class="not-italic font-semibold text-gray-900 dark:text-white">
+              PO Box 871<br />
+              Meadow Vista, CA 95722<br />
+              <a href="mailto:info@opentrailsca.org" class="underline hover:text-brand-600 dark:hover:text-brand-400">info@opentrailsca.org</a>
+            </address>
+            <p>Donations made on this page are not tax-deductible.</p>
+          </div>
         </div>
       </aside>
     </div>
