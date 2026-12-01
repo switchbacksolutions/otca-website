@@ -4,7 +4,7 @@ The website for the Open Trails Community Alliance — a volunteer-led organizat
 working to preserve and protect trail access in Meadow Vista, CA. The site publishes
 community updates and links residents to the email list, donation page, and Facebook page.
 
-Built with Astro.js, Tailwind CSS, and CloudCannon CMS. Deployed on Netlify.
+Built with Astro.js, Tailwind CSS, and CloudCannon CMS. Deployed on Cloudflare Workers.
 
 ## Quick start
 
@@ -79,8 +79,8 @@ Post content goes here.
 
 ## Deployment
 
-Connected to [Netlify](https://netlify.com). The `netlify.toml` configures the
-build command, publish directory, Node version, security headers, and caching
-rules automatically.
+Hosted on [Cloudflare Workers](https://developers.cloudflare.com/workers/).
+`wrangler.jsonc` serves the built pages as static assets and runs the donation
+API in `worker/index.mjs`. Workers Builds deploys every push to `main`.
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for full instructions.

@@ -8,10 +8,10 @@
  *   <DonationForm
  *     presets={[25, 50, 100, 250]}
  *     organizationName="OTCA"
- *     functionPath="/.netlify/functions/stripe-create-session"
+ *     functionPath="/api/checkout"
  *   />
  *
- * Required environment / Netlify functions:
+ * Served by the site Worker (worker/index.mjs), which needs:
  *   STRIPE_SECRET_KEY
  *   STRIPE_WEBHOOK_SECRET
  *   MAILCHIMP_API_KEY
@@ -31,7 +31,7 @@ interface Props {
 const {
   presets = [25, 50, 100, 250],
   organizationName = 'OTCA',
-  functionPath = '/.netlify/functions/stripe-create-session',
+  functionPath = '/api/checkout',
   allowMonthly = true,
   allowNewsletter = true,
 } = Astro.props;
@@ -225,7 +225,7 @@ const defaultAmount = presets[1] ?? presets[0];
   const widget = document.getElementById('donation-widget');
   if (!widget) throw new Error('Donation widget not found');
 
-  const functionPath = widget.dataset.functionPath ?? '/.netlify/functions/stripe-create-session';
+  const functionPath = widget.dataset.functionPath ?? '/api/checkout';
   const defaultAmountRaw = parseInt(widget.dataset.defaultAmount ?? '50', 10);
 
   let frequency: 'once' | 'monthly' = 'once';

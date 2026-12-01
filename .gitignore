@@ -52,5 +52,6 @@ pnpm-debug.log*
 # Screenshot captures written with an unset output dir
 /undefined/
 
-# Local Netlify folder
-.netlify
+# Wrangler local state and dev secrets
+.wrangler/
+.dev.vars*

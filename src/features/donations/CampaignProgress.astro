@@ -2,7 +2,7 @@
 /**
  * CampaignProgress.astro
  * Fundraising goal meter. Renders the totals from the last deploy, then swaps in
- * live figures from the campaign-total function (offline + Stripe).
+ * live figures from /api/campaign-total (offline + Stripe).
  */
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
   liveTotalPath?: string;
 }
 
-const { goal, raised, donationCount, liveTotalPath = '/.netlify/functions/campaign-total' } = Astro.props;
+const { goal, raised, donationCount, liveTotalPath = '/api/campaign-total' } = Astro.props;
 
 const percent = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
 const usd = new Intl.NumberFormat('en-US', {

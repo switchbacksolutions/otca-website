@@ -1,13 +1,13 @@
 /**
  * Online donation total, recounted from Stripe so it can never drift from the payments record.
- * Shared by the Stripe webhook, the campaign-total function, and the /donate build.
+ * Shared by the site Worker (webhook and /api/campaign-total) and the /donate build.
  */
 
 // Tags Checkout sessions made by the donate form, so other charges on the account don't count.
 export const DONATION_SOURCE = 'otca-donate';
 
-export const BLOB_STORE = 'donations';
-export const BLOB_KEY = 'stripe-total';
+// Key in the DONATIONS KV namespace holding the last recount.
+export const TOTAL_KEY = 'stripe-total';
 
 export function sumSessions(sessions) {
   let raisedCents = 0;

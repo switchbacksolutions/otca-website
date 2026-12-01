@@ -14,12 +14,12 @@ donation page, and Facebook page.
 
 Built on Astro.js. Key characteristics:
 
-- **Static output** — no server runtime; every page is pre-rendered HTML
+- **Static output** — every page is pre-rendered HTML; a small Worker serves only `/api/*`
 - **Zero client JS by default** — only the dark-mode toggle script ships JS
 - **Content Collections** — type-safe Markdown/MDX blog posts validated by Zod
 - **Tailwind CSS** — utility-first styling; no custom CSS frameworks
 - **CloudCannon CMS** — editors manage content through a visual interface
-- **Netlify hosting** — `netlify.toml` drives build, headers, and redirects
+- **Cloudflare Workers hosting** — `wrangler.jsonc` serves `dist/` as static assets plus the donation API in `worker/index.mjs`
 
 ---
 
@@ -35,11 +35,11 @@ astro-template/
 ├── tailwind.config.mjs        ← theme extensions, content paths, dark mode
 ├── vitest.config.ts           ← unit test config
 ├── playwright.config.ts       ← E2E test config + webServer
-├── netlify.toml               ← build, headers, redirects
+├── wrangler.jsonc             ← Worker name, static assets, KV binding, required secrets
 ├── cloudcannon.config.yml     ← CMS collections, inputs, structures
 ├── .env.example               ← documented env vars (never commit .env)
 ├── .gitignore
-├── netlify/functions/         ← Stripe checkout, webhook (recounts online total into Netlify Blobs, Mailchimp opt-in), campaign-total
+├── worker/index.mjs           ← /api/checkout, /api/stripe-webhook (recounts online total into KV, Mailchimp opt-in), /api/campaign-total
 ├── public/
 │   └── favicon.svg            ← place static assets here (images, fonts, etc.)
 ├── src/
@@ -300,15 +300,17 @@ Images uploaded via the CMS are saved to `public/images/uploads/`.
 
 ---
 
-## Netlify deployment
+## Cloudflare deployment
 
-### Build settings (from netlify.toml)
-- **Build command**: `npm run build`
-- **Publish directory**: `dist`
-- **Node version**: 20
+### How it deploys
+- **Build command**: `npm run build` (Astro writes `dist/`)
+- **Deploy command**: `npx wrangler deploy` (uploads `dist/` and `worker/index.mjs`)
+- Workers Builds runs both on every push to `main`, including CloudCannon saves.
+- Only `/api/*` runs the Worker (`assets.run_worker_first`). Page views are static asset
+  requests, which are free and do not count toward the Worker request limit.
 
 ### Security headers
-All routes receive these headers (see `netlify.toml`):
+All pages receive the headers in `public/_headers`:
 - `X-Frame-Options: DENY`
 - `X-Content-Type-Options: nosniff`
 - `X-XSS-Protection: 1; mode=block`
@@ -317,16 +319,14 @@ All routes receive these headers (see `netlify.toml`):
 - `Content-Security-Policy`
 
 If you add third-party scripts (analytics, embeds), update the CSP header in
-`netlify.toml` to include the required origins.
+`public/_headers` to include the required origins. `_headers` does not apply to
+`/api/*` responses from the Worker.
 
 ### Adding redirects
-Append to `netlify.toml`:
+Add a line to `public/_redirects`:
 
-```toml
-[[redirects]]
-  from = "/old-url"
-  to   = "/new-url"
-  status = 301
+```
+/old-url /new-url 301
 ```
 
 ---
@@ -363,7 +363,8 @@ client-side code. Server-only variables have no prefix.
 
 Copy `.env.example` to `.env` for local development. Never commit `.env`.
 
-On Netlify, set variables in **Site settings → Environment variables**.
+Worker secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, optional `MAILCHIMP_*`) are set with
+`npx wrangler secret put <NAME>`. For `npm run preview:worker`, put fake values in `.dev.vars` (gitignored).
 
 ---
 
@@ -378,7 +379,7 @@ On Netlify, set variables in **Site settings → Environment variables**.
 | Update site URL | Edit `site` in `astro.config.mjs` |
 | Update nav links | Edit `NAV_LINKS` in `src/components/Header.astro` |
 | Update footer links | Edit `FOOTER_LINKS` in `src/components/Footer.astro` |
-| Add redirect | Append `[[redirects]]` block in `netlify.toml` |
+| Add redirect | Add a line to `public/_redirects` |
 | Add CMS field | Update `_inputs` in `cloudcannon.config.yml` + Zod schema |
 | Run all tests | `npm run test:all` |
 | Type-check | `npm run check` |

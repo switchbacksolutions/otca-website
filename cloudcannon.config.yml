@@ -155,7 +155,7 @@ paths:
 
 # ─── Build configuration ─────────────────────────────────────────────────────
 # CloudCannon runs your build command and serves the output.
-# These must match your netlify.toml / CI configuration.
+# These must match the Cloudflare Workers Builds settings.
 build:
   install_command: npm install
   output_path: dist
