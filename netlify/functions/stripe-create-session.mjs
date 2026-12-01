@@ -24,11 +24,14 @@ export const handler = async (event) => {
   }
 
   // Trim: a pasted key with a trailing newline fails as a connection error.
-  const stripe = new Stripe((process.env.STRIPE_SECRET_KEY ?? '').trim());
+  const key = (process.env.STRIPE_SECRET_KEY ?? '').trim();
+  const stripe = new Stripe(key);
   const isMonthly = frequency === 'monthly';
   const siteUrl = process.env.URL ?? 'http://localhost:8888';
 
-  const session = await stripe.checkout.sessions.create({
+  let session;
+  try {
+    session = await stripe.checkout.sessions.create({
     mode: isMonthly ? 'subscription' : 'payment',
     line_items: [{
       price_data: {
@@ -51,7 +54,20 @@ export const handler = async (event) => {
     },
     success_url: `${siteUrl}/donate/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/donate`,
-  });
+    });
+  } catch (err) {
+    // TEMP diagnostic: key shape only, never the value.
+    console.error('Stripe checkout failed:', err.type, err.detail?.message ?? err.message, {
+      keyLength: key.length,
+      keyShape: /^[rs]k_live_[A-Za-z0-9]+$/.test(key),
+      keyPrefix: key.slice(0, 8),
+    });
+    return {
+      statusCode: 502,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'Could not start checkout. Please try again later.' }),
+    };
+  }
 
   return {
     statusCode: 200,
