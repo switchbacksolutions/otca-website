@@ -59,7 +59,7 @@ astro-template/
 │   ├── pages/
 │   │   ├── index.astro        ← home page: hero + recent posts + features
 │   │   ├── about.astro        ← about page
-│   │   ├── donate.astro       ← one-time donation page with funding goal
+│   │   ├── donate.astro       ← one-time donation page
 │   │   ├── donate/success.astro ← post-checkout thank-you
 │   │   ├── blog/
 │   │   │   ├── index.astro    ← blog listing (all published posts)

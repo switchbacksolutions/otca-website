@@ -20,16 +20,8 @@ test.describe('Donate page (/donate)', () => {
 
   test('shows the campaign headline', async ({ page }) => {
     await expect(
-      page.getByRole('heading', { level: 1, name: /next stretch of meadow vista/i }),
+      page.getByRole('heading', { level: 1, name: /trails of meadow vista and surrounding areas/i }),
     ).toBeVisible();
-  });
-
-  test('shows the funding goal progress', async ({ page }) => {
-    const progress = page.getByTestId('campaign-progress');
-    await expect(progress).toBeVisible();
-    await expect(progress.getByRole('progressbar')).toHaveAttribute('aria-valuenow', /\d+/);
-    await expect(progress).toContainText(/raised of/i);
-    await expect(progress).toContainText(/donations/i);
   });
 
   test('leads with what, how, and why', async ({ page }) => {
@@ -37,13 +29,21 @@ test.describe('Donate page (/donate)', () => {
     await expect(main.getByText('What', { exact: true })).toBeVisible();
     await expect(main.getByText('How', { exact: true })).toBeVisible();
     await expect(main.getByText('Why', { exact: true })).toBeVisible();
-    await expect(main).toContainText(/permanent legal easements/i);
+    await expect(main).toContainText(/recorded easements/i);
     await expect(main).toContainText(/foothills way of life/i);
   });
 
   test('shows the story sections', async ({ page }) => {
     await expect(page.getByRole('heading', { name: /real progress since 2020/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /where you come in/i })).toBeVisible();
+  });
+
+  test('shows check and tax notes', async ({ page }) => {
+    const aside = page.getByRole('complementary', { name: 'Donate' });
+    await expect(aside).toContainText(/give by check/i);
+    await expect(aside).toContainText(/PO Box 871/);
+    await expect(aside.getByRole('link', { name: 'info@opentrailsca.org' })).toHaveAttribute('href', 'mailto:info@opentrailsca.org');
+    await expect(aside).toContainText(/not tax-deductible/i);
   });
 
   test('offers one-time donations only', async ({ page }) => {
