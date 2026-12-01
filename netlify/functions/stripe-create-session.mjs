@@ -23,7 +23,8 @@ export const handler = async (event) => {
     return { statusCode: 400, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ error: 'Minimum donation is $1.00' }) };
   }
 
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  // Trim: a pasted key with a trailing newline fails as a connection error.
+  const stripe = new Stripe((process.env.STRIPE_SECRET_KEY ?? '').trim());
   const isMonthly = frequency === 'monthly';
   const siteUrl = process.env.URL ?? 'http://localhost:8888';
 

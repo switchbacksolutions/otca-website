@@ -35,14 +35,15 @@ const addToMailchimp = async ({ email, firstName, lastName }) => {
 
 export const handler = async (event) => {
   const sig = event.headers['stripe-signature'];
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  // Trim: a pasted key with a trailing newline fails as a connection error.
+  const stripe = new Stripe((process.env.STRIPE_SECRET_KEY ?? '').trim());
 
   let stripeEvent;
   try {
     const rawBody = event.isBase64Encoded
       ? Buffer.from(event.body, 'base64').toString('utf-8')
       : event.body;
-    stripeEvent = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET);
+    stripeEvent = stripe.webhooks.constructEvent(rawBody, sig, (process.env.STRIPE_WEBHOOK_SECRET ?? '').trim());
   } catch (err) {
     return { statusCode: 400, body: `Webhook error: ${err.message}` };
   }
