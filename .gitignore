@@ -51,3 +51,6 @@ pnpm-debug.log*
 
 # Screenshot captures written with an unset output dir
 /undefined/
+
+# Local Netlify folder
+.netlify
