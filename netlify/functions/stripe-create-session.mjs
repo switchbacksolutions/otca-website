@@ -32,36 +32,31 @@ export const handler = async (event) => {
   let session;
   try {
     session = await stripe.checkout.sessions.create({
-    mode: isMonthly ? 'subscription' : 'payment',
-    line_items: [{
-      price_data: {
-        currency: 'usd',
-        product_data: {
-          name: isMonthly ? 'Monthly Donation — OTCA' : 'Donation — OTCA',
-          description: 'Supporting trail access preservation in Meadow Vista, CA',
+      mode: isMonthly ? 'subscription' : 'payment',
+      line_items: [{
+        price_data: {
+          currency: 'usd',
+          product_data: {
+            name: isMonthly ? 'Monthly Donation — OTCA' : 'Donation — OTCA',
+            description: 'Supporting trail access preservation in Meadow Vista, CA',
+          },
+          unit_amount: amountInCents,
+          ...(isMonthly ? { recurring: { interval: 'month' } } : {}),
         },
-        unit_amount: amountInCents,
-        ...(isMonthly ? { recurring: { interval: 'month' } } : {}),
+        quantity: 1,
+      }],
+      customer_email: email,
+      billing_address_collection: 'required',
+      metadata: {
+        firstName,
+        lastName,
+        newsletterOptIn: newsletterOptIn ? 'true' : 'false',
       },
-      quantity: 1,
-    }],
-    customer_email: email,
-    billing_address_collection: 'required',
-    metadata: {
-      firstName,
-      lastName,
-      newsletterOptIn: newsletterOptIn ? 'true' : 'false',
-    },
-    success_url: `${siteUrl}/donate/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${siteUrl}/donate`,
+      success_url: `${siteUrl}/donate/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}/donate`,
     });
   } catch (err) {
-    // TEMP diagnostic: key shape only, never the value.
-    console.error('Stripe checkout failed:', err.type, err.detail?.message ?? err.message, {
-      keyLength: key.length,
-      keyShape: /^[rs]k_live_[A-Za-z0-9]+$/.test(key),
-      keyPrefix: key.slice(0, 8),
-    });
+    console.error('Stripe checkout failed:', err.type, err.detail?.message ?? err.message);
     return {
       statusCode: 502,
       headers: { 'Content-Type': 'application/json' },
