@@ -122,11 +122,12 @@ test.describe('Home page trail network map', () => {
     await expect(section).not.toContainText(/\bmi(les)?\b/);
   });
 
-  test('network section follows the closed-trails section', async ({ page }) => {
-    const headings = await page.locator('section h2').allTextContents();
-    const i = headings.findIndex((h) => /Most of our trails/.test(h));
-    expect(headings[i - 1]).toMatch(/Why Do the Trails Matter\?/);
-    expect(headings[i + 1]).toMatch(/Latest Updates/);
+  test('map is the first section after the hero, followed by why trails matter', async ({ page }) => {
+    const headings = (await page.locator('section h2').allTextContents()).map((h) => h.trim());
+    expect(headings[0]).toMatch(/Most of our trails/);
+    expect(headings[1]).toBe('Why Do the Trails Matter?');
+    expect(headings[2]).toMatch(/Latest Updates/);
+    await expect(page.getByText('Wait, What Trails Are Closed?')).toHaveCount(0);
   });
 
   test('home map loads no map library or tiles', async ({ page }) => {

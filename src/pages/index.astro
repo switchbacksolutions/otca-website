@@ -57,47 +57,26 @@ const recentPosts = allPosts
     </div>
   </section>
 
-  <!-- What trails are closed -->
-  <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-    <div class="grid gap-12 md:grid-cols-2">
-      <div>
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
-          Wait, What Trails Are Closed?
-        </h2>
-        <div class="prose-content mt-4">
-          <p>
-            The Bear River Canal trail system has been part of Meadow Vista community life since
-            the 1940s. It stretches from Crother Road (below the Waldorf school) to Placer Hills
-            Road near the Winchester entrance.
-          </p>
-          <p>
-            Recently, property owners installed gate sets that block access between Meadow Gate
-            and Placer Hills Road — cutting off a beloved stretch of trail that residents have
-            walked, jogged, and ridden for generations.
-          </p>
-        </div>
-      </div>
-      <div>
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
-          Why Do the Trails Matter?
-        </h2>
-        <div class="prose-content mt-4">
-          <p>
-            Trail access isn't just about recreation — it supports physical and mental health,
-            builds social connection, and makes Meadow Vista the kind of community people
-            choose to live in.
-          </p>
-          <p>
-            Research consistently shows that access to trails improves health outcomes,
-            increases property values, and provides safe outdoor recreation for people
-            of all ages. These trails are part of what makes our community special.
-          </p>
-        </div>
-      </div>
+  <TrailOverviewMap />
+
+  <!-- Why the trails matter -->
+  <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
+    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
+      Why Do the Trails Matter?
+    </h2>
+    <div class="prose-content mt-4">
+      <p>
+        Trail access isn't just about recreation — it supports physical and mental health,
+        builds social connection, and makes Meadow Vista the kind of community people
+        choose to live in.
+      </p>
+      <p>
+        Research consistently shows that access to trails improves health outcomes,
+        increases property values, and provides safe outdoor recreation for people
+        of all ages. These trails are part of what makes our community special.
+      </p>
     </div>
   </section>
-
-  <TrailOverviewMap />
 
   <!-- Recent updates -->
   {recentPosts.length > 0 && (
