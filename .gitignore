@@ -52,3 +52,6 @@ pnpm-debug.log*
 # Impeccable transient artifacts
 .impeccable/review/
 .impeccable/live/*.log
+
+# Screenshot captures written with an unset output dir
+/undefined/
