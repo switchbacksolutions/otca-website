@@ -56,6 +56,30 @@ test.describe('Trail map page', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 
+  test('tapping a legend entry on a phone brings the map into view', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/trails');
+    await page.getByRole('button', { name: /Placer Hills Road Trail/ }).click();
+    await expect
+      .poll(async () => {
+        const r = await page.locator('#trail-map').boundingBox();
+        return r!.y + r!.height > 0 && r!.y < 800;
+      })
+      .toBe(true);
+  });
+
+  test('map leaves room to scroll past it on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/trails');
+    const r = await page.locator('#trail-map').boundingBox();
+    expect(r!.height).toBeLessThanOrEqual(800 * 0.6);
+  });
+
+  test('says so when the street map fails to load', async ({ page }) => {
+    await page.goto('/trails');
+    await expect(page.locator('#trail-map').getByText("The street map didn't load.")).toBeVisible();
+  });
+
   test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 

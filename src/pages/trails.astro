@@ -29,7 +29,7 @@ const HEADING: Record<TrailStatus, string> = {
     <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_20rem]">
       <div
         id="trail-map"
-        class="relative h-[70vh] min-h-[22rem] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800"
+        class="relative h-[55vh] min-h-[22rem] overflow-hidden rounded-2xl bg-gray-100 lg:h-[70vh] dark:bg-gray-800"
       >
         <noscript>
           <p class="p-6 text-gray-600 dark:text-gray-400">
@@ -99,11 +99,38 @@ const HEADING: Record<TrailStatus, string> = {
     bounds: boundsOf(TRAILS),
     fitBoundsOptions: { padding: 30 },
     maxZoom: MAP_MAX_ZOOM,
+    // One-finger drag and plain wheel scroll the page, so the legend below stays reachable.
+    cooperativeGestures: true,
+  });
+
+  // If the street map fails before it ever loads, draw the trails on a plain background
+  // and say so, instead of leaving pins floating on gray.
+  let loaded = false;
+  map.on('error', () => {
+    if (loaded) return;
+    loaded = true;
+    map.setStyle({
+      version: 8,
+      sources: {},
+      layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#f3f4f6' } }],
+    });
+    map.once('styledata', addTrails);
+    const note = document.createElement('p');
+    note.textContent = "The street map didn't load. The legend still lists every trail.";
+    note.className =
+      'absolute left-0 right-12 top-0 z-10 m-3 rounded-md bg-white/90 p-3 text-sm text-gray-700 shadow';
+    document.getElementById('trail-map')!.appendChild(note);
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
   map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
 
   map.on('load', () => {
+    loaded = true;
+    addTrails();
+  });
+
+  function addTrails() {
+    if (map.getSource('trails')) return;
     map.addSource('trails', { type: 'geojson', data: trailFeatureCollection(), promoteId: 'name' });
     const width = [
       'match',
@@ -135,7 +162,7 @@ const HEADING: Record<TrailStatus, string> = {
         ] as any,
       },
     });
-  });
+  }
 
   for (const t of TRAILS) {
     const pin = document.createElement('div');
@@ -158,6 +185,13 @@ const HEADING: Record<TrailStatus, string> = {
     button.addEventListener('focus', () => highlight(name, true));
     button.addEventListener('mouseleave', () => highlight(name, false));
     button.addEventListener('blur', () => highlight(name, false));
-    button.addEventListener('click', () => map.fitBounds(boundsOf([trail]), { padding: 50 }));
+    button.addEventListener('click', () => {
+      // On phones the legend sits below the map; bring the map back so the zoom is visible.
+      const box = map.getContainer().getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) {
+        map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      map.fitBounds(boundsOf([trail]), { padding: 50 });
+    });
   }
 </script>

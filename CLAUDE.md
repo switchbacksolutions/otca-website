@@ -15,7 +15,8 @@ donation page, and Facebook page.
 Built on Astro.js. Key characteristics:
 
 - **Static output** — no server runtime; every page is pre-rendered HTML
-- **Zero client JS by default** — only the dark-mode toggle script ships JS
+- **Zero client JS by default** — the dark-mode toggle and the donation form ship small
+  scripts; `/trails` alone loads MapLibre (~240 KB gzipped)
 - **Content Collections** — type-safe Markdown/MDX blog posts validated by Zod
 - **Tailwind CSS** — utility-first styling; no custom CSS frameworks
 - **CloudCannon CMS** — editors manage content through a visual interface

@@ -151,4 +151,11 @@ test.describe('Home page trail network map', () => {
     await page.goto('/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
+
+  test('map labels stay readable at phone width', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+    const box = await page.locator('#network svg text', { hasText: 'Combie Rd' }).boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(11);
+  });
 });
