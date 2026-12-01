@@ -24,18 +24,18 @@ export const STATUS_ORDER: readonly TrailStatus[] = ['unsecured', 'secured', 'ro
 export const STATUS_META: Record<TrailStatus, { label: string; meaning: string; color: string }> = {
   unsecured: {
     label: 'Unsecured trails',
-    meaning: 'Cross private land with no easement. The owner can close them at any time.',
+    meaning: 'No deeded easement. Vulnerable to closure.',
     color: '#a8231b',
   },
   secured: {
     label: 'Secured trails',
-    meaning: 'Protected by an easement.',
+    meaning: 'Protected by a public access easement.',
     color: '#4f7a3a',
   },
   roadside: {
     label: 'Roadside trails',
     meaning:
-      'Mostly in the public right-of-way, but not entirely, and less usable and pleasant than a trail.',
+      'Mostly in a public right-of-way, but may have unprotected segments. Less usable/pleasant than dedicated trails.',
     color: '#e07a6c',
   },
 };
