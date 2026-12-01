@@ -216,7 +216,7 @@ test.describe('Home page trail network map', () => {
     });
     await expect(section).toContainText('easement');
     await expect(section).toContainText(
-      'We work with property owners to make sure public access comes at no risk or cost to them.',
+      'We work with property owners to make sure community access comes at no risk or cost to them.',
     );
   });
 
