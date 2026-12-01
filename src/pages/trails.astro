@@ -26,12 +26,6 @@ const HEADING: Record<TrailStatus, string> = {
     <p class="mt-3 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
       Which Meadow Vista trails are protected, and which could close.
     </p>
-    <p
-      role="note"
-      class="mt-4 max-w-3xl rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
-    >
-      {ACCESS_DISCLAIMER}
-    </p>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_20rem]">
       <div
@@ -77,6 +71,13 @@ const HEADING: Record<TrailStatus, string> = {
         <p class="text-xs text-gray-500 dark:text-gray-400">{PARTIAL_NETWORK_NOTE}</p>
       </aside>
     </div>
+
+    <p
+      role="note"
+      class="mt-8 max-w-3xl rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+    >
+      {ACCESS_DISCLAIMER}
+    </p>
   </div>
 </BaseLayout>
 

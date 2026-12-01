@@ -4,7 +4,6 @@ import {
   STATUS_META,
   STATUS_ORDER,
   PARTIAL_NETWORK_NOTE,
-  ACCESS_DISCLAIMER,
   LANDMARKS,
   type TrailStatus,
 } from '@/features/trails/network';
@@ -126,7 +125,6 @@ const STROKE: Record<TrailStatus, { cls: string; width: number }> = {
         ))}
       </ul>
       <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">{PARTIAL_NETWORK_NOTE}</p>
-      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{ACCESS_DISCLAIMER}</p>
       <a
         href="/trails"
         class="mt-4 inline-block text-sm font-medium text-brand-600 no-underline hover:underline dark:text-brand-400"
