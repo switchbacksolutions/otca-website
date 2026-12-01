@@ -5,7 +5,6 @@ import {
   STATUS_META,
   STATUS_ORDER,
   PARTIAL_NETWORK_NOTE,
-  ACCESS_DISCLAIMER,
   type TrailStatus,
 } from '@/features/trails/network';
 
@@ -75,12 +74,22 @@ const HEADING: Record<TrailStatus, string> = {
       </aside>
 
       <!-- Under the map on desktop (the legend spans both rows); last on phones. -->
-      <p
+      <div
         role="note"
-        class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 lg:col-start-1 lg:self-start dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+        class="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 lg:col-start-1 lg:self-start dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
       >
-        {ACCESS_DISCLAIMER}
-      </p>
+        <p>
+          A trail on this map is not a guarantee of access. Many cross private property, and
+          access can change at any time. Before you go, it is your responsibility to confirm that
+          you may use a trail, and to respect posted signs and closures.
+        </p>
+        <p>
+          This map makes no claim about the public's right to use any trail. Many trails in the
+          area have documented overt public use dating back to the 1940s, and the public's legal
+          right to use them is a complicated question. Our priority is working with landowners to
+          legitimize public use in a way that is positive for everyone.
+        </p>
+      </div>
     </div>
   </div>
 </BaseLayout>

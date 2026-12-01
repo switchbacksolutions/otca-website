@@ -42,9 +42,6 @@ export const STATUS_META: Record<TrailStatus, { label: string; meaning: string; 
 
 export const PARTIAL_NETWORK_NOTE = 'Not every Meadow Vista trail is on this map yet.';
 
-export const ACCESS_DISCLAIMER =
-  'A trail on this map is not a guarantee of access. Many cross private property, and access can change at any time. Before you go, it is your responsibility to confirm that you may use a trail, and to respect posted signs and closures.';
-
 // Single knob pending the landowner review in issue #1.
 export const MAP_MAX_ZOOM = 16;
 
