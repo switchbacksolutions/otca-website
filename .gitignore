@@ -51,3 +51,7 @@ pnpm-debug.log*
 
 # Screenshot captures written with an unset output dir
 /undefined/
+
+# Brainstorm companion and plan workspaces; agent worktrees
+.superpowers/
+.claude/worktrees/

@@ -1,0 +1,80 @@
+// Meadow Vista trail network shared by the home overview map and /trails.
+// Edit trail status in network.geojson; Vite has no .geojson loader, hence ?raw.
+import raw from './network.geojson?raw';
+
+export type TrailStatus = 'unsecured' | 'secured' | 'roadside';
+export type Lon = number;
+export type Lat = number;
+export type Position = [Lon, Lat];
+
+export interface Trail {
+  number: number;
+  name: string;
+  status: TrailStatus;
+  lines: Position[][];
+}
+
+interface SourceFeature {
+  properties: { name: string; status: TrailStatus };
+  geometry: { type: 'MultiLineString'; coordinates: Position[][] };
+}
+
+export const STATUS_ORDER: readonly TrailStatus[] = ['unsecured', 'secured', 'roadside'];
+
+export const STATUS_META: Record<TrailStatus, { label: string; meaning: string; color: string }> = {
+  unsecured: {
+    label: 'Unsecured trails',
+    meaning: 'Cross private land with no easement. The owner can close them at any time.',
+    color: '#a8231b',
+  },
+  secured: {
+    label: 'Secured trails',
+    meaning: 'Protected by an easement.',
+    color: '#4f7a3a',
+  },
+  roadside: {
+    label: 'Roadside trails',
+    meaning:
+      'Mostly in the public right-of-way, but not entirely, and less usable and pleasant than a trail.',
+    color: '#e07a6c',
+  },
+};
+
+export const PARTIAL_NETWORK_NOTE = 'Not every Meadow Vista trail is on this map yet.';
+
+// Single knob pending the landowner review in issue #1.
+export const MAP_MAX_ZOOM = 16;
+
+const source: SourceFeature[] = JSON.parse(raw).features;
+
+export const TRAILS: Trail[] = STATUS_ORDER.flatMap((status) =>
+  source.filter((f) => f.properties.status === status),
+).map((f, i) => ({
+  number: i + 1,
+  name: f.properties.name,
+  status: f.properties.status,
+  lines: f.geometry.coordinates,
+}));
+
+export function bbox(trails: Trail[]): [Lon, Lat, Lon, Lat] {
+  const pts = trails.flatMap((t) => t.lines.flat());
+  const lons = pts.map((p) => p[0]);
+  const lats = pts.map((p) => p[1]);
+  return [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
+}
+
+export function labelPoint(trail: Trail): Position {
+  const longest = trail.lines.reduce((a, b) => (b.length > a.length ? b : a));
+  return longest[Math.floor(longest.length / 2)];
+}
+
+export function trailFeatureCollection() {
+  return {
+    type: 'FeatureCollection' as const,
+    features: TRAILS.map((t) => ({
+      type: 'Feature' as const,
+      properties: { name: t.name, status: t.status, color: STATUS_META[t.status].color },
+      geometry: { type: 'MultiLineString' as const, coordinates: t.lines },
+    })),
+  };
+}
