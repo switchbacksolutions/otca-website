@@ -20,6 +20,12 @@ const NAMES = [
 test.describe('Trail map page', () => {
   test.beforeEach(({ page }) => page.route('https://tiles.openfreemap.org/**', (r) => r.abort()));
 
+  test('warns that the map is no guarantee of access', async ({ page }) => {
+    await page.goto('/trails');
+    await expect(page.getByRole('note')).toContainText('not a guarantee of access');
+    await expect(page.getByRole('note')).toContainText('your responsibility');
+  });
+
   test('loads with heading, nav link, and landmarks', async ({ page }) => {
     const res = await page.goto('/trails');
     expect(res!.status()).toBe(200);
