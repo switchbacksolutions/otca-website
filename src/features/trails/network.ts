@@ -56,6 +56,15 @@ export const TRAILS: Trail[] = STATUS_ORDER.flatMap((status) =>
   lines: f.geometry.coordinates,
 }));
 
+// Orientation labels for the home map. Town and Combie Rd from OpenStreetMap (Nominatim);
+// the two road labels sit beside their roadside trails, angled along them (degrees).
+export const LANDMARKS: { label: string; position: Position; angle?: number }[] = [
+  { label: 'Meadow Vista', position: [-121.0227, 38.9978] },
+  { label: 'Combie Rd', position: [-121.0294, 39.009] },
+  { label: 'Placer Hills Rd', position: [-121.01666, 39.00368], angle: -55 },
+  { label: 'Meadow Vista Rd', position: [-121.04248, 38.99745], angle: 23 },
+];
+
 export function bbox(trails: Trail[]): [Lon, Lat, Lon, Lat] {
   const pts = trails.flatMap((t) => t.lines.flat());
   const lons = pts.map((p) => p[0]);

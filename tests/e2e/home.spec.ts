@@ -100,3 +100,55 @@ test.describe('Home page', () => {
     await expect(aboutLink).toHaveAttribute('href', '/about');
   });
 });
+
+test.describe('Home page trail network map', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('shows the trail network map section', async ({ page }) => {
+    const section = page.locator('#network');
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText(
+      'Most of our trails have no protection.',
+    );
+    await expect(section.getByRole('img')).toBeVisible();
+    for (const label of ['Unsecured trails', 'Secured trails', 'Roadside trails'])
+      await expect(section.getByText(label, { exact: true })).toBeVisible();
+    await expect(section.getByText('Not every Meadow Vista trail is on this map yet.')).toBeVisible();
+    await expect(section.getByRole('link', { name: 'See the full trail map' })).toHaveAttribute(
+      'href',
+      '/trails',
+    );
+    await expect(section).not.toContainText(/\bmi(les)?\b/);
+  });
+
+  test('network section follows the closed-trails section', async ({ page }) => {
+    const headings = await page.locator('section h2').allTextContents();
+    const i = headings.findIndex((h) => /Most of our trails/.test(h));
+    expect(headings[i - 1]).toMatch(/Why Do the Trails Matter\?/);
+    expect(headings[i + 1]).toMatch(/Latest Updates/);
+  });
+
+  test('home map loads no map library or tiles', async ({ page }) => {
+    const hits: string[] = [];
+    page.on('request', (r) => {
+      if (/openfreemap|maplibre/.test(r.url())) hits.push(r.url());
+    });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    expect(hits).toEqual([]);
+  });
+
+  test('map labels follow dark mode', async ({ page }) => {
+    const label = page.locator('#network svg text').first();
+    const light = await label.evaluate((e) => getComputedStyle(e).fill);
+    await page.evaluate(() => document.documentElement.classList.add('dark'));
+    expect(await label.evaluate((e) => getComputedStyle(e).fill)).not.toBe(light);
+  });
+
+  test('no horizontal scroll at phone width', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+});
