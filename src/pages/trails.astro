@@ -39,7 +39,10 @@ const HEADING: Record<TrailStatus, string> = {
         </noscript>
       </div>
 
-      <aside class="rounded-2xl bg-gray-50 p-5 dark:bg-gray-900" aria-label="Map legend">
+      <aside
+        class="rounded-2xl bg-gray-50 p-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 dark:bg-gray-900"
+        aria-label="Map legend"
+      >
         {STATUS_ORDER.map((status) => (
           <section class="mb-6">
             <h2 class:list={['text-lg font-semibold', HEADING[status]]}>
@@ -70,14 +73,15 @@ const HEADING: Record<TrailStatus, string> = {
         ))}
         <p class="text-xs text-gray-500 dark:text-gray-400">{PARTIAL_NETWORK_NOTE}</p>
       </aside>
-    </div>
 
-    <p
-      role="note"
-      class="mt-8 max-w-3xl rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
-    >
-      {ACCESS_DISCLAIMER}
-    </p>
+      <!-- Under the map on desktop (the legend spans both rows); last on phones. -->
+      <p
+        role="note"
+        class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 lg:col-start-1 lg:self-start dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+      >
+        {ACCESS_DISCLAIMER}
+      </p>
+    </div>
   </div>
 </BaseLayout>
 
