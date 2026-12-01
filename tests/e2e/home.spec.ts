@@ -125,8 +125,9 @@ test.describe('Home page trail network map', () => {
   test('map is the first section after the hero, followed by why trails matter', async ({ page }) => {
     const headings = (await page.locator('section h2').allTextContents()).map((h) => h.trim());
     expect(headings[0]).toMatch(/Most of our trails/);
-    expect(headings[1]).toBe('Why Do the Trails Matter?');
-    expect(headings[2]).toMatch(/Latest Updates/);
+    expect(headings[1]).toBe('How OTCA Protects Trails');
+    expect(headings[2]).toBe('Why Do the Trails Matter?');
+    expect(headings[3]).toMatch(/Latest Updates/);
     await expect(page.getByText('Wait, What Trails Are Closed?')).toHaveCount(0);
   });
 
@@ -153,6 +154,35 @@ test.describe('Home page trail network map', () => {
     expect(Math.abs(b!.x - s!.x) + Math.abs(b!.y - s!.y)).toBeLessThan(1);
     expect(Math.abs(b!.width - s!.width) + Math.abs(b!.height - s!.height)).toBeLessThan(1);
     await expect(page.locator('#network').getByRole('link', { name: /OpenStreetMap/ })).toBeVisible();
+  });
+
+  test('on desktop the map sits beside the text and takes at most half the section', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const section = await page.locator('#network').boundingBox();
+    const heading = await page.locator('#network-title').boundingBox();
+    const map = await page.locator('#network svg[role=img]').boundingBox();
+    expect(map!.x).toBeGreaterThanOrEqual(heading!.x + heading!.width - 1);
+    expect(map!.width).toBeLessThanOrEqual(section!.width / 2);
+  });
+
+  test('map labels stay readable on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const box = await page.locator('#network svg text', { hasText: 'Combie Rd' }).boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(11);
+  });
+
+  test('easement section says access comes at no risk or cost to owners', async ({ page }) => {
+    const section = page.locator('section', {
+      has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
+    });
+    await expect(section).toContainText('easement');
+    await expect(section).toContainText(
+      'We work with property owners to make sure public access comes at no risk or cost to them.',
+    );
   });
 
   test('map labels follow dark mode', async ({ page }) => {

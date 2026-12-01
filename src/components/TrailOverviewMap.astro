@@ -24,109 +24,114 @@ const STROKE: Record<TrailStatus, { cls: string; width: number }> = {
   aria-labelledby="network-title"
   class="mx-auto max-w-4xl px-4 py-16 sm:px-6"
 >
-  <h2 id="network-title" class="text-2xl font-semibold text-gray-900 dark:text-white">
-    Most of our trails have <span class="text-[#a8231b] dark:text-[#f2877b]">no protection</span>.
-  </h2>
-  <p class="mt-2 text-gray-600 dark:text-gray-400">
-    Without an easement, the owner can close the dark red trails at any time.
-  </p>
-
-  <div class="mt-6 rounded-2xl bg-gray-50 p-4 dark:bg-gray-900">
-    <div class="relative overflow-hidden rounded-xl">
-    <!-- Street map rendered by scripts/render-basemap.mjs; inverted in dark mode instead of a second image. -->
-    <Image
-      src={basemap}
-      alt=""
-      data-basemap
-      widths={[400, 800, 1600]}
-      sizes="(min-width: 896px) 832px, calc(100vw - 4rem)"
-      class="block h-auto w-full dark:invert dark:hue-rotate-180"
-    />
-    <svg
-      role="img"
-      aria-labelledby="network-map-title"
-      viewBox={`0 0 ${map.width} ${map.height}`}
-      class="absolute inset-0 h-full w-full"
-    >
-      <title id="network-map-title">
-        Map of Meadow Vista trails. Most are unsecured or roadside; two are secured.
-      </title>
-      {map.paths.map((p) => (
-        <path
-          d={p.d}
-          class="stroke-white dark:stroke-gray-900"
-          stroke-width={STROKE[p.status].width + 3}
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      ))}
-      {map.paths.map((p) => (
-        <path
-          d={p.d}
-          class={STROKE[p.status].cls}
-          stroke-width={STROKE[p.status].width}
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      ))}
-      {LANDMARKS.map(({ label, position, angle }) => {
-        const [x, y] = map.project(position);
-        return (
-          <text
-            x={x.toFixed(1)}
-            y={y.toFixed(1)}
-            transform={angle ? `rotate(${angle} ${x.toFixed(1)} ${y.toFixed(1)})` : undefined}
-            text-anchor="middle"
-            class="fill-gray-600 text-[30px] font-medium sm:text-[20px] lg:text-[15px] dark:fill-gray-300"
-            paint-order="stroke"
-            stroke-width="4"
-            stroke-linejoin="round"
-          >
-            {label}
-          </text>
-        );
-      })}
-    </svg>
+  <div class="grid gap-6 md:grid-cols-2 md:gap-x-10">
+    <div class="md:col-start-1 md:row-start-1">
+      <h2 id="network-title" class="text-2xl font-semibold text-gray-900 dark:text-white">
+        Most of our trails have <span class="text-[#a8231b] dark:text-[#f2877b]">no protection</span>.
+      </h2>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">
+        Without an easement, the owner can close the dark red trails at any time.
+      </p>
     </div>
-    <p class="mt-1 text-right text-[11px] text-gray-500 dark:text-gray-400">
-      Base map ©
-      <a href="https://www.openstreetmap.org/copyright" class="underline">OpenStreetMap</a> contributors,
-      <a href="https://openmaptiles.org/" class="underline">OpenMapTiles</a>,
-      <a href="https://openfreemap.org/" class="underline">OpenFreeMap</a>
-    </p>
 
-    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-700 dark:text-gray-300">
-      {STATUS_ORDER.map((status) => (
-        <li class="flex max-w-xs items-start gap-2">
-          <svg width="32" height="10" aria-hidden="true" class="mt-1.5 shrink-0">
-            <line
-              x1="2"
-              y1="5"
-              x2="30"
-              y2="5"
-              class={STROKE[status].cls}
-              stroke-width={Math.min(STROKE[status].width, 5)}
+    <div class="md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+      <div class="relative overflow-hidden rounded-xl">
+        <!-- Street map rendered by scripts/render-basemap.mjs; inverted in dark mode instead of a second image. -->
+        <Image
+          src={basemap}
+          alt=""
+          data-basemap
+          widths={[400, 800, 1600]}
+          sizes="(min-width: 768px) 404px, calc(100vw - 2rem)"
+          class="block h-auto w-full dark:invert dark:hue-rotate-180"
+        />
+        <svg
+          role="img"
+          aria-labelledby="network-map-title"
+          viewBox={`0 0 ${map.width} ${map.height}`}
+          class="absolute inset-0 h-full w-full"
+        >
+          <title id="network-map-title">
+            Map of Meadow Vista trails. Most are unsecured or roadside; two are secured.
+          </title>
+          {map.paths.map((p) => (
+            <path
+              d={p.d}
+              class="stroke-white dark:stroke-gray-900"
+              stroke-width={STROKE[p.status].width + 3}
+              fill="none"
               stroke-linecap="round"
+              stroke-linejoin="round"
             />
-          </svg>
-          <span>
-            <span class="font-semibold">{STATUS_META[status].label}</span>
-            <span class="block text-gray-500 dark:text-gray-400">{STATUS_META[status].meaning}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
-    <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">{PARTIAL_NETWORK_NOTE}</p>
-  </div>
+          ))}
+          {map.paths.map((p) => (
+            <path
+              d={p.d}
+              class={STROKE[p.status].cls}
+              stroke-width={STROKE[p.status].width}
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          ))}
+          {LANDMARKS.map(({ label, position, angle }) => {
+            const [x, y] = map.project(position);
+            return (
+              <text
+                x={x.toFixed(1)}
+                y={y.toFixed(1)}
+                transform={angle ? `rotate(${angle} ${x.toFixed(1)} ${y.toFixed(1)})` : undefined}
+                text-anchor="middle"
+                class="fill-gray-600 text-[30px] font-medium sm:text-[20px] md:text-[30px] dark:fill-gray-300"
+                paint-order="stroke"
+                stroke-width="4"
+                stroke-linejoin="round"
+              >
+                {label}
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+      <p class="mt-1 text-right text-[11px] text-gray-500 dark:text-gray-400">
+        Base map ©
+        <a href="https://www.openstreetmap.org/copyright" class="underline">OpenStreetMap</a> contributors,
+        <a href="https://openmaptiles.org/" class="underline">OpenMapTiles</a>,
+        <a href="https://openfreemap.org/" class="underline">OpenFreeMap</a>
+      </p>
+    </div>
 
-  <a
-    href="/trails"
-    class="mt-4 inline-block text-sm font-medium text-brand-600 no-underline hover:underline dark:text-brand-400"
-  >
-    See the full trail map
-  </a>
+    <div class="md:col-start-1">
+      <ul class="flex flex-col gap-3 text-sm text-gray-700 dark:text-gray-300">
+        {STATUS_ORDER.map((status) => (
+          <li class="flex items-start gap-2">
+            <svg width="32" height="10" aria-hidden="true" class="mt-1.5 shrink-0">
+              <line
+                x1="2"
+                y1="5"
+                x2="30"
+                y2="5"
+                class={STROKE[status].cls}
+                stroke-width={Math.min(STROKE[status].width, 5)}
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>
+              <span class="font-semibold">{STATUS_META[status].label}</span>
+              <span class="block text-gray-500 dark:text-gray-400">{STATUS_META[status].meaning}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">{PARTIAL_NETWORK_NOTE}</p>
+      <a
+        href="/trails"
+        class="mt-4 inline-block text-sm font-medium text-brand-600 no-underline hover:underline dark:text-brand-400"
+      >
+        See the full trail map
+      </a>
+    </div>
+  </div>
 </section>
 
 <style>
