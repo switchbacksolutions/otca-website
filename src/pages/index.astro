@@ -60,49 +60,85 @@ const recentPosts = allPosts
   <TrailOverviewMap />
 
   <!-- How OTCA protects trails -->
-  <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
-    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
-      How OTCA Protects Trails
-    </h2>
-    <div class="prose-content mt-4">
-      <p>
+  <section class="bg-brand-50 dark:bg-gray-900">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
+        How OTCA Protects Trails
+      </h2>
+      <p class="mt-4 max-w-2xl text-lg text-gray-700 dark:text-gray-300">
         OTCA is a small group of local volunteers who give their time, and often their own money,
-        to keep Meadow Vista's trails open. We repair relationships with landowners, work to
-        reopen closed trails, and secure legal easements so trails stay open for generations.
+        to keep Meadow Vista's trails open.
       </p>
-      <p>
-        We work with property owners to make sure public access comes at no risk or cost to them.
-      </p>
-      <p>
-        This work can be slow, and legal costs are often significant. But every easement we secure
-        protects a trail permanently. We also design new trails, with the goal of a legal,
-        dedicated trail system you can walk or ride from your own front door.
-      </p>
-      <p>
-        OTCA is a sister organization to the Meadow Vista Trails Association (MVTA), which
-        maintains our local trails and leads group walks and rides. MVTA maintains the trails;
-        OTCA works to make sure there are trails to maintain.
-      </p>
+
+      <ol class="mt-8 grid list-none gap-6 p-0 sm:grid-cols-3">
+        {[
+          {
+            title: 'Work with landowners',
+            body: 'We repair relationships with landowners. We work with property owners to make sure public access comes at no risk or cost to them.',
+          },
+          {
+            title: 'Secure easements',
+            body: 'Legal easements keep trails open for generations. The work can be slow and legal costs are often significant, but every easement we secure protects a trail permanently.',
+          },
+          {
+            title: 'Reopen and build trails',
+            body: 'We work to reopen closed trails and design new ones, toward a legal, dedicated trail system you can walk or ride from your own front door.',
+          },
+        ].map(({ title, body }, i) => (
+          <li class="card">
+            <span
+              class="grid h-9 w-9 place-items-center rounded-full bg-brand-600 font-semibold text-white"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">{title}</h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <figure class="mt-10 border-l-4 border-brand-500 pl-5">
+        <blockquote class="text-xl font-medium text-balance text-gray-900 dark:text-white">
+          MVTA maintains the trails; OTCA works to make sure there are trails to maintain.
+        </blockquote>
+        <figcaption class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          OTCA is a sister organization to the Meadow Vista Trails Association (MVTA), which
+          maintains our local trails and leads group walks and rides.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- Why the trails matter -->
-  <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
-    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
-      Why Do the Trails Matter?
-    </h2>
-    <div class="prose-content mt-4">
-      <p>
-        Meadow Vista's trails connect our neighborhoods and give everyone a way to get outdoors.
-        Trail access isn't just about recreation — it supports physical and mental health,
-        builds social connection, and makes Meadow Vista the kind of community people
-        choose to live in.
-      </p>
-      <p>
-        Research consistently shows that access to trails improves health outcomes,
-        increases property values, and provides safe outdoor recreation for people
-        of all ages. These trails are part of what makes our community special.
-      </p>
+  <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
+          Why Do the Trails Matter?
+        </h2>
+        <div class="prose-content mt-4">
+          <p>
+            Meadow Vista's trails connect our neighborhoods and give everyone a way to get
+            outdoors. Trail access isn't just about recreation — it supports physical and mental
+            health, builds social connection, and makes Meadow Vista the kind of community people
+            choose to live in.
+          </p>
+          <p>
+            Research consistently shows that access to trails improves health outcomes,
+            increases property values, and provides safe outdoor recreation for people
+            of all ages. These trails are part of what makes our community special.
+          </p>
+        </div>
+      </div>
+      <img
+        src="/images/trail-nature.jpg"
+        alt="Canal trail through the woods in Meadow Vista"
+        class="aspect-[4/3] w-full rounded-2xl object-cover shadow-md"
+        width="500"
+        height="291"
+        loading="lazy"
+      />
     </div>
   </section>
 
@@ -201,17 +237,4 @@ const recentPosts = allPosts
       ))}
     </div>
   </section>
-
-  <!-- Trail photo -->
-  <div class="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
-    <img
-      src="/images/trail-nature.jpg"
-      alt="Foothills trail in Meadow Vista"
-      class="w-full rounded-2xl object-cover shadow-md"
-      style="max-height: 320px;"
-      width="1200"
-      height="320"
-      loading="lazy"
-    />
-  </div>
 </BaseLayout>

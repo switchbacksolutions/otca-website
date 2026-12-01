@@ -184,6 +184,32 @@ test.describe('Home page trail network map', () => {
     await expect(how).toContainText('MVTA maintains the trails; OTCA works to make sure there are trails to maintain.');
   });
 
+  test('how-we-protect section shows three numbered steps', async ({ page }) => {
+    const how = page.locator('section', {
+      has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
+    });
+    await expect(how.locator('ol > li')).toHaveCount(3);
+    await expect(how.getByRole('heading', { level: 3 })).toHaveCount(3);
+  });
+
+  test('why-trails-matter section sits beside the trail photo, shown once on the page', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const why = page.locator('section', {
+      has: page.getByRole('heading', { name: 'Why Do the Trails Matter?' }),
+    });
+    const photo = why.locator('img[src*="trail-nature"]');
+    await expect(photo).toBeVisible();
+    const [h, p] = await Promise.all([
+      why.getByRole('heading', { level: 2 }).boundingBox(),
+      photo.boundingBox(),
+    ]);
+    expect(p!.x).toBeGreaterThan(h!.x + 100);
+    await expect(page.locator('img[src*="trail-nature"]')).toHaveCount(1);
+  });
+
   test('easement section says access comes at no risk or cost to owners', async ({ page }) => {
     const section = page.locator('section', {
       has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
