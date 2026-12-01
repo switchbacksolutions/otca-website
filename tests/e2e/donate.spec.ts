@@ -49,7 +49,7 @@ test.describe('Donate page (/donate)', () => {
   test('offers one-time donations only', async ({ page }) => {
     await expect(page.getByRole('button', { name: /give monthly/i })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^\$50$/ })).toBeVisible();
-    await expect(page.getByRole('button', { name: /^donate \$50$/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^donate \$100$/i })).toBeVisible();
   });
 
   test('donation form has donor fields', async ({ page }) => {
