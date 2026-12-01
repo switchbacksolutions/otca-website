@@ -15,7 +15,8 @@ donation page, and Facebook page.
 Built on Astro.js. Key characteristics:
 
 - **Static output** — every page is pre-rendered HTML; a small Worker serves only `/api/*`
-- **Zero client JS by default** — only the dark-mode toggle script ships JS
+- **Zero client JS by default** — the dark-mode toggle and the donation form ship small
+  scripts; `/trails` alone loads MapLibre (~240 KB gzipped)
 - **Content Collections** — type-safe Markdown/MDX blog posts validated by Zod
 - **Tailwind CSS** — utility-first styling; no custom CSS frameworks
 - **CloudCannon CMS** — editors manage content through a visual interface
@@ -47,18 +48,22 @@ astro-template/
 │   │   ├── BaseHead.astro     ← <head>: title, meta, OG, RSS autodiscovery
 │   │   ├── Header.astro       ← sticky nav + dark-mode toggle
 │   │   ├── Footer.astro       ← copyright + footer nav
+│   │   ├── TrailOverviewMap.astro ← home page trail network map (build-time SVG, no JS)
 │   │   └── FormattedDate.astro← <time> element with ISO datetime attribute
 │   ├── content/
 │   │   ├── config.ts          ← Zod schema for the "blog" collection
 │   │   └── blog/              ← .md / .mdx blog posts
 │   ├── features/
-│   │   └── donations/         ← Stripe form, goal meter, campaign.json (goal + offline gifts), donationTotal.mjs
+│   │   ├── donations/         ← Stripe form, goal meter, campaign.json (goal + offline gifts), donationTotal.mjs
+│   │   └── trails/            ← network.geojson (trail lines + status), network.ts, svgMap.ts,
+│   │                            basemap.png/.json (home map street layer from scripts/render-basemap.mjs)
 │   ├── layouts/
 │   │   ├── BaseLayout.astro   ← HTML shell: BaseHead + Header + slot + Footer
 │   │   └── BlogPostLayout.astro← hero image, post header, prose, back-link
 │   ├── pages/
 │   │   ├── index.astro        ← home page: hero + recent posts + features
 │   │   ├── about.astro        ← about page
+│   │   ├── trails.astro       ← zoomable trail map (MapLibre + OpenFreeMap; only page with map JS)
 │   │   ├── donate.astro       ← one-time donation page
 │   │   ├── donate/success.astro ← post-checkout thank-you
 │   │   ├── blog/
@@ -378,6 +383,8 @@ Worker secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, optional `MAILCHIM
 | Add reusable component | Create `src/components/MyComponent.astro` |
 | Update site URL | Edit `site` in `astro.config.mjs` |
 | Update nav links | Edit `NAV_LINKS` in `src/components/Header.astro` |
+| Update a trail's status on the maps | Edit `properties.status` in `src/features/trails/network.geojson` |
+| Add or reshape a trail | Edit `network.geojson`, then `npm run render:basemap` to redraw the home map's street layer |
 | Update footer links | Edit `FOOTER_LINKS` in `src/components/Footer.astro` |
 | Add redirect | Add a line to `public/_redirects` |
 | Add CMS field | Update `_inputs` in `cloudcannon.config.yml` + Zod schema |

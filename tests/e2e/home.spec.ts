@@ -100,3 +100,143 @@ test.describe('Home page', () => {
     await expect(aboutLink).toHaveAttribute('href', '/about');
   });
 });
+
+test.describe('Home page trail network map', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('shows the trail network map section', async ({ page }) => {
+    const section = page.locator('#network');
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText(
+      'Most of our trails have no protection.',
+    );
+    await expect(section.getByRole('img')).toBeVisible();
+    for (const label of ['Unsecured trails', 'Secured trails', 'Roadside trails'])
+      await expect(section.getByText(label, { exact: true })).toBeVisible();
+    await expect(section.getByText('Not every Meadow Vista trail is on this map yet.')).toBeVisible();
+    await expect(section.getByRole('link', { name: 'See the full trail map' })).toHaveAttribute(
+      'href',
+      '/trails',
+    );
+    await expect(section).not.toContainText(/\bmi(les)?\b/);
+  });
+
+  test('map is the first section after the hero, followed by why trails matter', async ({ page }) => {
+    const headings = (await page.locator('section h2').allTextContents()).map((h) => h.trim());
+    expect(headings[0]).toMatch(/Most of our trails/);
+    expect(headings[1]).toBe('How OTCA Protects Trails');
+    expect(headings[2]).toBe('Why Do the Trails Matter?');
+    expect(headings[3]).toMatch(/Latest Updates/);
+    await expect(page.getByText('Wait, What Trails Are Closed?')).toHaveCount(0);
+  });
+
+  test('home map loads no map library or tiles', async ({ page }) => {
+    const hits: string[] = [];
+    page.on('request', (r) => {
+      if (/openfreemap|maplibre/.test(r.url())) hits.push(r.url());
+    });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    expect(hits).toEqual([]);
+  });
+
+  test('trails sit on a street map that credits OpenStreetMap', async ({ page }) => {
+    const base = page.locator('#network img[data-basemap]');
+    await base.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => base.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    const [b, s] = await Promise.all([
+      base.boundingBox(),
+      page.locator('#network svg[role=img]').boundingBox(),
+    ]);
+    expect(Math.abs(b!.x - s!.x) + Math.abs(b!.y - s!.y)).toBeLessThan(1);
+    expect(Math.abs(b!.width - s!.width) + Math.abs(b!.height - s!.height)).toBeLessThan(1);
+    await expect(page.locator('#network').getByRole('link', { name: /OpenStreetMap/ })).toBeVisible();
+  });
+
+  test('on desktop the map sits beside the text and takes at most half the section', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const section = await page.locator('#network').boundingBox();
+    const heading = await page.locator('#network-title').boundingBox();
+    const map = await page.locator('#network svg[role=img]').boundingBox();
+    expect(map!.x).toBeGreaterThanOrEqual(heading!.x + heading!.width - 1);
+    expect(map!.width).toBeLessThanOrEqual(section!.width / 2);
+  });
+
+  test('map labels stay readable on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const box = await page.locator('#network svg text', { hasText: 'Combie Rd' }).boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(11);
+  });
+
+  test('home copy carries the letter: courtesy risk, volunteers, MVTA split', async ({ page }) => {
+    await expect(page.locator('#network')).toContainText('courtesy of landowners');
+    const how = page.locator('section', {
+      has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
+    });
+    await expect(how).toContainText('local volunteers');
+    await expect(how).toContainText('MVTA maintains the trails; OTCA works to make sure there are trails to maintain.');
+  });
+
+  test('how-we-protect section shows three numbered steps', async ({ page }) => {
+    const how = page.locator('section', {
+      has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
+    });
+    await expect(how.locator('ol > li')).toHaveCount(3);
+    await expect(how.getByRole('heading', { level: 3 })).toHaveCount(3);
+  });
+
+  test('why-trails-matter section sits beside the trail photo, shown once on the page', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const why = page.locator('section', {
+      has: page.getByRole('heading', { name: 'Why Do the Trails Matter?' }),
+    });
+    const photo = why.locator('img[src*="trail-nature"]');
+    await expect(photo).toBeVisible();
+    const [h, p] = await Promise.all([
+      why.getByRole('heading', { level: 2 }).boundingBox(),
+      photo.boundingBox(),
+    ]);
+    expect(p!.x).toBeGreaterThan(h!.x + 100);
+    await expect(page.locator('img[src*="trail-nature"]')).toHaveCount(1);
+  });
+
+  test('easement section says access comes at no risk or cost to owners', async ({ page }) => {
+    const section = page.locator('section', {
+      has: page.getByRole('heading', { name: 'How OTCA Protects Trails' }),
+    });
+    await expect(section).toContainText('easement');
+    await expect(section).toContainText(
+      'We work with property owners to make sure public access comes at no risk or cost to them.',
+    );
+  });
+
+  test('map labels follow dark mode', async ({ page }) => {
+    const label = page.locator('#network svg text').first();
+    const light = await label.evaluate((e) => getComputedStyle(e).fill);
+    await page.evaluate(() => document.documentElement.classList.add('dark'));
+    expect(await label.evaluate((e) => getComputedStyle(e).fill)).not.toBe(light);
+  });
+
+  test('no horizontal scroll at phone width', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  test('map labels stay readable at phone width', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+    const box = await page.locator('#network svg text', { hasText: 'Combie Rd' }).boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(11);
+  });
+});

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FormattedDate from '@/components/FormattedDate.astro';
+import TrailOverviewMap from '@/components/TrailOverviewMap.astro';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const recentPosts = allPosts
@@ -24,9 +25,9 @@ const recentPosts = allPosts
             <span class="text-brand-600 dark:text-brand-400"> Meadow Vista's Trails</span>
           </h1>
           <p class="mt-6 text-xl text-gray-600 dark:text-gray-400 text-pretty">
-            Hundreds of residents use the Bear River Canal trails every week. We're working
-            with property owners, county officials, and the community to reopen closed trails
-            and protect the foothills lifestyle we all love.
+            If you bike, hike, run, or ride horses in and around Meadow Vista, you have almost
+            certainly used trails we work to protect. We're working to keep those trails open
+            for good.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="https://opentrailsca.us7.list-manage.com/subscribe?u=296297a150b398407e64a37ea&id=9dcbc5c4d7" class="btn-primary" target="_blank" rel="noopener noreferrer">
@@ -56,34 +57,71 @@ const recentPosts = allPosts
     </div>
   </section>
 
-  <!-- What trails are closed -->
+  <TrailOverviewMap />
+
+  <!-- How OTCA protects trails -->
+  <section class="bg-brand-50 dark:bg-gray-900">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
+        How OTCA Protects Trails
+      </h2>
+      <p class="mt-4 max-w-2xl text-lg text-gray-700 dark:text-gray-300">
+        OTCA is a small group of local volunteers who give their time, and often their own money,
+        to keep Meadow Vista's trails open.
+      </p>
+
+      <ol class="mt-8 grid list-none gap-6 p-0 sm:grid-cols-3">
+        {[
+          {
+            title: 'Work with landowners',
+            body: 'We repair relationships with landowners. We work with property owners to make sure public access comes at no risk or cost to them.',
+          },
+          {
+            title: 'Secure easements',
+            body: 'Legal easements keep trails open for generations. The work can be slow and legal costs are often significant, but every easement we secure protects a trail permanently.',
+          },
+          {
+            title: 'Reopen and build trails',
+            body: 'We work to reopen closed trails and design new ones, toward a legal, dedicated trail system you can walk or ride from your own front door.',
+          },
+        ].map(({ title, body }, i) => (
+          <li class="card">
+            <span
+              class="grid h-9 w-9 place-items-center rounded-full bg-brand-600 font-semibold text-white"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">{title}</h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <figure class="mt-10 border-l-4 border-brand-500 pl-5">
+        <blockquote class="text-xl font-medium text-balance text-gray-900 dark:text-white">
+          MVTA maintains the trails; OTCA works to make sure there are trails to maintain.
+        </blockquote>
+        <figcaption class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          OTCA is a sister organization to the Meadow Vista Trails Association (MVTA), which
+          maintains our local trails and leads group walks and rides.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why the trails matter -->
   <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-    <div class="grid gap-12 md:grid-cols-2">
-      <div>
-        <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
-          Wait, What Trails Are Closed?
-        </h2>
-        <div class="prose-content mt-4">
-          <p>
-            The Bear River Canal trail system has been part of Meadow Vista community life since
-            the 1940s. It stretches from Crother Road (below the Waldorf school) to Placer Hills
-            Road near the Winchester entrance.
-          </p>
-          <p>
-            Recently, property owners installed gate sets that block access between Meadow Gate
-            and Placer Hills Road — cutting off a beloved stretch of trail that residents have
-            walked, jogged, and ridden for generations.
-          </p>
-        </div>
-      </div>
+    <div class="grid items-center gap-10 md:grid-cols-2">
       <div>
         <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">
           Why Do the Trails Matter?
         </h2>
         <div class="prose-content mt-4">
           <p>
-            Trail access isn't just about recreation — it supports physical and mental health,
-            builds social connection, and makes Meadow Vista the kind of community people
+            Meadow Vista's trails connect our neighborhoods and give everyone a way to get
+            outdoors. Trail access isn't just about recreation — it supports physical and mental
+            health, builds social connection, and makes Meadow Vista the kind of community people
             choose to live in.
           </p>
           <p>
@@ -93,6 +131,14 @@ const recentPosts = allPosts
           </p>
         </div>
       </div>
+      <img
+        src="/images/trail-nature.jpg"
+        alt="Canal trail through the woods in Meadow Vista"
+        class="aspect-[4/3] w-full rounded-2xl object-cover shadow-md"
+        width="500"
+        height="291"
+        loading="lazy"
+      />
     </div>
   </section>
 
@@ -191,17 +237,4 @@ const recentPosts = allPosts
       ))}
     </div>
   </section>
-
-  <!-- Trail photo -->
-  <div class="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
-    <img
-      src="/images/trail-nature.jpg"
-      alt="Foothills trail in Meadow Vista"
-      class="w-full rounded-2xl object-cover shadow-md"
-      style="max-height: 320px;"
-      width="1200"
-      height="320"
-      loading="lazy"
-    />
-  </div>
 </BaseLayout>

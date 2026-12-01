@@ -55,3 +55,7 @@ pnpm-debug.log*
 # Wrangler local state and dev secrets
 .wrangler/
 .dev.vars*
+
+# Brainstorm companion and plan workspaces; agent worktrees
+.superpowers/
+.claude/worktrees/
