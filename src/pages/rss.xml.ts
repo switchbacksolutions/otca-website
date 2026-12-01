@@ -16,8 +16,8 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   return rss({
-    title: 'Astro Template Blog',
-    description: 'Articles, tutorials, and notes on web development with Astro.',
+    title: 'Open Trails Community Alliance Updates',
+    description: 'News and trail access updates from the Open Trails Community Alliance in Meadow Vista, CA.',
     site: context.site!,
     items: posts.map((post) => ({
       title:       post.data.title,

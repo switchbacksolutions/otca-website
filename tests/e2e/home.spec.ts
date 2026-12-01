@@ -21,7 +21,7 @@ test.describe('Home page', () => {
 
   test('displays the site name in the header', async ({ page }) => {
     await expect(page.getByRole('banner')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Astro Template' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'OTCA logo' }).first()).toBeVisible();
   });
 
   test('has a visible main navigation', async ({ page }) => {
@@ -32,7 +32,7 @@ test.describe('Home page', () => {
   });
 
   test('has a page title', async ({ page }) => {
-    await expect(page).toHaveTitle(/Astro Template/);
+    await expect(page).toHaveTitle(/Open Trails Community Alliance/);
   });
 
   test('has a meta description', async ({ page }) => {
@@ -67,7 +67,7 @@ test.describe('Home page', () => {
   test('has a footer with copyright text', async ({ page }) => {
     const footer = page.getByRole('contentinfo');
     await expect(footer).toBeVisible();
-    await expect(footer).toContainText('Astro Template');
+    await expect(footer).toContainText('Open Trails Community Alliance');
   });
 
   test('dark mode toggle is present and functional', async ({ page }) => {

@@ -19,7 +19,7 @@ test.describe('Blog listing page (/blog)', () => {
   });
 
   test('has a correct <title>', async ({ page }) => {
-    await expect(page).toHaveTitle(/Blog.*Astro Template|Astro Template.*Blog/i);
+    await expect(page).toHaveTitle(/Blog \| Open Trails Community Alliance/);
   });
 
   test('displays the Blog heading', async ({ page }) => {
