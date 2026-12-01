@@ -24,6 +24,8 @@ interface Props {
   functionPath?: string;
   /** Show the once/monthly toggle. False renders a one-time-only form. */
   allowMonthly?: boolean;
+  /** Show the newsletter opt-in. Needs the webhook and Mailchimp env vars to do anything. */
+  allowNewsletter?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   organizationName = 'OTCA',
   functionPath = '/.netlify/functions/stripe-create-session',
   allowMonthly = true,
+  allowNewsletter = true,
 } = Astro.props;
 
 const defaultAmount = presets[1] ?? presets[0];
@@ -152,19 +155,21 @@ const defaultAmount = presets[1] ?? presets[0];
       />
     </div>
 
-    <div class="mb-6">
-      <label class="flex cursor-pointer items-start gap-3">
-        <input
-          id="don-newsletter"
-          name="newsletterOptIn"
-          type="checkbox"
-          class="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 dark:border-gray-600 dark:bg-gray-800"
-        />
-        <span class="text-sm text-gray-600 dark:text-gray-400">
-          Keep me updated with OTCA news and trail access alerts
-        </span>
-      </label>
-    </div>
+    {allowNewsletter && (
+      <div class="mb-6">
+        <label class="flex cursor-pointer items-start gap-3">
+          <input
+            id="don-newsletter"
+            name="newsletterOptIn"
+            type="checkbox"
+            class="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500 dark:border-gray-600 dark:bg-gray-800"
+          />
+          <span class="text-sm text-gray-600 dark:text-gray-400">
+            Keep me updated with OTCA news and trail access alerts
+          </span>
+        </label>
+      </div>
+    )}
 
     <div
       id="donation-error"
@@ -290,7 +295,7 @@ const defaultAmount = presets[1] ?? presets[0];
     const firstName = (document.getElementById('don-first') as HTMLInputElement).value.trim();
     const lastName = (document.getElementById('don-last') as HTMLInputElement).value.trim();
     const email = (document.getElementById('don-email') as HTMLInputElement).value.trim();
-    const newsletterOptIn = (document.getElementById('don-newsletter') as HTMLInputElement).checked;
+    const newsletterOptIn = (document.getElementById('don-newsletter') as HTMLInputElement | null)?.checked ?? false;
     const amount = getAmount();
 
     if (!firstName || !lastName || !email) {
