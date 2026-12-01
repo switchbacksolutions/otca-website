@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "otca-website",
+  // Reynolds.alec personal account, which holds the opentrailsca.org zone.
+  "account_id": "7f1d1cd5263295b2b7cd0f57251cc6ae",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
   "assets": {
@@ -11,7 +13,7 @@
   },
   "kv_namespaces": [
     // Holds the online donation total that the Stripe webhook recounts.
-    { "binding": "DONATIONS", "id": "TODO_CREATE_KV_NAMESPACE" }
+    { "binding": "DONATIONS", "id": "b42ab7af14ee424097504657fac8169c" }
   ],
   "secrets": {
     "required": ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]
