@@ -24,7 +24,7 @@ test.describe('Trail map page', () => {
     await page.goto('/trails');
     await expect(page.getByRole('note')).toContainText('not a guarantee of access');
     await expect(page.getByRole('note')).toContainText('your responsibility');
-    await expect(page.getByRole('note')).toContainText("makes no claim about the public's right");
+    await expect(page.getByRole('note')).toContainText('should not be construed as a definitive statement');
   });
 
   test('loads with heading, nav link, and landmarks', async ({ page }) => {
