@@ -49,7 +49,7 @@ describe('trail network data', () => {
   it('status copy matches the spec', () => {
     expect(STATUS_ORDER).toEqual(['unsecured', 'secured', 'roadside']);
     expect(STATUS_META.secured.meaning).toBe('Protected by a public access easement.');
-    expect(STATUS_META.unsecured.meaning).toBe('No deeded easement. Vulnerable to closure.');
+    expect(STATUS_META.unsecured.meaning).toBe('No recorded easement. Access could be lost.');
     expect(STATUS_META.roadside.meaning).toBe(
       'Mostly in a public right-of-way, but may have unprotected segments. Less usable/pleasant than dedicated trails.',
     );

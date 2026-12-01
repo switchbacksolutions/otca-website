@@ -109,7 +109,7 @@ test.describe('Home page trail network map', () => {
   test('shows the trail network map section', async ({ page }) => {
     const section = page.locator('#network');
     await expect(section.getByRole('heading', { level: 2 })).toHaveText(
-      'Most of our trails have no protection.',
+      'Most of our trails have no recorded protection.',
     );
     await expect(section.getByRole('img')).toBeVisible();
     for (const label of ['Unsecured trails', 'Secured trails', 'Roadside trails'])

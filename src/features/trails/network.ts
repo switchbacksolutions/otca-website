@@ -24,7 +24,7 @@ export const STATUS_ORDER: readonly TrailStatus[] = ['unsecured', 'secured', 'ro
 export const STATUS_META: Record<TrailStatus, { label: string; meaning: string; color: string }> = {
   unsecured: {
     label: 'Unsecured trails',
-    meaning: 'No deeded easement. Vulnerable to closure.',
+    meaning: 'No recorded easement. Access could be lost.',
     color: '#a8231b',
   },
   secured: {
