@@ -139,6 +139,21 @@ test.describe('Home page trail network map', () => {
     expect(hits).toEqual([]);
   });
 
+  test('trails sit on a street map that credits OpenStreetMap', async ({ page }) => {
+    const base = page.locator('#network img[data-basemap]');
+    await base.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => base.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    const [b, s] = await Promise.all([
+      base.boundingBox(),
+      page.locator('#network svg[role=img]').boundingBox(),
+    ]);
+    expect(Math.abs(b!.x - s!.x) + Math.abs(b!.y - s!.y)).toBeLessThan(1);
+    expect(Math.abs(b!.width - s!.width) + Math.abs(b!.height - s!.height)).toBeLessThan(1);
+    await expect(page.locator('#network').getByRole('link', { name: /OpenStreetMap/ })).toBeVisible();
+  });
+
   test('map labels follow dark mode', async ({ page }) => {
     const label = page.locator('#network svg text').first();
     const light = await label.evaluate((e) => getComputedStyle(e).fill);

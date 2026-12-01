@@ -1,16 +1,15 @@
 ---
 // Static overview of the trail network for the home page; rendered at build time, no JS.
 import {
-  TRAILS,
   STATUS_META,
   STATUS_ORDER,
   PARTIAL_NETWORK_NOTE,
   LANDMARKS,
   type TrailStatus,
 } from '@/features/trails/network';
-import { buildSvgMap } from '@/features/trails/svgMap';
-
-const map = buildSvgMap(TRAILS, 800, 30);
+import { Image } from 'astro:assets';
+import { homeMap as map } from '@/features/trails/svgMap';
+import basemap from '@/features/trails/basemap.png';
 
 // Dark-mode hexes are lighter versions of the same hues so lines keep contrast on gray-900.
 const STROKE: Record<TrailStatus, { cls: string; width: number }> = {
@@ -33,15 +32,35 @@ const STROKE: Record<TrailStatus, { cls: string; width: number }> = {
   </p>
 
   <div class="mt-6 rounded-2xl bg-gray-50 p-4 dark:bg-gray-900">
+    <div class="relative overflow-hidden rounded-xl">
+    <!-- Street map rendered by scripts/render-basemap.mjs; inverted in dark mode instead of a second image. -->
+    <Image
+      src={basemap}
+      alt=""
+      data-basemap
+      widths={[400, 800, 1600]}
+      sizes="(min-width: 896px) 832px, calc(100vw - 4rem)"
+      class="block h-auto w-full dark:invert dark:hue-rotate-180"
+    />
     <svg
       role="img"
       aria-labelledby="network-map-title"
-      viewBox={`0 0 ${map.width} ${map.height.toFixed(0)}`}
-      class="block h-auto w-full"
+      viewBox={`0 0 ${map.width} ${map.height}`}
+      class="absolute inset-0 h-full w-full"
     >
       <title id="network-map-title">
         Map of Meadow Vista trails. Most are unsecured or roadside; two are secured.
       </title>
+      {map.paths.map((p) => (
+        <path
+          d={p.d}
+          class="stroke-white dark:stroke-gray-900"
+          stroke-width={STROKE[p.status].width + 3}
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      ))}
       {map.paths.map((p) => (
         <path
           d={p.d}
@@ -70,6 +89,13 @@ const STROKE: Record<TrailStatus, { cls: string; width: number }> = {
         );
       })}
     </svg>
+    </div>
+    <p class="mt-1 text-right text-[11px] text-gray-500 dark:text-gray-400">
+      Base map ©
+      <a href="https://www.openstreetmap.org/copyright" class="underline">OpenStreetMap</a> contributors,
+      <a href="https://openmaptiles.org/" class="underline">OpenMapTiles</a>,
+      <a href="https://openfreemap.org/" class="underline">OpenFreeMap</a>
+    </p>
 
     <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-700 dark:text-gray-300">
       {STATUS_ORDER.map((status) => (

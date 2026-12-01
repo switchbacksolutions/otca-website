@@ -55,7 +55,8 @@ astro-template/
 │   │   └── blog/              ← .md / .mdx blog posts
 │   ├── features/
 │   │   ├── donations/         ← Stripe form, goal meter, campaign.json (goal/raised)
-│   │   └── trails/            ← network.geojson (trail lines + status), network.ts, svgMap.ts
+│   │   └── trails/            ← network.geojson (trail lines + status), network.ts, svgMap.ts,
+│   │                            basemap.png/.json (home map street layer from scripts/render-basemap.mjs)
 │   ├── layouts/
 │   │   ├── BaseLayout.astro   ← HTML shell: BaseHead + Header + slot + Footer
 │   │   └── BlogPostLayout.astro← hero image, post header, prose, back-link
@@ -382,6 +383,7 @@ On Netlify, set variables in **Site settings → Environment variables**.
 | Update site URL | Edit `site` in `astro.config.mjs` |
 | Update nav links | Edit `NAV_LINKS` in `src/components/Header.astro` |
 | Update a trail's status on the maps | Edit `properties.status` in `src/features/trails/network.geojson` |
+| Add or reshape a trail | Edit `network.geojson`, then `npm run render:basemap` to redraw the home map's street layer |
 | Update footer links | Edit `FOOTER_LINKS` in `src/components/Footer.astro` |
 | Add redirect | Append `[[redirects]]` block in `netlify.toml` |
 | Add CMS field | Update `_inputs` in `cloudcannon.config.yml` + Zod schema |
