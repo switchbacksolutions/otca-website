@@ -115,6 +115,32 @@ import DonationForm from '@/features/donations/DonationForm.astro';
             keep them open for future generations. Please join us.
           </p>
         </div>
+
+        <section class="mt-12 border-t border-gray-200 pt-10 dark:border-gray-700" aria-labelledby="sponsors-heading">
+          <h2 id="sponsors-heading" class="text-2xl font-bold text-gray-900 dark:text-white">Our Sponsors</h2>
+          <p class="mt-3 text-gray-700 dark:text-gray-300 text-pretty">
+            Thank you to the local businesses that support open trails in Meadow Vista.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-4">
+            <li>
+              <a
+                href="https://www.switchbacksolutions.net"
+                rel="noopener noreferrer"
+                target="_blank"
+                class="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 transition hover:border-brand-500 hover:shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:hover:border-brand-400"
+              >
+                <img src="/images/sponsors/switchback-solutions.png" alt="" width="48" height="48" class="h-12 w-12" loading="lazy" />
+                <span class="font-semibold text-gray-900 dark:text-white">Switchback Solutions</span>
+              </a>
+            </li>
+          </ul>
+          <p class="mt-6 text-sm text-gray-600 dark:text-gray-400 text-pretty">
+            <strong class="text-gray-900 dark:text-white">Own a business or have a cool boss?</strong> Businesses that
+            donate $500 or more can be listed here as a sponsor. After you give, email
+            <a href="mailto:info@opentrailsca.org" class="underline hover:text-brand-600 dark:hover:text-brand-400">info@opentrailsca.org</a>
+            with your logo and website.
+          </p>
+        </section>
       </div>
 
       <!-- Form. Sticky on desktop, shown before the story on phones. -->
@@ -128,7 +154,6 @@ import DonationForm from '@/features/donations/DonationForm.astro';
               Meadow Vista, CA 95722<br />
               <a href="mailto:info@opentrailsca.org" class="underline hover:text-brand-600 dark:hover:text-brand-400">info@opentrailsca.org</a>
             </address>
-            <p>Donations made on this page are not tax-deductible.</p>
           </div>
         </div>
       </aside>

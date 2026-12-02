@@ -43,13 +43,18 @@ test.describe('Donate page (/donate)', () => {
     await expect(aside).toContainText(/give by check/i);
     await expect(aside).toContainText(/PO Box 871/);
     await expect(aside.getByRole('link', { name: 'info@opentrailsca.org' })).toHaveAttribute('href', 'mailto:info@opentrailsca.org');
-    await expect(aside).toContainText(/not tax-deductible/i);
   });
 
   test('offers one-time donations only', async ({ page }) => {
     await expect(page.getByRole('button', { name: /give monthly/i })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^\$50$/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /^donate \$100$/i })).toBeVisible();
+  });
+
+  test('lists sponsors and the sponsor threshold', async ({ page }) => {
+    const sponsors = page.getByRole('region', { name: 'Our Sponsors' });
+    await expect(sponsors.getByRole('link', { name: 'Switchback Solutions' })).toHaveAttribute('href', 'https://www.switchbacksolutions.net');
+    await expect(sponsors).toContainText(/\$500 or more/);
   });
 
   test('donation form has donor fields', async ({ page }) => {
