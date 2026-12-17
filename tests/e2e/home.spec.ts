@@ -68,6 +68,10 @@ test.describe('Home page', () => {
     const footer = page.getByRole('contentinfo');
     await expect(footer).toBeVisible();
     await expect(footer).toContainText('Open Trails Community Alliance');
+    await expect(footer.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      'mailto:info@opentrailsca.org',
+    );
   });
 
   test('dark mode toggle is present and functional', async ({ page }) => {
